@@ -105,8 +105,8 @@ class Fake:
 
     def evaluate(self, cmd: list[str]) -> int:
         out = Path(flag(cmd, "--resume") or flag(cmd, "--out"))
-        if "--resume" in cmd:
-            assert (out / "predictions.jsonl").is_file()
+        if "--resume" in cmd:  # as run_eval.py: a resume needs what an earlier run left
+            assert any((out / name).is_file() for name in ("inputs.json", "predictions.jsonl"))
         out.mkdir(parents=True, exist_ok=True)
         stems = [Path(a).stem for a in flags(cmd, "--adapter")]
         measured = {stem: self.table[key(stem)] for stem in stems}
@@ -573,6 +573,20 @@ def test_an_interrupted_select_evaluation_is_finished_with_resume(world):
     cmd = calls_of(world, "run_eval.py")[0]
     assert flag(cmd, "--resume") == str(select) and "--out" not in cmd
     assert flags(cmd, "--adapter") and flag(cmd, "--suites") == "medicine-select,general-select"
+
+
+def test_an_evaluation_cut_before_its_first_answer_is_finished_with_resume(world):
+    world.fake.exit["run_eval.py"] = 1
+    with pytest.raises(SystemExit, match="run_eval.py exited with 1"):
+        world.go("--no-final")
+    world.fake.exit.clear()
+    world.fake.calls.clear()
+    select = world.sweep / "select"
+    select.mkdir(parents=True)
+    (select / "inputs.json").write_text("{}\n")                        # killed after its receipt, before any answer
+    assert world.go("--no-final") == 0
+    cmd = calls_of(world, "run_eval.py")[0]
+    assert flag(cmd, "--resume") == str(select) and "--out" not in cmd
 
 
 def test_more_candidates_than_a_finished_select_run_are_added_with_resume_fewer_are_refused(world):

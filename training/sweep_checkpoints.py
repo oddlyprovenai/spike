@@ -371,7 +371,9 @@ def evaluate(out: Path, adapters: list[Path], suites: list[str], model: Path, ex
     cmd += extra
     if acceptance:
         cmd += ["--acceptance", str(acceptance)]
-    cmd += ["--resume", str(out)] if predictions.is_file() else ["--out", str(out)]
+    # run_eval writes inputs.json before any answer: a run cut that early has no predictions yet but must resume
+    started = predictions.is_file() or (out / "inputs.json").is_file()
+    cmd += ["--resume", str(out)] if started else ["--out", str(out)]
     code = run(cmd)
     if code not in ((0, 2) if acceptance else (0,)) or not summary_file.is_file():
         raise SystemExit(f"run_eval.py exited with {code} for {shown(out)}: fix the cause and run the same command "
