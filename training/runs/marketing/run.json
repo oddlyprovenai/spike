@@ -1,0 +1,30 @@
+{
+  "specialist": "marketing",
+  "started_utc": "2026-11-25T16:46:18Z",
+  "run_started_utc": "2026-11-25T09:27:59Z",
+  "finished_utc": "2026-11-25T20:10:51Z",
+  "exit_code": 0,
+  "spike_resume": "1",
+  "data_files_sha256": {
+    "train.jsonl": "dc9c7aee1df0cf34fd6f50303701a4a3c44c6300d97a9f0fef48589a547a4729",
+    "valid.jsonl": "462d6a3db9d5ba5530a484d27bdfbc28799ed74a265849b5883f7e0e0131f3ec"
+  },
+  "counts": {
+    "domain": 2004,
+    "replay_available": 2223,
+    "train": 2991,
+    "valid": 92,
+    "replay_ratio_target": 0.35,
+    "replay_ratio_actual": 0.35,
+    "domain_before_fit": 2004,
+    "iters": 2991
+  },
+  "git_commit": "6fe0e307052a15afa4cb8a8ba7c64e024fef2c59",
+  "chip": "Apple M4 Max",
+  "memory_bytes": "38654705664",
+  "os": "macOS-27.0-arm64-arm-64bit",
+  "python": "3.12.13",
+  "mlx": "0.32.4",
+  "mlx_lm": "0.32.2",
+  "gated_delta": "spike_train.gated_delta_chunked (chunk 16)"
+}

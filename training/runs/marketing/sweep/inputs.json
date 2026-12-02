@@ -1,0 +1,55 @@
+{
+  "format": "spike-sweep-inputs-v1",
+  "shared": {
+    "files": {
+      "model": "00fe7986ff5f6b463e62455821146049db6f9313603938a70800d1fb69ef11a4",
+      "recipe": "c00836216062703b241b0ddfc221094b6c06fd310e1682853512be0d8df5e4c6",
+      "run": "4dcc450c7e42f1b021ba1c80fb71ba8c61d6715fb7baa71e601a2cc78d159e62",
+      "adapter_config": "77eb70b655ee9da4354eee1cdee69d85f20a6b21824a548c624c9ec898403c2e",
+      "suites": "10961571c07195d6596e1768c61c81d0a1271c6e404943f57a07387eff0a1fc8",
+      "converter": "ddb143ac34022b0646e51d9c35e9cfa3ec3d0a36091975ebc88f553dd18ca350",
+      "training/data/marketing/mlx_lora.yaml": "b2d84b48249400f63b79dceed6d9013c4b92d178a920463c9239007135e7c59a",
+      "training/datasets.yaml": "a98869184ece85643b8abb214faf7d1eeae14a81368c02ad96b99f806bb1f36e",
+      "spike/specialists/catalog.yaml": "3b64f7ae660946b5ac2e19365ad16639d17b9f9df0ed2d0cf3d6e0b9de0f0394",
+      "evals/run_eval.py": "b15245198e4978a38ae32cf652356d4159c12651d8172b57fa7fed9b2e96a627",
+      "training/export_adapter.py": "96fa10e9ff740f613647f68bd73a0e88092fdbe92a9e0b2e41f3ea9b656459ef",
+      "training/spike_train/evaluation.py": "e6542241c716ba9d632c4018f737a0252b9f9b16d94eccf182aa2ad79e5baac5",
+      "training/spike_train/metrics.py": "32ad65f05e0d4731e32994cdb24663a93793792855ae328a61ef24e19bdc9bfd",
+      "evals/pairwise.py": "0a87025442b137440fc19f582f1b9a6a7f7709dea8288a238e5dd376f5c7e1e1",
+      "valid": "462d6a3db9d5ba5530a484d27bdfbc28799ed74a265849b5883f7e0e0131f3ec",
+      "train": "dc9c7aee1df0cf34fd6f50303701a4a3c44c6300d97a9f0fef48589a547a4729",
+      "manifest": "87de51a9c24df6c0cac96132a15a2229f52863fa8ade70a92a463ea9e2c1c7dd",
+      "distilled": "0dbc54406905015ff7b40763ea7c6d932c39f1705df5fbb8e61097a2666e9315",
+      "acceptance_prompts": "91592fbe9c1bd1c1a94ec3c7792af5664e3b00d5a4d82885b89b963369e2c92f"
+    },
+    "export_base": "Qwen/Qwen3.5-4B",
+    "settings": {
+      "judge": "mlx-community/Qwen3.6-35B-A3B-4bit",
+      "select_prompts": 48
+    }
+  },
+  "candidates": {
+    "spike-marketing-it400-s1": {
+      "checkpoint_sha256": "293fe402e8db37cc9c9637300173d38c2536b6f2c3b8c8e3565803275fee707b",
+      "scale": "1"
+    },
+    "spike-marketing-it800-s1": {
+      "checkpoint_sha256": "f8c0d48f4db4d4f72a1dd31cb486b6917ef05ec2b73a28ac4a172d6bcabeac40",
+      "scale": "1"
+    },
+    "spike-marketing-it1400-s1": {
+      "checkpoint_sha256": "c0da6207413d9a0795ab7bc8f77a810cb8e48960eb329116d32270fbac6dfdf8",
+      "scale": "1"
+    },
+    "spike-marketing-it2991-s0.5": {
+      "checkpoint_sha256": "4f4349f7663a68942147b2f9c1e0b83793d287d96f71e29a8eb4033f84d234e3",
+      "scale": "1/2"
+    }
+  },
+  "exports": {
+    "spike-marketing-it400-s1": "00699594e9b39d1f2c93a69e0ff68efaed51c16add75bcd6e5e10edd42591ede",
+    "spike-marketing-it800-s1": "8717f0ae53a6938ca6ee61945d8af7a233bd2498b2e928c25ac572558279d691",
+    "spike-marketing-it1400-s1": "bca5a8a5947e8ece6817f6468edbc2a1828582d32a4d572366d011628f703811",
+    "spike-marketing-it2991-s0.5": "1d03abfed095b583a3b9a08a2b30833d803a0afd5902454e5b348dd9a39eff28"
+  }
+}

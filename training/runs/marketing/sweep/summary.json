@@ -1,0 +1,183 @@
+{
+  "specialist": "marketing",
+  "recipe": "training/configs/marketing.yaml",
+  "run": {
+    "git_commit": "6fe0e307052a15afa4cb8a8ba7c64e024fef2c59",
+    "iters": 2991,
+    "started_utc": "2026-11-25T09:27:59Z"
+  },
+  "model": "/Users/spike/.spike/models/Qwen3.5-4B-Q4_K_M.gguf",
+  "select": {
+    "suites": [
+      "marketing-pairwise-select",
+      "general-select"
+    ],
+    "rule": {
+      "primary": {
+        "suite": "marketing-pairwise-select",
+        "min_win_rate": 0.6
+      },
+      "regression": {
+        "suite": "general-select",
+        "max_drop_points": 1.5
+      }
+    },
+    "results": "training/runs/marketing/sweep/select",
+    "pairwise": "training/runs/marketing/sweep/select-pairwise",
+    "judge": "mlx-community/Qwen3.6-35B-A3B-4bit",
+    "prompts": {
+      "file": "training/runs/marketing/sweep/select-prompts.jsonl",
+      "n": 48
+    }
+  },
+  "candidates": [
+    {
+      "asked": [
+        "0.125"
+      ],
+      "fraction": 0.125,
+      "iteration": 400,
+      "scale": 1.0,
+      "stem": "spike-marketing-it400-s1",
+      "checkpoint": "training/runs/marketing/adapter/0000400_adapters.safetensors",
+      "gguf": "training/runs/marketing/sweep/gguf/spike-marketing-it400-s1.gguf",
+      "select": {
+        "primary": {
+          "suite": "marketing-pairwise-select",
+          "n": 48,
+          "wins": 27,
+          "losses": 4,
+          "ties": 17,
+          "win_rate": 0.7396,
+          "sign_test_p": 3.4e-05
+        },
+        "regression": {
+          "suite": "general-select",
+          "paired_n": 400,
+          "delta_points": -1.75,
+          "p_value": 0.427043
+        }
+      },
+      "passes": false,
+      "reasons": [
+        "marketing-pairwise-select: win rate 0.740 (need ≥ 0.6), sign test p = 3.4e-05 (need ≤ 0.05)",
+        "general-select: -1.75 pts (max drop 1.5)"
+      ]
+    },
+    {
+      "asked": [
+        "0.25"
+      ],
+      "fraction": 0.25,
+      "iteration": 800,
+      "scale": 1.0,
+      "stem": "spike-marketing-it800-s1",
+      "checkpoint": "training/runs/marketing/adapter/0000800_adapters.safetensors",
+      "gguf": "training/runs/marketing/sweep/gguf/spike-marketing-it800-s1.gguf",
+      "select": {
+        "primary": {
+          "suite": "marketing-pairwise-select",
+          "n": 48,
+          "wins": 26,
+          "losses": 4,
+          "ties": 18,
+          "win_rate": 0.7292,
+          "sign_test_p": 5.9e-05
+        },
+        "regression": {
+          "suite": "general-select",
+          "paired_n": 400,
+          "delta_points": 3.5,
+          "p_value": 0.119609
+        }
+      },
+      "passes": true,
+      "reasons": [
+        "marketing-pairwise-select: win rate 0.729 (need ≥ 0.6), sign test p = 5.9e-05 (need ≤ 0.05)",
+        "general-select: +3.50 pts (max drop 1.5)"
+      ]
+    },
+    {
+      "asked": [
+        "0.5"
+      ],
+      "fraction": 0.5,
+      "iteration": 1400,
+      "scale": 1.0,
+      "stem": "spike-marketing-it1400-s1",
+      "checkpoint": "training/runs/marketing/adapter/0001400_adapters.safetensors",
+      "gguf": "training/runs/marketing/sweep/gguf/spike-marketing-it1400-s1.gguf",
+      "select": {
+        "primary": {
+          "suite": "marketing-pairwise-select",
+          "n": 48,
+          "wins": 27,
+          "losses": 3,
+          "ties": 18,
+          "win_rate": 0.75,
+          "sign_test_p": 8e-06
+        },
+        "regression": {
+          "suite": "general-select",
+          "paired_n": 400,
+          "delta_points": 2.5,
+          "p_value": 0.295413
+        }
+      },
+      "passes": true,
+      "reasons": [
+        "marketing-pairwise-select: win rate 0.750 (need ≥ 0.6), sign test p = 8e-06 (need ≤ 0.05)",
+        "general-select: +2.50 pts (max drop 1.5)"
+      ]
+    },
+    {
+      "asked": [
+        "1@0.5"
+      ],
+      "fraction": 1.0,
+      "iteration": 2991,
+      "scale": 0.5,
+      "stem": "spike-marketing-it2991-s0.5",
+      "checkpoint": "training/runs/marketing/adapter/adapters.safetensors",
+      "gguf": "training/runs/marketing/sweep/gguf/spike-marketing-it2991-s0.5.gguf",
+      "select": {
+        "primary": {
+          "suite": "marketing-pairwise-select",
+          "n": 48,
+          "wins": 10,
+          "losses": 9,
+          "ties": 29,
+          "win_rate": 0.5104,
+          "sign_test_p": 1.0
+        },
+        "regression": {
+          "suite": "general-select",
+          "paired_n": 400,
+          "delta_points": -0.75,
+          "p_value": 0.791366
+        }
+      },
+      "passes": false,
+      "reasons": [
+        "marketing-pairwise-select: win rate 0.510 (need ≥ 0.6), sign test p = 1 (need ≤ 0.05)",
+        "general-select: -0.75 pts (max drop 1.5)"
+      ]
+    }
+  ],
+  "chosen": "spike-marketing-it1400-s1",
+  "final": {
+    "suites": [
+      "marketing-pairwise",
+      "general"
+    ],
+    "results": "training/runs/marketing/sweep/final",
+    "accepted": true,
+    "reasons": [
+      "marketing-pairwise: win rate 0.729 (need ≥ 0.6), sign test p = 0.003418 (need ≤ 0.05)",
+      "general: -0.62 pts (max drop 1.5)"
+    ],
+    "exit_code": 0,
+    "reused": false
+  },
+  "exit_code": 0
+}

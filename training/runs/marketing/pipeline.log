@@ -1,0 +1,16 @@
+2026-11-24T15:48:13Z self_replay: start llama-server on the base model alone (commit 6fe0e30)
+2026-11-24T22:05:54Z self_replay: done 2816 prompts 2225 kept
+2026-11-24T22:05:54Z prepare: --self-replay --fit-domain
+2026-11-24T23:39:50Z prepare: --self-replay --fit-domain
+2026-11-24T23:40:07Z prepare: done {'domain': 2004, 'replay_available': 2223, 'train': 2991, 'valid': 92, 'replay_ratio_target': 0.35, 'replay_ratio_actual': 0.35, 'domain_before_fit': 2004, 'iters': 2991}
+2026-11-24T23:40:07Z train: RAM guard
+2026-11-25T20:10:54Z train: done
+2026-11-25T20:10:54Z sweep phase 1: exports, general-select and the selection answers (no judge)
+2026-11-25T22:06:47Z sweep phase 2: judge mlx-community/Qwen3.6-35B-A3B-4bit@38740b8 on :8090
+2026-11-30T11:58:46Z resumed after a reboot (sweep phase 2 was cut on 11-25)
+2026-11-30T11:58:46Z sweep phase 1: exports, general-select and the selection answers (no judge)
+2026-11-30T11:58:53Z sweep: exit 1 (0 accepted, 2 rejected, 3 waiting for the judge); evidence training/runs/marketing/sweep/summary.md
+2026-11-30T12:38:51Z final-general of 11-25 held only inputs.json (cut before any answer); moved to final-general.cut-20261125 and rerun
+2026-11-30T12:38:51Z sweep phase 1: exports, general-select and the selection answers (no judge)
+2026-11-30T13:43:58Z sweep phase 2: judge mlx-community/Qwen3.6-35B-A3B-4bit@38740b8 on :8090
+2026-11-30T13:45:48Z sweep: exit 0 (0 accepted, 2 rejected, 3 waiting for the judge); evidence training/runs/marketing/sweep/summary.md

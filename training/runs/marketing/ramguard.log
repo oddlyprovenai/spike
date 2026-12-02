@@ -1,0 +1,346 @@
+2026-11-24T23:40:07Z supervising bash /Users/spike/Downloads/Spike-m3/training/train.sh marketing; Config(swap_growth_gb=2.0, min_free_gb=2.5, resume_free_gb=15.0, resume_stable_min=2.0, max_restarts=20, sample_sec=5.0, grace_sec=30.0, log_every_sec=300.0)
+2026-11-24T23:40:07Z waiting for 15 GB available for 2 min in a row; available 14.62 GB, swap used 4.47 GB
+2026-11-24T23:41:27Z enough memory, timer started; available 15.03 GB, swap used 4.47 GB
+2026-11-24T23:42:02Z below the threshold, timer reset; available 14.60 GB, swap used 4.47 GB
+2026-11-24T23:42:12Z enough memory, timer started; available 15.04 GB, swap used 4.47 GB
+2026-11-24T23:43:02Z below the threshold, timer reset; available 14.61 GB, swap used 4.47 GB
+2026-11-24T23:43:12Z enough memory, timer started; available 15.00 GB, swap used 4.47 GB
+2026-11-24T23:44:07Z below the threshold, timer reset; available 14.67 GB, swap used 4.47 GB
+2026-11-24T23:44:42Z enough memory, timer started; available 15.00 GB, swap used 4.47 GB
+2026-11-24T23:44:57Z below the threshold, timer reset; available 15.00 GB, swap used 4.47 GB
+2026-11-24T23:45:07Z still waiting; available 14.98 GB, swap used 4.47 GB
+2026-11-24T23:45:12Z enough memory, timer started; available 15.01 GB, swap used 4.47 GB
+2026-11-24T23:46:02Z below the threshold, timer reset; available 14.98 GB, swap used 4.47 GB
+2026-11-24T23:46:37Z enough memory, timer started; available 15.01 GB, swap used 4.47 GB
+2026-11-24T23:46:47Z below the threshold, timer reset; available 14.99 GB, swap used 4.47 GB
+2026-11-24T23:50:08Z still waiting; available 14.78 GB, swap used 4.47 GB
+2026-11-24T23:55:08Z still waiting; available 14.58 GB, swap used 4.47 GB
+2026-11-25T00:00:08Z still waiting; available 14.41 GB, swap used 4.47 GB
+2026-11-25T00:05:09Z still waiting; available 14.73 GB, swap used 4.47 GB
+2026-11-25T00:10:09Z still waiting; available 14.58 GB, swap used 4.47 GB
+2026-11-25T00:15:10Z still waiting; available 14.58 GB, swap used 4.47 GB
+2026-11-25T00:20:10Z still waiting; available 14.56 GB, swap used 4.47 GB
+2026-11-25T00:25:10Z still waiting; available 14.52 GB, swap used 4.47 GB
+2026-11-25T00:30:11Z still waiting; available 14.58 GB, swap used 4.47 GB
+2026-11-25T00:35:11Z still waiting; available 14.58 GB, swap used 4.47 GB
+2026-11-25T00:40:12Z still waiting; available 14.44 GB, swap used 4.45 GB
+2026-11-25T00:45:12Z still waiting; available 14.55 GB, swap used 4.45 GB
+2026-11-25T00:50:12Z still waiting; available 14.49 GB, swap used 4.45 GB
+2026-11-25T00:55:13Z still waiting; available 14.45 GB, swap used 4.45 GB
+2026-11-25T01:00:13Z still waiting; available 14.46 GB, swap used 4.45 GB
+2026-11-25T01:05:14Z still waiting; available 14.44 GB, swap used 4.45 GB
+2026-11-25T01:10:14Z still waiting; available 14.79 GB, swap used 4.45 GB
+2026-11-25T01:15:14Z still waiting; available 14.81 GB, swap used 4.45 GB
+2026-11-25T01:20:15Z still waiting; available 14.76 GB, swap used 4.45 GB
+2026-11-25T01:25:15Z still waiting; available 14.69 GB, swap used 4.45 GB
+2026-11-25T01:30:16Z still waiting; available 14.80 GB, swap used 4.45 GB
+2026-11-25T01:35:16Z still waiting; available 14.65 GB, swap used 4.45 GB
+2026-11-25T01:40:16Z still waiting; available 14.65 GB, swap used 4.45 GB
+2026-11-25T01:45:17Z still waiting; available 14.66 GB, swap used 4.45 GB
+2026-11-25T01:50:17Z still waiting; available 14.70 GB, swap used 4.45 GB
+2026-11-25T01:55:18Z still waiting; available 14.70 GB, swap used 4.45 GB
+2026-11-25T02:00:18Z still waiting; available 14.70 GB, swap used 4.44 GB
+2026-11-25T02:05:18Z still waiting; available 14.63 GB, swap used 4.44 GB
+2026-11-25T02:10:19Z still waiting; available 14.63 GB, swap used 4.43 GB
+2026-11-25T02:15:19Z still waiting; available 14.60 GB, swap used 4.43 GB
+2026-11-25T02:20:19Z still waiting; available 14.48 GB, swap used 4.43 GB
+2026-11-25T02:25:20Z still waiting; available 14.51 GB, swap used 4.43 GB
+2026-11-25T02:30:20Z still waiting; available 14.44 GB, swap used 4.43 GB
+2026-11-25T02:35:21Z still waiting; available 14.50 GB, swap used 4.43 GB
+2026-11-25T02:40:21Z still waiting; available 14.43 GB, swap used 4.43 GB
+2026-11-25T02:45:22Z still waiting; available 14.42 GB, swap used 4.43 GB
+2026-11-25T02:50:22Z still waiting; available 14.39 GB, swap used 4.43 GB
+2026-11-25T02:55:22Z still waiting; available 14.47 GB, swap used 4.43 GB
+2026-11-25T03:00:23Z still waiting; available 14.40 GB, swap used 4.43 GB
+2026-11-25T03:05:23Z still waiting; available 14.43 GB, swap used 4.43 GB
+2026-11-25T03:10:24Z still waiting; available 14.38 GB, swap used 4.43 GB
+2026-11-25T03:15:24Z still waiting; available 14.37 GB, swap used 4.43 GB
+2026-11-25T03:20:24Z still waiting; available 14.30 GB, swap used 4.43 GB
+2026-11-25T03:25:25Z still waiting; available 14.32 GB, swap used 4.43 GB
+2026-11-25T03:30:25Z still waiting; available 14.35 GB, swap used 4.42 GB
+2026-11-25T03:35:26Z still waiting; available 14.39 GB, swap used 4.42 GB
+2026-11-25T03:40:26Z still waiting; available 14.35 GB, swap used 4.42 GB
+2026-11-25T03:45:26Z still waiting; available 14.36 GB, swap used 4.42 GB
+2026-11-25T03:50:27Z still waiting; available 14.38 GB, swap used 4.42 GB
+2026-11-25T03:55:27Z still waiting; available 14.35 GB, swap used 4.42 GB
+2026-11-25T04:00:28Z still waiting; available 14.39 GB, swap used 4.42 GB
+2026-11-25T04:05:28Z still waiting; available 14.30 GB, swap used 4.42 GB
+2026-11-25T04:10:28Z still waiting; available 14.34 GB, swap used 4.42 GB
+2026-11-25T04:15:29Z still waiting; available 14.39 GB, swap used 4.42 GB
+2026-11-25T04:20:29Z still waiting; available 14.09 GB, swap used 4.42 GB
+2026-11-25T04:25:29Z still waiting; available 14.29 GB, swap used 4.42 GB
+2026-11-25T04:30:30Z still waiting; available 14.05 GB, swap used 4.42 GB
+2026-11-25T04:35:30Z still waiting; available 14.09 GB, swap used 4.42 GB
+2026-11-25T04:40:31Z still waiting; available 14.85 GB, swap used 4.42 GB
+2026-11-25T04:45:31Z still waiting; available 14.11 GB, swap used 4.42 GB
+2026-11-25T04:50:31Z still waiting; available 14.19 GB, swap used 4.42 GB
+2026-11-25T04:55:32Z still waiting; available 14.26 GB, swap used 4.42 GB
+2026-11-25T05:00:32Z still waiting; available 14.47 GB, swap used 4.41 GB
+2026-11-25T05:05:33Z still waiting; available 14.42 GB, swap used 4.41 GB
+2026-11-25T05:10:33Z still waiting; available 14.42 GB, swap used 4.41 GB
+2026-11-25T05:15:33Z still waiting; available 14.46 GB, swap used 4.41 GB
+2026-11-25T05:20:34Z still waiting; available 14.32 GB, swap used 4.41 GB
+2026-11-25T05:25:34Z still waiting; available 14.39 GB, swap used 4.41 GB
+2026-11-25T05:30:35Z still waiting; available 14.31 GB, swap used 4.41 GB
+2026-11-25T05:35:35Z still waiting; available 14.40 GB, swap used 4.41 GB
+2026-11-25T05:40:35Z still waiting; available 14.42 GB, swap used 4.41 GB
+2026-11-25T05:45:36Z still waiting; available 14.40 GB, swap used 4.41 GB
+2026-11-25T05:50:36Z still waiting; available 14.46 GB, swap used 4.41 GB
+2026-11-25T05:55:36Z still waiting; available 14.49 GB, swap used 4.41 GB
+2026-11-25T06:00:37Z still waiting; available 14.38 GB, swap used 4.41 GB
+2026-11-25T06:05:37Z still waiting; available 14.44 GB, swap used 4.41 GB
+2026-11-25T06:10:38Z still waiting; available 14.43 GB, swap used 4.41 GB
+2026-11-25T06:15:38Z still waiting; available 14.43 GB, swap used 4.41 GB
+2026-11-25T06:20:38Z still waiting; available 14.41 GB, swap used 4.41 GB
+2026-11-25T06:25:39Z still waiting; available 14.43 GB, swap used 4.41 GB
+2026-11-25T06:30:39Z still waiting; available 14.35 GB, swap used 4.41 GB
+2026-11-25T06:35:40Z still waiting; available 14.37 GB, swap used 4.41 GB
+2026-11-25T06:40:40Z still waiting; available 14.37 GB, swap used 4.41 GB
+2026-11-25T06:45:40Z still waiting; available 14.32 GB, swap used 4.41 GB
+2026-11-25T06:50:41Z still waiting; available 14.39 GB, swap used 4.41 GB
+2026-11-25T06:55:41Z still waiting; available 14.41 GB, swap used 4.41 GB
+2026-11-25T07:00:42Z still waiting; available 14.56 GB, swap used 4.41 GB
+2026-11-25T07:05:42Z still waiting; available 14.65 GB, swap used 4.41 GB
+2026-11-25T07:10:42Z still waiting; available 14.64 GB, swap used 4.40 GB
+2026-11-25T07:15:43Z still waiting; available 14.65 GB, swap used 4.40 GB
+2026-11-25T07:20:43Z still waiting; available 14.61 GB, swap used 4.40 GB
+2026-11-25T07:25:44Z still waiting; available 14.61 GB, swap used 4.40 GB
+2026-11-25T07:30:44Z still waiting; available 14.49 GB, swap used 4.40 GB
+2026-11-25T07:35:44Z still waiting; available 14.53 GB, swap used 4.40 GB
+2026-11-25T07:40:45Z still waiting; available 14.49 GB, swap used 4.40 GB
+2026-11-25T07:45:45Z still waiting; available 14.46 GB, swap used 4.40 GB
+2026-11-25T07:50:46Z still waiting; available 14.58 GB, swap used 4.40 GB
+2026-11-25T07:55:46Z still waiting; available 14.46 GB, swap used 4.40 GB
+2026-11-25T08:00:46Z still waiting; available 14.48 GB, swap used 4.40 GB
+2026-11-25T08:05:47Z still waiting; available 14.42 GB, swap used 4.40 GB
+2026-11-25T08:10:47Z still waiting; available 14.42 GB, swap used 4.40 GB
+2026-11-25T08:15:48Z still waiting; available 14.40 GB, swap used 4.40 GB
+2026-11-25T08:20:48Z still waiting; available 14.31 GB, swap used 4.40 GB
+2026-11-25T08:25:48Z still waiting; available 14.45 GB, swap used 4.40 GB
+2026-11-25T08:30:49Z still waiting; available 14.49 GB, swap used 4.40 GB
+2026-11-25T08:35:49Z still waiting; available 14.49 GB, swap used 4.40 GB
+2026-11-25T08:40:49Z still waiting; available 14.49 GB, swap used 4.40 GB
+2026-11-25T08:45:50Z still waiting; available 14.45 GB, swap used 4.40 GB
+2026-11-25T08:50:50Z still waiting; available 14.46 GB, swap used 4.40 GB
+2026-11-25T08:55:51Z still waiting; available 14.45 GB, swap used 4.40 GB
+2026-11-25T09:00:51Z still waiting; available 14.31 GB, swap used 4.40 GB
+2026-11-25T09:04:26Z enough memory, timer started; available 15.05 GB, swap used 4.40 GB
+2026-11-25T09:05:06Z below the threshold, timer reset; available 14.97 GB, swap used 4.40 GB
+2026-11-25T09:05:11Z enough memory, timer started; available 15.05 GB, swap used 4.40 GB
+2026-11-25T09:05:51Z still waiting; available 15.18 GB, swap used 4.40 GB
+2026-11-25T09:07:12Z memory stable for 2 min; available 15.16 GB, swap used 4.40 GB
+2026-11-25T09:07:12Z attempt 1: started pid 6636; available 15.16 GB, swap used 4.40 GB; stop above 6.40 GB swap or below 2.5 GB available
+2026-11-25T09:11:52Z attempt 1: STOP, swap grew 2.11 GB (limit 2): 4.40 -> 6.51 GB used; available 6.78 GB, swap used 6.51 GB
+2026-11-25T09:11:52Z stopping pid 6636: SIGTERM, then SIGKILL after 30 s
+2026-11-25T09:11:53Z waiting for 15 GB available for 2 min in a row; available 22.88 GB, swap used 6.51 GB
+2026-11-25T09:11:58Z enough memory, timer started; available 22.58 GB, swap used 6.51 GB
+2026-11-25T09:13:58Z memory stable for 2 min; available 22.32 GB, swap used 6.51 GB
+2026-11-25T09:13:58Z restart 1 of at most 20: relaunching with SPIKE_RESUME=1; available 22.32 GB, swap used 6.51 GB
+2026-11-25T09:13:58Z attempt 2: started pid 6684; available 22.32 GB, swap used 6.51 GB; stop above 8.51 GB swap or below 2.5 GB available
+2026-11-25T09:18:59Z attempt 2 running; available 3.88 GB, swap used 6.59 GB
+2026-11-25T09:23:59Z attempt 2 running; available 8.65 GB, swap used 7.79 GB
+2026-11-25T09:25:49Z attempt 2: STOP, swap grew 2.06 GB (limit 2): 6.51 -> 8.57 GB used; available 6.32 GB, swap used 8.57 GB
+2026-11-25T09:25:49Z stopping pid 6684: SIGTERM, then SIGKILL after 30 s
+2026-11-25T09:25:50Z waiting for 15 GB available for 2 min in a row; available 24.76 GB, swap used 8.57 GB
+2026-11-25T09:25:55Z enough memory, timer started; available 24.67 GB, swap used 8.57 GB
+2026-11-25T09:27:55Z memory stable for 2 min; available 24.41 GB, swap used 8.55 GB
+2026-11-25T09:27:55Z restart 2 of at most 20: relaunching with SPIKE_RESUME=1; available 24.41 GB, swap used 8.55 GB
+2026-11-25T09:27:55Z attempt 3: started pid 6819; available 24.41 GB, swap used 8.55 GB; stop above 10.55 GB swap or below 2.5 GB available
+2026-11-25T09:32:56Z attempt 3 running; available 7.60 GB, swap used 8.42 GB
+2026-11-25T09:37:56Z attempt 3 running; available 8.44 GB, swap used 8.36 GB
+2026-11-25T09:42:57Z attempt 3 running; available 7.67 GB, swap used 8.96 GB
+2026-11-25T09:47:57Z attempt 3 running; available 5.33 GB, swap used 9.14 GB
+2026-11-25T09:52:58Z attempt 3 running; available 8.46 GB, swap used 9.49 GB
+2026-11-25T09:57:58Z attempt 3 running; available 5.51 GB, swap used 9.80 GB
+2026-11-25T10:02:59Z attempt 3 running; available 10.38 GB, swap used 9.97 GB
+2026-11-25T10:07:59Z attempt 3 running; available 8.25 GB, swap used 10.25 GB
+2026-11-25T10:12:59Z attempt 3 running; available 10.36 GB, swap used 10.38 GB
+2026-11-25T10:18:00Z attempt 3 running; available 3.48 GB, swap used 10.37 GB
+2026-11-25T10:23:00Z attempt 3 running; available 7.14 GB, swap used 10.33 GB
+2026-11-25T10:27:01Z attempt 3: STOP, swap grew 2.06 GB (limit 2): 8.55 -> 10.61 GB used; available 6.65 GB, swap used 10.61 GB
+2026-11-25T10:27:01Z stopping pid 6819: SIGTERM, then SIGKILL after 30 s
+2026-11-25T10:27:02Z waiting for 15 GB available for 2 min in a row; available 27.05 GB, swap used 10.61 GB
+2026-11-25T10:27:07Z enough memory, timer started; available 26.61 GB, swap used 10.58 GB
+2026-11-25T10:29:07Z memory stable for 2 min; available 26.10 GB, swap used 10.54 GB
+2026-11-25T10:29:07Z restart 3 of at most 20: relaunching with SPIKE_RESUME=1; available 26.10 GB, swap used 10.54 GB
+2026-11-25T10:29:07Z attempt 4: started pid 8078; available 26.10 GB, swap used 10.54 GB; stop above 12.54 GB swap or below 2.5 GB available
+2026-11-25T10:34:07Z attempt 4 running; available 7.31 GB, swap used 10.51 GB
+2026-11-25T10:39:08Z attempt 4 running; available 13.30 GB, swap used 10.47 GB
+2026-11-25T10:44:08Z attempt 4 running; available 7.25 GB, swap used 10.43 GB
+2026-11-25T10:49:09Z attempt 4 running; available 7.85 GB, swap used 10.19 GB
+2026-11-25T10:54:09Z attempt 4 running; available 6.99 GB, swap used 10.11 GB
+2026-11-25T10:59:10Z attempt 4 running; available 11.05 GB, swap used 10.05 GB
+2026-11-25T11:04:10Z attempt 4 running; available 9.07 GB, swap used 9.73 GB
+2026-11-25T11:09:10Z attempt 4 running; available 9.34 GB, swap used 9.61 GB
+2026-11-25T11:14:11Z attempt 4 running; available 6.77 GB, swap used 9.99 GB
+2026-11-25T11:19:11Z attempt 4 running; available 8.61 GB, swap used 9.90 GB
+2026-11-25T11:24:12Z attempt 4 running; available 4.56 GB, swap used 9.88 GB
+2026-11-25T11:29:12Z attempt 4 running; available 9.21 GB, swap used 9.87 GB
+2026-11-25T11:34:13Z attempt 4 running; available 7.81 GB, swap used 9.88 GB
+2026-11-25T11:39:13Z attempt 4 running; available 8.36 GB, swap used 10.31 GB
+2026-11-25T11:44:14Z attempt 4 running; available 11.93 GB, swap used 10.45 GB
+2026-11-25T11:49:14Z attempt 4 running; available 9.05 GB, swap used 10.62 GB
+2026-11-25T11:54:14Z attempt 4 running; available 7.87 GB, swap used 10.60 GB
+2026-11-25T11:59:15Z attempt 4 running; available 7.76 GB, swap used 11.02 GB
+2026-11-25T12:04:15Z attempt 4 running; available 7.44 GB, swap used 11.00 GB
+2026-11-25T12:09:16Z attempt 4 running; available 5.04 GB, swap used 10.97 GB
+2026-11-25T12:14:16Z attempt 4 running; available 8.86 GB, swap used 10.94 GB
+2026-11-25T12:19:17Z attempt 4 running; available 6.78 GB, swap used 10.99 GB
+2026-11-25T12:24:17Z attempt 4 running; available 4.43 GB, swap used 11.16 GB
+2026-11-25T12:29:17Z attempt 4 running; available 7.65 GB, swap used 11.08 GB
+2026-11-25T12:34:18Z attempt 4 running; available 7.43 GB, swap used 11.18 GB
+2026-11-25T12:39:18Z attempt 4 running; available 8.68 GB, swap used 11.44 GB
+2026-11-25T12:44:19Z attempt 4 running; available 7.30 GB, swap used 11.33 GB
+2026-11-25T12:49:19Z attempt 4 running; available 10.58 GB, swap used 11.45 GB
+2026-11-25T12:54:20Z attempt 4 running; available 7.20 GB, swap used 11.44 GB
+2026-11-25T12:59:20Z attempt 4 running; available 9.08 GB, swap used 11.36 GB
+2026-11-25T13:04:21Z attempt 4 running; available 4.85 GB, swap used 11.38 GB
+2026-11-25T13:09:21Z attempt 4 running; available 9.17 GB, swap used 11.30 GB
+2026-11-25T13:14:22Z attempt 4 running; available 11.12 GB, swap used 11.12 GB
+2026-11-25T13:15:22Z attempt 4: STOP, available memory 2.34 GB is below 2.5 GB; available 2.34 GB, swap used 11.04 GB
+2026-11-25T13:15:22Z stopping pid 8078: SIGTERM, then SIGKILL after 30 s
+2026-11-25T13:15:23Z waiting for 15 GB available for 2 min in a row; available 21.84 GB, swap used 10.95 GB
+2026-11-25T13:15:28Z enough memory, timer started; available 22.46 GB, swap used 10.89 GB
+2026-11-25T13:17:28Z memory stable for 2 min; available 24.29 GB, swap used 10.85 GB
+2026-11-25T13:17:28Z restart 4 of at most 20: relaunching with SPIKE_RESUME=1; available 24.29 GB, swap used 10.85 GB
+2026-11-25T13:17:28Z attempt 5: started pid 11393; available 24.29 GB, swap used 10.85 GB; stop above 12.85 GB swap or below 2.5 GB available
+2026-11-25T13:22:28Z attempt 5 running; available 9.23 GB, swap used 10.68 GB
+2026-11-25T13:27:29Z attempt 5 running; available 8.34 GB, swap used 8.85 GB
+2026-11-25T13:32:29Z attempt 5 running; available 4.71 GB, swap used 8.07 GB
+2026-11-25T13:37:29Z attempt 5 running; available 9.33 GB, swap used 8.78 GB
+2026-11-25T13:42:29Z attempt 5 running; available 7.92 GB, swap used 9.12 GB
+2026-11-25T13:47:30Z attempt 5 running; available 9.50 GB, swap used 10.72 GB
+2026-11-25T13:51:35Z attempt 5: STOP, swap grew 2.12 GB (limit 2): 10.85 -> 12.97 GB used; available 4.55 GB, swap used 12.97 GB
+2026-11-25T13:51:35Z stopping pid 11393: SIGTERM, then SIGKILL after 30 s
+2026-11-25T13:51:36Z waiting for 15 GB available for 2 min in a row; available 20.13 GB, swap used 9.94 GB
+2026-11-25T13:51:41Z enough memory, timer started; available 20.10 GB, swap used 9.06 GB
+2026-11-25T13:53:41Z memory stable for 2 min; available 18.94 GB, swap used 8.78 GB
+2026-11-25T13:53:41Z restart 5 of at most 20: relaunching with SPIKE_RESUME=1; available 18.94 GB, swap used 8.78 GB
+2026-11-25T13:53:41Z attempt 6: started pid 15824; available 18.94 GB, swap used 8.78 GB; stop above 10.78 GB swap or below 2.5 GB available
+2026-11-25T13:58:41Z attempt 6 running; available 7.36 GB, swap used 8.74 GB
+2026-11-25T14:03:42Z attempt 6 running; available 3.23 GB, swap used 8.30 GB
+2026-11-25T14:08:42Z attempt 6 running; available 6.09 GB, swap used 8.84 GB
+2026-11-25T14:13:42Z attempt 6 running; available 5.10 GB, swap used 8.83 GB
+2026-11-25T14:18:43Z attempt 6 running; available 12.33 GB, swap used 8.54 GB
+2026-11-25T14:23:43Z attempt 6 running; available 8.76 GB, swap used 8.42 GB
+2026-11-25T14:28:44Z attempt 6 running; available 7.91 GB, swap used 8.34 GB
+2026-11-25T14:33:44Z attempt 6 running; available 7.52 GB, swap used 10.40 GB
+2026-11-25T14:38:44Z attempt 6 running; available 9.07 GB, swap used 10.32 GB
+2026-11-25T14:43:45Z attempt 6 running; available 9.43 GB, swap used 10.00 GB
+2026-11-25T14:48:45Z attempt 6 running; available 11.00 GB, swap used 9.88 GB
+2026-11-25T14:53:45Z attempt 6 running; available 5.18 GB, swap used 9.52 GB
+2026-11-25T14:58:46Z attempt 6 running; available 10.18 GB, swap used 9.47 GB
+2026-11-25T15:03:46Z attempt 6 running; available 7.60 GB, swap used 9.62 GB
+2026-11-25T15:08:47Z attempt 6 running; available 8.50 GB, swap used 9.58 GB
+2026-11-25T15:13:47Z attempt 6 running; available 8.63 GB, swap used 9.65 GB
+2026-11-25T15:18:47Z attempt 6 running; available 3.35 GB, swap used 9.46 GB
+2026-11-25T15:23:48Z attempt 6 running; available 9.96 GB, swap used 9.44 GB
+2026-11-25T15:28:48Z attempt 6 running; available 5.12 GB, swap used 6.43 GB
+2026-11-25T15:33:48Z attempt 6 running; available 6.65 GB, swap used 6.95 GB
+2026-11-25T15:38:49Z attempt 6 running; available 7.02 GB, swap used 6.85 GB
+2026-11-25T15:43:49Z attempt 6 running; available 7.69 GB, swap used 6.80 GB
+2026-11-25T15:48:49Z attempt 6 running; available 4.42 GB, swap used 7.31 GB
+2026-11-25T15:53:49Z attempt 6 running; available 7.77 GB, swap used 9.69 GB
+2026-11-25T15:58:49Z attempt 6 running; available 5.60 GB, swap used 9.74 GB
+2026-11-25T16:03:50Z attempt 6 running; available 12.38 GB, swap used 8.16 GB
+2026-11-25T16:08:50Z attempt 6 running; available 10.76 GB, swap used 7.81 GB
+2026-11-25T16:13:50Z attempt 6 running; available 9.22 GB, swap used 9.64 GB
+2026-11-25T16:18:35Z attempt 6: STOP, swap grew 2.03 GB (limit 2): 8.78 -> 10.82 GB used; available 1.96 GB, swap used 10.82 GB
+2026-11-25T16:18:35Z stopping pid 15824: SIGTERM, then SIGKILL after 30 s
+2026-11-25T16:18:36Z waiting for 15 GB available for 2 min in a row; available 21.06 GB, swap used 7.51 GB
+2026-11-25T16:18:41Z enough memory, timer started; available 20.10 GB, swap used 6.42 GB
+2026-11-25T16:19:56Z below the threshold, timer reset; available 14.68 GB, swap used 6.16 GB
+2026-11-25T16:20:01Z enough memory, timer started; available 15.22 GB, swap used 6.16 GB
+2026-11-25T16:22:02Z memory stable for 2 min; available 21.89 GB, swap used 6.01 GB
+2026-11-25T16:22:02Z restart 6 of at most 20: relaunching with SPIKE_RESUME=1; available 21.89 GB, swap used 6.01 GB
+2026-11-25T16:22:02Z attempt 7: started pid 27473; available 21.89 GB, swap used 6.01 GB; stop above 8.01 GB swap or below 2.5 GB available
+2026-11-25T16:25:27Z attempt 7: STOP, swap grew 2.09 GB (limit 2): 6.01 -> 8.10 GB used; available 3.47 GB, swap used 8.10 GB
+2026-11-25T16:25:27Z stopping pid 27473: SIGTERM, then SIGKILL after 30 s
+2026-11-25T16:25:28Z waiting for 15 GB available for 2 min in a row; available 20.59 GB, swap used 8.09 GB
+2026-11-25T16:25:33Z enough memory, timer started; available 20.17 GB, swap used 8.02 GB
+2026-11-25T16:27:33Z memory stable for 2 min; available 16.66 GB, swap used 7.54 GB
+2026-11-25T16:27:33Z restart 7 of at most 20: relaunching with SPIKE_RESUME=1; available 16.66 GB, swap used 7.54 GB
+2026-11-25T16:27:33Z attempt 8: started pid 28434; available 16.66 GB, swap used 7.54 GB; stop above 9.54 GB swap or below 2.5 GB available
+2026-11-25T16:29:33Z attempt 8: STOP, swap grew 2.33 GB (limit 2): 7.54 -> 9.87 GB used; available 2.63 GB, swap used 9.87 GB
+2026-11-25T16:29:33Z stopping pid 28434: SIGTERM, then SIGKILL after 30 s
+2026-11-25T16:29:34Z waiting for 15 GB available for 2 min in a row; available 17.06 GB, swap used 9.79 GB
+2026-11-25T16:29:39Z enough memory, timer started; available 17.26 GB, swap used 9.60 GB
+2026-11-25T16:30:39Z below the threshold, timer reset; available 14.57 GB, swap used 8.45 GB
+2026-11-25T16:30:44Z enough memory, timer started; available 15.26 GB, swap used 8.42 GB
+2026-11-25T16:30:59Z below the threshold, timer reset; available 14.50 GB, swap used 8.34 GB
+2026-11-25T16:31:19Z enough memory, timer started; available 15.02 GB, swap used 8.21 GB
+2026-11-25T16:31:44Z below the threshold, timer reset; available 14.49 GB, swap used 8.17 GB
+2026-11-25T16:32:14Z enough memory, timer started; available 15.72 GB, swap used 8.13 GB
+2026-11-25T16:32:19Z below the threshold, timer reset; available 13.98 GB, swap used 8.09 GB
+2026-11-25T16:32:24Z enough memory, timer started; available 15.35 GB, swap used 8.09 GB
+2026-11-25T16:32:29Z below the threshold, timer reset; available 14.76 GB, swap used 8.08 GB
+2026-11-25T16:32:39Z enough memory, timer started; available 15.79 GB, swap used 8.04 GB
+2026-11-25T16:32:44Z below the threshold, timer reset; available 14.93 GB, swap used 8.01 GB
+2026-11-25T16:32:49Z enough memory, timer started; available 15.89 GB, swap used 8.01 GB
+2026-11-25T16:32:54Z below the threshold, timer reset; available 14.77 GB, swap used 8.01 GB
+2026-11-25T16:32:59Z enough memory, timer started; available 15.03 GB, swap used 8.01 GB
+2026-11-25T16:33:04Z below the threshold, timer reset; available 14.95 GB, swap used 7.99 GB
+2026-11-25T16:33:14Z enough memory, timer started; available 15.15 GB, swap used 7.99 GB
+2026-11-25T16:33:19Z below the threshold, timer reset; available 14.11 GB, swap used 7.99 GB
+2026-11-25T16:33:24Z enough memory, timer started; available 15.04 GB, swap used 7.98 GB
+2026-11-25T16:33:29Z below the threshold, timer reset; available 13.93 GB, swap used 7.98 GB
+2026-11-25T16:33:34Z enough memory, timer started; available 15.31 GB, swap used 7.97 GB
+2026-11-25T16:33:39Z below the threshold, timer reset; available 13.78 GB, swap used 7.97 GB
+2026-11-25T16:33:44Z enough memory, timer started; available 15.02 GB, swap used 7.97 GB
+2026-11-25T16:33:49Z below the threshold, timer reset; available 14.03 GB, swap used 7.97 GB
+2026-11-25T16:33:54Z enough memory, timer started; available 15.20 GB, swap used 7.97 GB
+2026-11-25T16:33:59Z below the threshold, timer reset; available 14.31 GB, swap used 7.96 GB
+2026-11-25T16:34:04Z enough memory, timer started; available 15.03 GB, swap used 7.96 GB
+2026-11-25T16:34:09Z below the threshold, timer reset; available 13.56 GB, swap used 7.95 GB
+2026-11-25T16:34:34Z still waiting; available 13.39 GB, swap used 7.90 GB
+2026-11-25T16:39:35Z still waiting; available 13.88 GB, swap used 7.21 GB
+2026-11-25T16:40:10Z enough memory, timer started; available 15.29 GB, swap used 7.16 GB
+2026-11-25T16:40:40Z below the threshold, timer reset; available 14.83 GB, swap used 7.08 GB
+2026-11-25T16:41:05Z enough memory, timer started; available 15.86 GB, swap used 6.76 GB
+2026-11-25T16:41:15Z below the threshold, timer reset; available 13.05 GB, swap used 6.67 GB
+2026-11-25T16:44:15Z enough memory, timer started; available 15.16 GB, swap used 6.53 GB
+2026-11-25T16:44:35Z still waiting; available 17.91 GB, swap used 6.53 GB
+2026-11-25T16:46:15Z memory stable for 2 min; available 19.30 GB, swap used 6.46 GB
+2026-11-25T16:46:15Z restart 8 of at most 20: relaunching with SPIKE_RESUME=1; available 19.30 GB, swap used 6.46 GB
+2026-11-25T16:46:15Z attempt 9: started pid 29602; available 19.30 GB, swap used 6.46 GB; stop above 8.46 GB swap or below 2.5 GB available
+2026-11-25T16:51:15Z attempt 9 running; available 8.96 GB, swap used 6.45 GB
+2026-11-25T16:56:15Z attempt 9 running; available 12.60 GB, swap used 6.43 GB
+2026-11-25T17:01:16Z attempt 9 running; available 4.60 GB, swap used 6.43 GB
+2026-11-25T17:06:16Z attempt 9 running; available 5.97 GB, swap used 6.93 GB
+2026-11-25T17:11:17Z attempt 9 running; available 9.02 GB, swap used 7.73 GB
+2026-11-25T17:16:17Z attempt 9 running; available 13.09 GB, swap used 7.63 GB
+2026-11-25T17:21:17Z attempt 9 running; available 6.44 GB, swap used 7.51 GB
+2026-11-25T17:26:18Z attempt 9 running; available 11.34 GB, swap used 7.45 GB
+2026-11-25T17:31:18Z attempt 9 running; available 4.61 GB, swap used 5.85 GB
+2026-11-25T17:36:18Z attempt 9 running; available 12.60 GB, swap used 5.79 GB
+2026-11-25T17:41:19Z attempt 9 running; available 10.56 GB, swap used 5.74 GB
+2026-11-25T17:46:19Z attempt 9 running; available 10.36 GB, swap used 5.71 GB
+2026-11-25T17:51:19Z attempt 9 running; available 4.99 GB, swap used 5.96 GB
+2026-11-25T17:56:20Z attempt 9 running; available 8.65 GB, swap used 6.14 GB
+2026-11-25T18:01:20Z attempt 9 running; available 8.43 GB, swap used 6.13 GB
+2026-11-25T18:06:20Z attempt 9 running; available 10.63 GB, swap used 6.41 GB
+2026-11-25T18:11:21Z attempt 9 running; available 6.30 GB, swap used 6.38 GB
+2026-11-25T18:16:21Z attempt 9 running; available 8.89 GB, swap used 6.55 GB
+2026-11-25T18:21:21Z attempt 9 running; available 9.12 GB, swap used 6.50 GB
+2026-11-25T18:26:22Z attempt 9 running; available 11.02 GB, swap used 6.49 GB
+2026-11-25T18:31:22Z attempt 9 running; available 6.64 GB, swap used 6.62 GB
+2026-11-25T18:36:22Z attempt 9 running; available 7.20 GB, swap used 6.57 GB
+2026-11-25T18:41:23Z attempt 9 running; available 9.19 GB, swap used 6.60 GB
+2026-11-25T18:46:23Z attempt 9 running; available 6.56 GB, swap used 6.59 GB
+2026-11-25T18:51:23Z attempt 9 running; available 5.46 GB, swap used 7.01 GB
+2026-11-25T18:56:24Z attempt 9 running; available 7.27 GB, swap used 7.00 GB
+2026-11-25T19:01:24Z attempt 9 running; available 5.21 GB, swap used 6.98 GB
+2026-11-25T19:06:24Z attempt 9 running; available 9.40 GB, swap used 6.96 GB
+2026-11-25T19:11:25Z attempt 9 running; available 6.92 GB, swap used 6.99 GB
+2026-11-25T19:16:25Z attempt 9 running; available 10.98 GB, swap used 7.24 GB
+2026-11-25T19:21:26Z attempt 9 running; available 10.34 GB, swap used 7.25 GB
+2026-11-25T19:26:26Z attempt 9 running; available 8.44 GB, swap used 7.24 GB
+2026-11-25T19:31:26Z attempt 9 running; available 5.56 GB, swap used 7.10 GB
+2026-11-25T19:36:27Z attempt 9 running; available 6.00 GB, swap used 7.04 GB
+2026-11-25T19:41:27Z attempt 9 running; available 8.39 GB, swap used 7.24 GB
+2026-11-25T19:46:27Z attempt 9 running; available 4.91 GB, swap used 7.31 GB
+2026-11-25T19:51:28Z attempt 9 running; available 5.68 GB, swap used 7.50 GB
+2026-11-25T19:56:28Z attempt 9 running; available 9.22 GB, swap used 7.58 GB
+2026-11-25T20:01:28Z attempt 9 running; available 11.17 GB, swap used 7.64 GB
+2026-11-25T20:06:29Z attempt 9 running; available 10.91 GB, swap used 7.56 GB
+2026-11-25T20:10:54Z training exited on its own with code 0; not restarting

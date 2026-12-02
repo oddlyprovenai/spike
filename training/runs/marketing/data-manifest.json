@@ -1,0 +1,167 @@
+{
+  "specialist": "marketing",
+  "config": {
+    "specialist": "marketing",
+    "base_model": "Qwen/Qwen3.5-4B",
+    "hypothesis": "Rubric-filtered distillation from a stronger open teacher on realistic marketing tasks (written by the teacher from topic labels) improves specificity and actionability of the 4B model's marketing answers (pairwise judged win rate > 60 %) without degrading general knowledge.\n",
+    "acceptance": {
+      "primary": {
+        "suite": "marketing-pairwise",
+        "min_win_rate": 0.6,
+        "prompts": "evals/data/marketing_eval.jsonl"
+      },
+      "regression": {
+        "suite": "general",
+        "max_drop_points": 1.5
+      }
+    },
+    "domain_sources": [],
+    "distill": {
+      "enabled": true,
+      "teacher": {
+        "repo": "Qwen/Qwen3.6-35B-A3B",
+        "served_as": "mlx-community/Qwen3.6-35B-A3B-4bit"
+      },
+      "topics": "training/topics/marketing.yaml",
+      "kinds": {
+        "open": 1
+      },
+      "expand_to": 6000,
+      "min_score": 8
+    },
+    "replay": {
+      "ratio": 0.35,
+      "sources": [
+        {
+          "source": "oasst2",
+          "max": 4000
+        }
+      ]
+    },
+    "decontaminate_against": [
+      "mmlu-pro"
+    ],
+    "decontaminate_files": [
+      "evals/data/marketing_eval.jsonl"
+    ],
+    "valid_fraction": 0.03,
+    "seed": 0,
+    "train": {
+      "epochs": 1.0,
+      "batch_size": 1,
+      "grad_accumulation_steps": 16,
+      "learning_rate": 0.0001,
+      "lr_schedule": {
+        "name": "cosine_decay",
+        "warmup": 60,
+        "arguments": [
+          0.0001,
+          "auto",
+          1e-05
+        ]
+      },
+      "max_seq_length": 2048,
+      "grad_checkpoint": true,
+      "mask_prompt": true,
+      "num_layers": -1,
+      "lora_parameters": {
+        "rank": 16,
+        "scale": 2.0,
+        "dropout": 0.05,
+        "keys": [
+          "self_attn.q_proj",
+          "self_attn.k_proj",
+          "self_attn.v_proj",
+          "self_attn.o_proj",
+          "mlp.gate_proj",
+          "mlp.up_proj",
+          "mlp.down_proj"
+        ]
+      }
+    }
+  },
+  "created_utc": "2026-11-24T23:39:50Z",
+  "sources": {
+    "mmlu-pro": {
+      "hub": "TIGER-Lab/MMLU-Pro",
+      "license_hub": "mit",
+      "license_registry": "mit",
+      "role": "eval",
+      "provenance": "12k 10-option questions in 14 categories; used per category for domain and regression evals.",
+      "license_status": "legacy",
+      "indexed_prompts": 12032
+    },
+    "oasst2": {
+      "hub": "OpenAssistant/oasst2",
+      "license_hub": "apache-2.0",
+      "license_registry": "apache-2.0",
+      "role": "train",
+      "provenance": "Human-written conversations collected by OpenAssistant (2023); only reviewed, non-deleted, non-synthetic messages are used.",
+      "license_status": "legacy",
+      "kept": 2223
+    },
+    "distilled:distilled.jsonl": {
+      "role": "train",
+      "sha256": "0dbc54406905015ff7b40763ea7c6d932c39f1705df5fbb8e61097a2666e9315",
+      "teachers": {
+        "Qwen/Qwen3.6-35B-A3B": {
+          "license_hub": "apache-2.0",
+          "license_recorded": "apache-2.0"
+        }
+      },
+      "tasks_made_by": [
+        {
+          "mode": "topics",
+          "file": "training/topics/marketing.yaml",
+          "sha256": "fa105a8194675ee16a116b16ebb1a873f0a4aae95d00331e19e5938c6bff6283"
+        }
+      ],
+      "kept": 2004
+    },
+    "self_replay:self_replay.jsonl": {
+      "role": "train",
+      "self_generated": true,
+      "sha256": "fcdfca77f4e65121739bc883422ea6458b7bc039ae031295eec152070fd4a8fd",
+      "rows": 2225,
+      "teachers": {
+        "Qwen/Qwen3.5-4B": {
+          "license_hub": "apache-2.0",
+          "license_recorded": "apache-2.0"
+        }
+      },
+      "kept": 2223
+    },
+    "file:evals/data/marketing_eval.jsonl": {
+      "role": "eval",
+      "indexed_prompts": 24,
+      "sha256": "91592fbe9c1bd1c1a94ec3c7792af5664e3b00d5a4d82885b89b963369e2c92f"
+    }
+  },
+  "dropped": {
+    "format_or_quality": 6,
+    "duplicate": 0,
+    "contaminated": 0,
+    "too_long": 921
+  },
+  "task_source": {
+    "mode": "topics",
+    "file": "training/topics/marketing.yaml",
+    "sha256": "fa105a8194675ee16a116b16ebb1a873f0a4aae95d00331e19e5938c6bff6283",
+    "provenance": "Short topic labels (plain noun phrases) chosen by an AI assistant (Claude) at the maintainer's request as an outline of the field. They are instructions to the open teacher and nothing else: the teacher writes every task from them and then the answers; no label is copied into a task, an answer or a training row (tests/test_distill_topics.py). The earlier hand-written-looking seed prompts of this recipe (training/seeds/marketing.jsonl) were also written by an AI assistant and were removed, because no AI-written text may become training data.",
+    "labels": 90
+  },
+  "counts": {
+    "domain": 2004,
+    "replay_available": 2223,
+    "train": 2991,
+    "valid": 92,
+    "replay_ratio_target": 0.35,
+    "replay_ratio_actual": 0.35,
+    "domain_before_fit": 2004,
+    "iters": 2991
+  },
+  "files": {
+    "train.jsonl": "dc9c7aee1df0cf34fd6f50303701a4a3c44c6300d97a9f0fef48589a547a4729",
+    "valid.jsonl": "462d6a3db9d5ba5530a484d27bdfbc28799ed74a265849b5883f7e0e0131f3ec"
+  }
+}

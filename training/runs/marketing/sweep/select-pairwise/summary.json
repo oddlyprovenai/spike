@@ -1,0 +1,58 @@
+{
+  "specialist": "marketing",
+  "judge": "mlx-community/Qwen3.6-35B-A3B-4bit",
+  "temperature": 0.0,
+  "seed": 0,
+  "prompts": "training/runs/marketing/sweep/select-prompts.jsonl",
+  "adapters": {
+    "spike-marketing-it400-s1": {
+      "n": 48,
+      "wins": 27,
+      "losses": 4,
+      "ties": 17,
+      "win_rate": 0.7396,
+      "decided_win_share_ci95": [
+        0.7115,
+        0.9487
+      ],
+      "sign_test_p": 3.4e-05
+    },
+    "spike-marketing-it800-s1": {
+      "n": 48,
+      "wins": 26,
+      "losses": 4,
+      "ties": 18,
+      "win_rate": 0.7292,
+      "decided_win_share_ci95": [
+        0.7032,
+        0.9469
+      ],
+      "sign_test_p": 5.9e-05
+    },
+    "spike-marketing-it1400-s1": {
+      "n": 48,
+      "wins": 27,
+      "losses": 3,
+      "ties": 18,
+      "win_rate": 0.75,
+      "decided_win_share_ci95": [
+        0.7438,
+        0.9654
+      ],
+      "sign_test_p": 8e-06
+    },
+    "spike-marketing-it2991-s0.5": {
+      "n": 48,
+      "wins": 10,
+      "losses": 9,
+      "ties": 29,
+      "win_rate": 0.5104,
+      "decided_win_share_ci95": [
+        0.3171,
+        0.7267
+      ],
+      "sign_test_p": 1.0
+    }
+  },
+  "caveat": "judge is also the distillation teacher; possible self-preference bias"
+}
