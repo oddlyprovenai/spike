@@ -1,0 +1,32 @@
+{
+  "specialist": "marketing",
+  "judge": "mlx-community/Qwen3.6-35B-A3B-4bit",
+  "temperature": 0.0,
+  "seed": 0,
+  "prompts": "evals/data/marketing_eval.jsonl",
+  "adapter": "spike-marketing-it1400-s1",
+  "n": 24,
+  "wins": 12,
+  "losses": 1,
+  "ties": 11,
+  "win_rate": 0.7292,
+  "decided_win_share_ci95": [
+    0.6669,
+    0.9863
+  ],
+  "sign_test_p": 0.003418,
+  "caveat": "judge is also the distillation teacher; possible self-preference bias",
+  "general": {
+    "suite": "general",
+    "variant": "spike-marketing-it1400-s1",
+    "paired_n": 800,
+    "delta_points": -0.62,
+    "p_value": 0.732684,
+    "run": "/Users/spike/Downloads/Spike-m3/training/runs/marketing/sweep/final-general/summary.json"
+  },
+  "accepted": true,
+  "reasons": [
+    "marketing-pairwise: win rate 0.729 (need ≥ 0.6), sign test p = 0.003418 (need ≤ 0.05)",
+    "general: -0.62 pts (max drop 1.5)"
+  ]
+}
