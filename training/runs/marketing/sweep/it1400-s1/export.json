@@ -1,5 +1,5 @@
 {
-  "gguf": "/Users/spike/Downloads/Spike-m3/training/runs/marketing/sweep/gguf/spike-marketing-it1400-s1.gguf",
+  "gguf": "~/Downloads/Spike-m3/training/runs/marketing/sweep/gguf/spike-marketing-it1400-s1.gguf",
   "peft": {
     "peft_type": "LORA",
     "task_type": "CAUSAL_LM",

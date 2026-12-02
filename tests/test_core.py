@@ -33,6 +33,7 @@ def test_catalog_loads_all_specialists():
                                        "education", "data", "writing", "business", "security"}
     statuses = {s.id: s.adapter_status for s in CATALOG.specialists.values()}
     assert statuses.pop("medicine") == "evaluated"   # accepted 2026-11-05 (training/runs/medicine/sweep/final)
+    assert statuses.pop("marketing") == "evaluated"  # accepted 2026-12-02 (training/runs/marketing/sweep/final)
     assert set(statuses.values()) <= {"none", "planned"}
 
 

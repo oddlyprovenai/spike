@@ -21,7 +21,7 @@
 ---
 
 > [!IMPORTANT]
-> **Project status: early and measured.** The web workspace, orchestrator, provider guard, `llama.cpp` runtime, and LoRA training/evaluation pipeline are built and verified in CI across Linux, macOS, and Windows. **13 specialists share one Qwen3.5-4B base; 1 specialist adapter (Medicine) has been accepted by its gate so far** (not published on Hugging Face yet). Finance rounds 1 and 2 were rejected for general-knowledge forgetting (`not accepted yet`). Until a specialist's adapter passes its pre-registered gate and is installed, it runs as a prompt profile on the base model and the UI marks it **β**. Evidence and the command behind every figure: [docs/STATUS.md](docs/STATUS.md).
+> **Project status: early and measured.** The web workspace, orchestrator, provider guard, `llama.cpp` runtime, and LoRA training/evaluation pipeline are built and verified in CI across Linux, macOS, and Windows. **13 specialists share one Qwen3.5-4B base; 2 specialist adapters (Medicine, Marketing) have been accepted by their gates so far** (not published on Hugging Face yet). Finance rounds 1 and 2 were rejected for general-knowledge forgetting (`not accepted yet`). Until a specialist's adapter passes its pre-registered gate and is installed, it runs as a prompt profile on the base model and the UI marks it **β**. Evidence and the command behind every figure: [docs/STATUS.md](docs/STATUS.md).
 
 <!-- DEMO_SLOT (task L1): the unedited real-time recording from web/e2e/demo.mjs with real weights goes here; see docs/DEMO.md. -->
 
@@ -69,7 +69,7 @@ Unsigned one-click desktop installer candidates (`.dmg` for macOS Apple Silicon,
     <td align="center"><img src="brand/specialists/code/avatar-code-128.png" width="56" alt="Spike Code avatar"><br><b>Code</b><br><sub>β profile</sub></td>
     <td align="center"><img src="brand/specialists/finance/avatar-finance-128.png" width="56" alt="Spike Finance avatar"><br><b>Finance</b><br><sub>β profile</sub></td>
     <td align="center"><img src="brand/specialists/law/avatar-law-128.png" width="56" alt="Spike Law avatar"><br><b>Law</b><br><sub>β profile</sub></td>
-    <td align="center"><img src="brand/specialists/marketing/avatar-marketing-128.png" width="56" alt="Spike Marketing avatar"><br><b>Marketing</b><br><sub>β profile</sub></td>
+    <td align="center"><img src="brand/specialists/marketing/avatar-marketing-128.png" width="56" alt="Spike Marketing avatar"><br><b>Marketing</b><br><sub>Accepted</sub></td>
     <td align="center"><img src="brand/specialists/science/avatar-science-128.png" width="56" alt="Spike Science avatar"><br><b>Science</b><br><sub>β profile</sub></td>
   </tr>
   <tr>
@@ -79,7 +79,7 @@ Unsigned one-click desktop installer candidates (`.dmg` for macOS Apple Silicon,
     <td align="center"><img src="brand/specialists/writing/avatar-writing-128.png" width="56" alt="Spike Writing avatar"><br><b>Writing</b><br><sub>β profile</sub></td>
     <td align="center"><img src="brand/specialists/business/avatar-business-128.png" width="56" alt="Spike Business avatar"><br><b>Business</b><br><sub>β profile</sub></td>
     <td align="center"><img src="brand/specialists/security/avatar-security-128.png" width="56" alt="Spike Security avatar"><br><b>Security</b><br><sub>β profile</sub></td>
-    <td align="center"><sub>13 roles<br>1 accepted<br>12 β profiles</sub></td>
+    <td align="center"><sub>13 roles<br>2 accepted<br>11 β profiles</sub></td>
   </tr>
 </table>
 
@@ -108,6 +108,7 @@ _Why CPU-only defaults to an 8K context:_ at 32K tokens on the 4-core CPU VM, an
 |---|---|---|---|
 | **Medicine · Round 1** (trained `2026-10-20`, `oasst2` replay, scale `1.0`) | `32.2% → 64.1%` (`+31.92` pts on `2,318` questions) | **`−7.62` pts** (`63.9% → 56.2%` on `800` MMLU-Pro items) | **REJECTED** — exceeded general-knowledge forgetting limit; lost persona framing in live probes. |
 | **Medicine · Round 2** (accepted `2026-11-05`, self-replay 30%, LoRA scale `0.5` in GGUF) | `31.9% → 67.0%` (`+35.07` pts on `2,318` questions, `p < 1e-6`) | **`−0.62` pts** (`63.7% → 63.1%`, McNemar `p = 0.74`) | **ACCEPTED** (`spike-medicine-it13270-s0.5.gguf`, `42,485,024` bytes, SHA-256 `21caa0a0...`). **Scoring caveat (read before quoting `+35.07`):** on the original scorer, the base model left `409` of `1,000` MedMCQA answers and `241` of `818` MMLU-Pro health answers unparsed (counted as wrong vs `26` and `16` for the adapter), which likely inflates the raw delta; re-scored with the newer extractor (`2026-11-23`) the same answers give `+34.56` pts, still accepted, but the base still leaves `631` answers unparsed (adapter `43`), so part of the gain is answer format. Among readable answers only, MedMCQA is `0.467 → 0.660`; on PubMedQA (`0` unparsed base answers) accuracy rose `0.422 → 0.804` (`+38.20` pts). |
+| **Marketing · Round 1** (accepted `2026-12-02`, verified self-distillation from Qwen3.6-35B-A3B, 2048-token window, checkpoint it1400 of 2,991) | Pairwise vs base on `24` held-out tasks, judged in both orders: **win rate `0.729`** (gate `≥ 0.60`, sign test `p = 0.0034`) | **`−0.62` pts** | **ACCEPTED** (`spike-marketing-it1400-s1.gguf`, `42,485,024` bytes, SHA-256 `bca5a8a5...`). **Judge caveat:** the judge (`Qwen3.6-35B-A3B-4bit`) is also the teacher that wrote the training answers, so it may favour its own style; no independent judge was run. |
 | **Finance · Rounds 1 & 2** (rejected `2026-11-09` & `2026-11-11`, 768- and 1536-token windows) | Selection gain cleared `+3.0` pts (`+5.17` in r1; `+7.00` in r2 at scale `0.5`) | **`−3.00` pts** (r1) and **`−2.75` pts** (r2) on `general-select` | **REJECTED** — Finance remains `not accepted yet` (β prompt profile); round 3 tests 45% self-replay. |
 | **Lexical Router (`M9`)** | `116/130 = 0.89` (Wilson 95% CI `0.83–0.93`) | ~1 ms per route, zero model calls | **MEASURED** on `evals/data/router_holdout.jsonl` (130 EN/ES prompts written blind without keyword access; `48/50 = 0.96` on original test split). Real-user traffic not measured yet. |
 
@@ -137,7 +138,7 @@ follows [docs/STATUS.md](docs/STATUS.md).
 |---|---|---|---|---|---|
 | Code license | Apache-2.0 | MIT | Proprietary app, free to use at home and at work; its CLI, SDKs and MLX engine are MIT | Own license since v0.6.6: a branding clause on top of BSD-3-style terms (its docs: not OSI-approved); BSD-3 up to v0.6.5 | Apache-2.0 |
 | Runs models on your computer | Yes, through llama.cpp | Yes (cloud models are optional) | Yes, llama.cpp; MLX on Apple Silicon | Connects to Ollama and OpenAI-compatible servers that run the models | Yes, llama.cpp |
-| Models you get | Downloads one base, Qwen3.5-4B (SHA-256 checked). One specialist adapter (Medicine) accepted, not published yet | A library of many open models from other makers | A catalog of other makers' models (56 listed, 47 local) and Hugging Face search | Whatever its connected servers offer | Downloads models from Hugging Face |
+| Models you get | Downloads one base, Qwen3.5-4B (SHA-256 checked). Two specialist adapters (Medicine, Marketing) accepted, not published yet | A library of many open models from other makers | A catalog of other makers' models (56 listed, 47 local) and Hugging Face search | Whatever its connected servers offer | Downloads models from Hugging Face |
 | Routes a request to a specialist by itself | Yes: lexical router plus a planner for multi-domain requests; specialists are prompt profiles for now | not checked | not checked | Not described in its feature docs; you pick a model or a preset | not checked |
 | OpenAI-compatible API | Yes: `/v1` with `spike-auto` or one specialist; tested with the official `openai` client | Yes, a subset: chat completions, responses, completions, embeddings, models | Yes: responses, chat completions, completions, embeddings, models | Its own API has an OpenAI-compatible chat completions endpoint | Yes: local server at `127.0.0.1:1337/v1` |
 | MCP | Client (stdio, Streamable HTTP) and server; tested with the official MCP SDK, not with Claude Code, Cursor or Codex | Client not checked; its docs offer a web-search MCP server for other clients | MCP host since 0.3.17 | Native since v0.6.31, Streamable HTTP only (stdio via the mcpo proxy) | Supported; needs a model with tool calling |
@@ -163,8 +164,8 @@ What they do that SPIKE does not:
   in `packaging/`, tested on clean GitHub runners; not published or code-signed yet).
 - **SPIKE is new**: it has the measurements in this repository and no track record yet.
 
-Not claimed here: that SPIKE answers better than any of them (only Medicine has an accepted verdict, and it is
-measured against its own base model, not against these apps), or that it is faster (the others were not benchmarked). SPIKE's bet is a
+Not claimed here: that SPIKE answers better than any of them (only Medicine and Marketing have accepted verdicts, and they are
+measured against their own base model, not against these apps), or that it is faster (the others were not benchmarked). SPIKE's bet is a
 router and specialists on one small model that fits a CPU-only 16 GB computer, with numbers published next to the
 command that reproduces them.
 

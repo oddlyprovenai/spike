@@ -35,7 +35,7 @@
       <div>
         <h1>Small specialist models, built to run on an ordinary 16&nbsp;GB computer.</h1>
         <p class="lead">One small base model, an orchestrator that picks the specialist, and your own computer first. External API models work with the same instructions when you choose them.</p>
-        <p class="status"><strong>Early, and honest about it.</strong> One specialist, Medicine, has passed its acceptance test; it is not published yet. The rest are not accepted yet. Every number below comes from a record you can open.</p>
+        <p class="status"><strong>Early, and honest about it.</strong> Two specialists, Medicine and Marketing, have passed their acceptance tests; they are not published yet. The rest are not accepted yet. Every number below comes from a record you can open.</p>
         <p><a class="button" href="#install">Install it</a></p>
       </div>
       <img class="mark" src="assets/spike-mark-512.png" width="512" height="512" alt="SPIKE cactus logo">
@@ -56,6 +56,7 @@
       <ul class="plain">
         <li><strong>The app and the engine:</strong> web interface, orchestrator, provider layer and local llama.cpp runtime are built and tested.</li>
         <li><strong>Medicine:</strong> its adapter passed the acceptance gate on {{med_date}} (details under Measured). It is not published yet.</li>
+        <li><strong>Marketing:</strong> its adapter passed its gate on 2026-12-02: a judge model preferred its answers to the base model's on held-out tasks, without losing general knowledge beyond the limit (figures in the project status). The judge also wrote its training answers, so it may favour that style. It is not published yet.</li>
         <li><strong>The other specialists:</strong> they run as prompt profiles on the base model and the app marks them as beta.</li>
         <li><strong>Tools with permissions:</strong> calculator, workspace files, sandboxed Python and web fetch, each set to allow, ask or deny.</li>
         <li><strong>Memory, projects, documents:</strong> everything is stored locally and can be edited; Word, Excel, PowerPoint and PDF files are written to your workspace.</li>

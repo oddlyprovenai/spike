@@ -4,8 +4,8 @@
 # pairwise sweep (phase 1 without the judge exits 3; then the teacher serves as judge and the same command finishes).
 # One heavy job at a time; run again to continue (each step is skipped once its output exists).
 set -euo pipefail
-cd /Users/spike/Downloads/Spike-m3
-export PATH=/Users/spike/Downloads/Spike/.venv-train/bin:$PATH HF_HUB_DISABLE_XET=1
+cd ~/Downloads/Spike-m3
+export PATH=~/Downloads/Spike/.venv-train/bin:$PATH HF_HUB_DISABLE_XET=1
 MODEL=$HOME/.spike/models/Qwen3.5-4B-Q4_K_M.gguf; CFG=training/configs/marketing.yaml
 JUDGE=mlx-community/Qwen3.6-35B-A3B-4bit; JUDGE_REV=38740b847e4cb78f352aba30aa41c76e08e6eb46
 D=training/data/marketing; R=training/runs/marketing; mkdir -p $D $R

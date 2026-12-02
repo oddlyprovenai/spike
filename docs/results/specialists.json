@@ -2239,9 +2239,183 @@
    "rounds": []
   },
   "marketing": {
-   "status": "base_profile",
-   "accepted": null,
-   "rounds": []
+   "status": "adapter_accepted",
+   "accepted": {
+    "evaluated_as": "spike-marketing-it1400-s1",
+    "date": "2026-12-02",
+    "file": "spike-marketing-it1400-s1.gguf",
+    "sha256": "bca5a8a5947e8ece6817f6468edbc2a1828582d32a4d572366d011628f703811",
+    "reasons": [
+     "marketing-pairwise: win rate 0.729 (need ≥ 0.6), sign test p = 0.003418 (need ≤ 0.05)",
+     "general: -0.62 pts (max drop 1.5)"
+    ],
+    "evidence": "training/runs/marketing/sweep/final/summary.json"
+   },
+   "rounds": [
+    {
+     "round": 1,
+     "sweep": "sweep",
+     "evidence": "training/runs/marketing/sweep/summary.json",
+     "trained_utc": {
+      "started": "2026-11-25T09:27:59Z",
+      "finished": "2026-11-25T20:10:51Z"
+     },
+     "git_commit": "6fe0e307052a15afa4cb8a8ba7c64e024fef2c59",
+     "data": {
+      "train": 2991,
+      "valid": 92,
+      "replay_ratio_actual": 0.35
+     },
+     "rule": {
+      "primary": {
+       "suite": "marketing-pairwise-select",
+       "min_win_rate": 0.6
+      },
+      "regression": {
+       "suite": "general-select",
+       "max_drop_points": 1.5
+      }
+     },
+     "candidates": [
+      {
+       "name": "spike-marketing-it400-s1",
+       "iteration": 400,
+       "scale": 1.0,
+       "select": {
+        "primary": {
+         "suite": "marketing-pairwise-select",
+         "n": 48,
+         "wins": 27,
+         "losses": 4,
+         "ties": 17,
+         "win_rate": 0.7396,
+         "sign_test_p": 3.4e-05
+        },
+        "regression": {
+         "suite": "general-select",
+         "paired_n": 400,
+         "delta_points": -1.75,
+         "p_value": 0.427043
+        }
+       },
+       "passes": false,
+       "reasons": [
+        "marketing-pairwise-select: win rate 0.740 (need ≥ 0.6), sign test p = 3.4e-05 (need ≤ 0.05)",
+        "general-select: -1.75 pts (max drop 1.5)"
+       ]
+      },
+      {
+       "name": "spike-marketing-it800-s1",
+       "iteration": 800,
+       "scale": 1.0,
+       "select": {
+        "primary": {
+         "suite": "marketing-pairwise-select",
+         "n": 48,
+         "wins": 26,
+         "losses": 4,
+         "ties": 18,
+         "win_rate": 0.7292,
+         "sign_test_p": 5.9e-05
+        },
+        "regression": {
+         "suite": "general-select",
+         "paired_n": 400,
+         "delta_points": 3.5,
+         "p_value": 0.119609
+        }
+       },
+       "passes": true,
+       "reasons": [
+        "marketing-pairwise-select: win rate 0.729 (need ≥ 0.6), sign test p = 5.9e-05 (need ≤ 0.05)",
+        "general-select: +3.50 pts (max drop 1.5)"
+       ]
+      },
+      {
+       "name": "spike-marketing-it1400-s1",
+       "iteration": 1400,
+       "scale": 1.0,
+       "select": {
+        "primary": {
+         "suite": "marketing-pairwise-select",
+         "n": 48,
+         "wins": 27,
+         "losses": 3,
+         "ties": 18,
+         "win_rate": 0.75,
+         "sign_test_p": 8e-06
+        },
+        "regression": {
+         "suite": "general-select",
+         "paired_n": 400,
+         "delta_points": 2.5,
+         "p_value": 0.295413
+        }
+       },
+       "passes": true,
+       "reasons": [
+        "marketing-pairwise-select: win rate 0.750 (need ≥ 0.6), sign test p = 8e-06 (need ≤ 0.05)",
+        "general-select: +2.50 pts (max drop 1.5)"
+       ]
+      },
+      {
+       "name": "spike-marketing-it2991-s0.5",
+       "iteration": 2991,
+       "scale": 0.5,
+       "select": {
+        "primary": {
+         "suite": "marketing-pairwise-select",
+         "n": 48,
+         "wins": 10,
+         "losses": 9,
+         "ties": 29,
+         "win_rate": 0.5104,
+         "sign_test_p": 1.0
+        },
+        "regression": {
+         "suite": "general-select",
+         "paired_n": 400,
+         "delta_points": -0.75,
+         "p_value": 0.791366
+        }
+       },
+       "passes": false,
+       "reasons": [
+        "marketing-pairwise-select: win rate 0.510 (need ≥ 0.6), sign test p = 1 (need ≤ 0.05)",
+        "general-select: -0.75 pts (max drop 1.5)"
+       ]
+      }
+     ],
+     "chosen": "spike-marketing-it1400-s1",
+     "verdict": "accepted",
+     "reasons": [
+      "marketing-pairwise: win rate 0.729 (need ≥ 0.6), sign test p = 0.003418 (need ≤ 0.05)",
+      "general: -0.62 pts (max drop 1.5)"
+     ],
+     "final": {
+      "evidence": "training/runs/marketing/sweep/final/summary.json",
+      "pairwise": {
+       "n": 24,
+       "wins": 12,
+       "losses": 1,
+       "ties": 11,
+       "win_rate": 0.7292,
+       "sign_test_p": 0.003418,
+       "judge": "mlx-community/Qwen3.6-35B-A3B-4bit",
+       "caveat": "judge is also the distillation teacher; possible self-preference bias",
+       "prompts": "evals/data/marketing_eval.jsonl",
+       "general": {
+        "suite": "general",
+        "variant": "spike-marketing-it1400-s1",
+        "paired_n": 800,
+        "delta_points": -0.62,
+        "p_value": 0.732684,
+        "run": "~/Downloads/Spike-m3/training/runs/marketing/sweep/final-general/summary.json"
+       }
+      }
+     }
+    }
+   ]
   },
   "science": {
    "status": "base_profile",

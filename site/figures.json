@@ -2,7 +2,7 @@
   "figures": {
     "accepted_count": {
       "source": "spike/specialists/acceptance",
-      "value": "1"
+      "value": "2"
     },
     "cmd_install": {
       "source": "README.md",
@@ -106,7 +106,7 @@
     },
     "others_count": {
       "source": "spike/specialists/catalog.yaml",
-      "value": "12"
+      "value": "11"
     },
     "specialists_count": {
       "source": "spike/specialists/catalog.yaml",

@@ -276,6 +276,20 @@ PubMedQA +38.20) and general −0.62, still ACCEPTED. M14 reads few of these ans
 the 33 answers the re-scoring changed (`HANDCHECK.md`) found 31 read right and 2 misread (an answer that states the
 gold letter first, then quotes another option in a bullet or a justification); both are base answers scored wrong.
 
+**Marketing adapter, round 1: ACCEPTED** (2026-12-02; `training/runs/marketing/sweep/{summary.md,final/summary.json}`,
+`training/runs/marketing/run.json`). Training data: 2,004 marketing chats whose answers were written and checked by
+the open teacher `mlx-community/Qwen3.6-35B-A3B-4bit` (`training/distill.py`) plus 35 % of the base model's own general
+answers (2,223 available); 2,991 steps with mlx at a 2,048-token window on oddlyprovenai's M4 Max under the RAM guard
+(2026-11-25 16:46–20:10 UTC for the last attempt, 9 restarts, exit 0). Selection on 48 tasks of the run's own valid
+split, judged pairwise against the base in both orders: it400 0.740 but general-select −1.75 (fails), it800 0.729 /
++3.50, **it1400 0.750 / +2.50 (chosen)**, final@0.5 0.510. Acceptance, once, on it1400: the 24 held-out prompts of
+`evals/data/marketing_eval.jsonl`, 12 wins, 1 loss, 11 ties, win rate 0.729 (gate ≥ 0.60), sign test p = 0.0034;
+general (MMLU-Pro, 800 paired) −0.62 pts, p = 0.73 (gate: drop ≤ 1.5). **Caveat:** the judge is also the teacher that
+wrote the training answers, so a preference for its own style can inflate the win rate; no independent judge was run.
+The file is `spike-marketing-it1400-s1.gguf`, 42,485,024 bytes, SHA-256
+`bca5a8a5947e8ece6817f6468edbc2a1828582d32a4d572366d011628f703811`; on oddlyprovenai's Mac only, not installed, not published
+(both need oddlyprovenai's OK). Catalog `adapter_status`: `evaluated`.
+
 **Finance adapter, round 1 (768-token window): REJECTED (2026-11-09).** Same recipe and gate as medicine (finance
 +3.0 points at p ≤ 0.05, general drop at most 1.5). Selection suites, best candidates: the final checkpoint at scale 0.5
 finance +5.17 / general −3.00; a second sweep over lower scales, the final checkpoint at 0.25 +1.67 / −5.50, at 0.35

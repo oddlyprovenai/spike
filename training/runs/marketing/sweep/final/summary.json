@@ -22,7 +22,7 @@
     "paired_n": 800,
     "delta_points": -0.62,
     "p_value": 0.732684,
-    "run": "/Users/spike/Downloads/Spike-m3/training/runs/marketing/sweep/final-general/summary.json"
+    "run": "~/Downloads/Spike-m3/training/runs/marketing/sweep/final-general/summary.json"
   },
   "accepted": true,
   "reasons": [

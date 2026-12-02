@@ -1,0 +1,15 @@
+{
+  "specialist": "marketing",
+  "accepted": true,
+  "reasons": [
+    "marketing-pairwise: win rate 0.729 (need ≥ 0.6), sign test p = 0.003418 (need ≤ 0.05)",
+    "general: -0.62 pts (max drop 1.5)"
+  ],
+  "date": "2026-12-02",
+  "evaluated_as": "spike-marketing-it1400-s1",
+  "file": "spike-marketing-it1400-s1.gguf",
+  "bytes": 42485024,
+  "sha256": "bca5a8a5947e8ece6817f6468edbc2a1828582d32a4d572366d011628f703811",
+  "load_scale": 1.0,
+  "evidence": "training/runs/marketing/sweep/final/summary.json"
+}

@@ -105,7 +105,7 @@ def test_recipe_sources_disjoint_selection_and_fail_closed_before_network(domain
     cfg = config(f'training/configs/{domain}.yaml')
     assert cfg['domain_sources'] == [{'source': name + '-train'}]
     assert cfg['replay']['sources'][0]['source'] == 'oasst2'
-    assert cfg['train']['max_seq_length'] == 768
+    assert cfg['train']['max_seq_length'] == 1536   # M8 2026-11-25: 768 kept 2-3 of 32 self-replay answers
     assert set(cfg['decontaminate_against']) == {'mmlu-pro', name + '-eval'}
     assert reg[name + '-train']['split'] != reg[name + '-eval']['split']
     for suffix, role in (('-train', 'train'), ('-eval', 'eval')):

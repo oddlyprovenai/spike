@@ -1,4 +1,4 @@
-2026-11-24T23:40:07Z supervising bash /Users/spike/Downloads/Spike-m3/training/train.sh marketing; Config(swap_growth_gb=2.0, min_free_gb=2.5, resume_free_gb=15.0, resume_stable_min=2.0, max_restarts=20, sample_sec=5.0, grace_sec=30.0, log_every_sec=300.0)
+2026-11-24T23:40:07Z supervising bash ~/Downloads/Spike-m3/training/train.sh marketing; Config(swap_growth_gb=2.0, min_free_gb=2.5, resume_free_gb=15.0, resume_stable_min=2.0, max_restarts=20, sample_sec=5.0, grace_sec=30.0, log_every_sec=300.0)
 2026-11-24T23:40:07Z waiting for 15 GB available for 2 min in a row; available 14.62 GB, swap used 4.47 GB
 2026-11-24T23:41:27Z enough memory, timer started; available 15.03 GB, swap used 4.47 GB
 2026-11-24T23:42:02Z below the threshold, timer reset; available 14.60 GB, swap used 4.47 GB

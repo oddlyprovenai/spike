@@ -104,7 +104,9 @@ def test_figures_equal_the_records() -> None:
     assert figs["med_bytes"] == f"{receipt['bytes']:,}"
     assert figs["med_date"] == receipt["date"]
     assert figs["med_sha256"] == receipt["sha256"]
-    assert figs["accepted_count"] == "1" and figs["specialists_count"] == "13" and figs["others_count"] == "12"
+    accepted = sorted(p.stem for p in (ROOT / "spike/specialists/acceptance").glob("*.json"))
+    assert figs["accepted_count"] == str(len(accepted)) and figs["specialists_count"] == "13"
+    assert figs["others_count"] == str(13 - len(accepted))
     base = summary["suites"]["medicine"]["accuracy"]["base"]["accuracy"]
     tuned = summary["suites"]["medicine"]["accuracy"][v]["accuracy"]
     assert figs["med_base_acc"] == f"{base * 100:.1f} %" and figs["med_acc"] == f"{tuned * 100:.1f} %"
