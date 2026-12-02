@@ -1,0 +1,46 @@
+{
+  "question": "What is an ETF and how does it differ from an investment fund? Answer in two sentences.",
+  "lang": "en",
+  "date": "2026-12-02T15:47:12.441Z",
+  "url": "http://127.0.0.1:8742",
+  "seconds_from_send": {
+    "specialist_chip": 0.035,
+    "reasoning": null,
+    "first_token": 1.862,
+    "done": 3.152
+  },
+  "app_reported_elapsed": "3.1 s",
+  "answer": "An ETF (Exchange Traded Fund) is a type of investment fund that trades on stock exchanges throughout the trading day like a stock, allowing investors to buy and sell shares at current market prices, whereas a traditional investment fund (like a mutual fund) is priced only once daily at the end of each trading day through its net asset value. The key difference is that ETFs offer intraday liquidity and transparency, while traditional funds typically require investors to place orders through fund companies or brokers and receive shares after end-of-day pricing.",
+  "route": [
+    {
+      "name": "Spike Finance",
+      "title": "SPIKE local (llama.cpp) · spike-base · prompt profile (adapter not trained yet)"
+    }
+  ],
+  "app": {
+    "version": "0.1.0",
+    "default_provider": {
+      "id": "spike-local",
+      "name": "SPIKE local (llama.cpp)",
+      "kind": "llamacpp",
+      "model": "spike-base",
+      "local": true
+    },
+    "local_engine": {
+      "running": true,
+      "context": 16384,
+      "model_file": "Qwen3.5-4B-Q4_K_M.gguf",
+      "load_seconds": 1.059
+    },
+    "hardware": {
+      "os": "Darwin",
+      "arch": "arm64",
+      "cpu_model": "Apple M4 Max",
+      "physical_cores": 14,
+      "logical_cores": 14,
+      "total_ram_gb": 36,
+      "available_ram_gb": 12.6,
+      "apple_silicon": true
+    }
+  }
+}
