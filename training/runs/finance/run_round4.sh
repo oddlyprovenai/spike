@@ -2,7 +2,9 @@
 # Finance round 4 (M3): round 2's recipe (replay 0.30, window 1536, the round-2 self-replay file, --fit-domain) with one
 # change: every domain target is the base model's own answer, kept only when correct (training/self_distill.py).
 # Archive round 3 first (training/runs/finance/round3/). Run only when no other heavy job is on the Mac; run again to
-# continue (each step is skipped once its output exists; self_distill resumes its .partial).
+# continue (each step is skipped once its output exists; self_distill resumes its .partial). The answers may instead be
+# generated on Colab in two files (self_distilled.jsonl for FinQA/TAT-QA, self_distilled-sujet.jsonl for Sujet): copy
+# both with their .summary.json into $D and every self_distilled*.jsonl is passed to prepare.
 set -euo pipefail
 cd ~/Downloads/Spike-m3
 export PATH=~/Downloads/Spike/.venv-train/bin:$PATH
@@ -23,8 +25,9 @@ if [ ! -s $D/self_distilled.summary.json ]; then
   log "self_distill: done $(python -c "import json;s=json.load(open('$D/self_distilled.summary.json'));print(s['kept'], 'of', s['questions'], s['sources'])")"
 fi
 if [ ! -f $R/prepare.ok ]; then
-  log "prepare --distilled self_distilled.jsonl --self-replay --fit-domain"
-  python training/prepare.py $CFG --distilled $D/self_distilled.jsonl --self-replay $D/self_replay.jsonl --fit-domain
+  DIST=(); for f in $D/self_distilled*.jsonl; do DIST+=(--distilled "$f"); done
+  log "prepare ${DIST[*]} --self-replay --fit-domain"
+  python training/prepare.py $CFG "${DIST[@]}" --self-replay $D/self_replay.jsonl --fit-domain
   python - <<PY
 import json, sys
 c = json.load(open("$D/manifest.json"))["counts"]
