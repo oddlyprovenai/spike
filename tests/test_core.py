@@ -289,6 +289,23 @@ async def test_orchestrator_multi_with_llm_plan_and_synthesis(tmp_path):
     assert events[-1]["text"] == "FINAL"
 
 
+async def test_a_cut_off_synthesis_gives_the_specialists_full_reports(tmp_path):
+    plan = {"subtasks": [
+        {"id": "t1", "specialist": "marketing", "instruction": "Campaign plan", "depends_on": []},
+        {"id": "t2", "specialist": "finance", "instruction": "ROI estimate", "depends_on": ["t1"]},
+    ]}
+    cut = [StreamEvent(kind="text", text="To launch the"), StreamEvent(kind="done", finish_reason="length")]
+    provider = ScriptedProvider([text(json.dumps(plan)), text("CAMPAIGN"), text("ROI 12%"), text(CHECKED), cut])
+    orch = make_orchestrator(provider, tmp_path)
+    events = [e async for e in orch.run([], "Plan a marketing campaign for our ETF and estimate the ROI of the investment",
+                                        OrchestratorOptions())]
+    done = events[-1]
+    assert done["text"].startswith("To launch the") and "CAMPAIGN" in done["text"] and "ROI 12%" in done["text"]
+    assert "length limit" in done["text"]
+    assert "".join(e["text"] for e in events if e["type"] == "delta" and e.get("specialist") == "core") \
+        .endswith("ROI 12%")  # the user sees what the record keeps
+
+
 async def test_orchestrator_planner_fallback_on_invalid_json(tmp_path):
     provider = ScriptedProvider([text("I cannot do JSON"), text("A"), text("B"), text(CHECKED), text("MERGED")])
     orch = make_orchestrator(provider, tmp_path)

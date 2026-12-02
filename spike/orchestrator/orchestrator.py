@@ -624,6 +624,15 @@ class Orchestrator:
                 context_budget=backend.context_budget, reasoning=opts.reasoning, tag={"specialist": "core"},
             ):
                 yield ev
+            if final.finish_reason == "length" or not final.text.strip():
+                # the merged answer was cut off (or never came): the specialists' own reports are complete, so the
+                # user gets them instead of a fragment (live QA 2026-12-02: a 4-step marketing plan ended mid-sentence)
+                tail = ("\n\n---\n" if final.text.strip() else "") + (
+                    "*The combined answer hit the length limit, so here are the specialists' full answers.*\n\n"
+                    + reports)
+                final.text += tail
+                final.private = final.private or bool(tainted)
+                yield {"type": "delta", "text": tail, "specialist": "core"}
         if opts.forge is not None and verdict is not None:
             _, checks, rounds = outcome
             yield {"type": "forge_report", "verified": verdict.method == "llm", "note": verdict.note,
