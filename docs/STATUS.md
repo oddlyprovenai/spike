@@ -334,6 +334,7 @@ yet measured).
 
 ## Built, not yet measured with real weights
 
+- Live QA of the whole app (`scripts/live_qa.py`, battery `evals/data/live_qa.jsonl`, 53 cases, evaluation only): every specialist asked in Spanish and English with checkable answers (numbers, words, Python that must pass asserts, JSON keys, the router's choice), plus memory, follow-ups, projects with files and instructions, temporary chats, answer contracts, a forced mode, the calculator and Parallel Minds; open answers are saved for review. Tested against the app with a scripted model (`tests/test_live_qa.py`); not yet run with the real model.
 - A stop and resume of training on Apple silicon: the RAM guard ran medicine round 2 on the Mac without stopping it
   (`training/runs/medicine/ramguard.log`); stopped-and-resumed equals uninterrupted is tested with real mlx on Linux
   CPU only. Earlier, the 2026-10-18 run died at step 5,200 of 25,469 when its session ended and the 2026-10-19 one

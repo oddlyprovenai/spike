@@ -6,13 +6,13 @@ Generado desde `docs/team/tasks.json` con `python scripts/team/board.py render`;
 
 | Quién | pendiente | en curso | en revisión | cambios pedidos | hecha | bloqueada | total |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| Claude | 1 | 4 | 0 | 0 | 44 | 0 | 49 |
+| Claude | 2 | 4 | 0 | 0 | 44 | 0 | 50 |
 | Codex | 0 | 0 | 0 | 0 | 16 | 0 | 16 |
 | Gemini | 0 | 0 | 0 | 0 | 17 | 0 | 17 |
 | Opus | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Mac | 1 | 2 | 0 | 0 | 8 | 0 | 11 |
 | oddlyprovenai | 3 | 0 | 0 | 0 | 0 | 0 | 3 |
-| **Total** | **5** | **6** | **0** | **0** | **85** | **0** | **96** |
+| **Total** | **6** | **6** | **0** | **0** | **85** | **0** | **97** |
 
 ## Fase: equipo
 
@@ -89,6 +89,7 @@ Generado desde `docs/team/tasks.json` con `python scripts/team/board.py render`;
 | O5 | Claude | hecha | Revisar la integración del PR #2 | M13 |
 | U10 | Claude | hecha | Revisar e integrar las ramas de Gemini Ultra (U1 a U9) | U0 |
 | O6 | Claude | hecha | Quitar datos personales de los archivos públicos del repositorio (OPSEC) | - |
+| Q1 | Claude | pendiente | Prueba en vivo de toda la app con el modelo real (live QA) | - |
 
 ## Fase: modelos
 
