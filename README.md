@@ -25,6 +25,11 @@
 
 <!-- DEMO_SLOT (task L1): the unedited real-time recording from web/e2e/demo.mjs with real weights goes here; see docs/DEMO.md. -->
 
+<p align="center">
+  <img src="docs/demo/en/demo.gif" width="720" alt="SPIKE answering a question with the local Qwen3.5-4B model">
+</p>
+<p align="center"><sub>Real time, nothing cut: an Apple M4 Max (36 GB), Qwen3.5-4B Q4_K_M via llama.cpp, answer done in 3.15 s (<a href="docs/demo/README.md">record</a>, <a href="docs/demo/es/demo.gif">en español</a>). The Finance answer here is the β prompt profile.</sub></p>
+
 ## Install in 3 commands
 
 Requirements: Python 3.11+, Node.js 18+ (when building from source), ~3 GB disk for the default quantized model (`Qwen3.5-4B` `Q4_K_M`), 16 GB RAM recommended (`--no-model` skips the 2.74 GB download if you only want external API providers or a dry-run check).
