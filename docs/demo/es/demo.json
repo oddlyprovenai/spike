@@ -1,0 +1,46 @@
+{
+  "question": "¿Qué es un ETF y en qué se diferencia de un fondo de inversión? Responde en dos frases.",
+  "lang": "es",
+  "date": "2026-12-02T15:46:56.247Z",
+  "url": "http://127.0.0.1:8742",
+  "seconds_from_send": {
+    "specialist_chip": 0.037,
+    "reasoning": null,
+    "first_token": 3.724,
+    "done": 4.811
+  },
+  "app_reported_elapsed": "4.8 s",
+  "answer": "Un ETF (Exchange Traded Fund) es un fondo de inversión que se cotiza en bolsa como un activo, permitiendo a los inversores comprarlo y venderlo a lo largo del día con precios de mercado en tiempo real. A diferencia de los fondos de inversión tradicionales, que se compran y venden únicamente al finalizar la jornada de trading (precio de cierre), los ETFs ofrecen mayor liquidez y flexibilidad en su operación diaria.",
+  "route": [
+    {
+      "name": "Spike Finance",
+      "title": "SPIKE local (llama.cpp) · spike-base · perfil de instrucciones (adaptador aún no entrenado)"
+    }
+  ],
+  "app": {
+    "version": "0.1.0",
+    "default_provider": {
+      "id": "spike-local",
+      "name": "SPIKE local (llama.cpp)",
+      "kind": "llamacpp",
+      "model": "spike-base",
+      "local": true
+    },
+    "local_engine": {
+      "running": true,
+      "context": 16384,
+      "model_file": "Qwen3.5-4B-Q4_K_M.gguf",
+      "load_seconds": 1.059
+    },
+    "hardware": {
+      "os": "Darwin",
+      "arch": "arm64",
+      "cpu_model": "Apple M4 Max",
+      "physical_cores": 14,
+      "logical_cores": 14,
+      "total_ram_gb": 36,
+      "available_ram_gb": 12.9,
+      "apple_silicon": true
+    }
+  }
+}
