@@ -38,19 +38,31 @@ BATTERY = ROOT / "evals" / "data" / "live_qa.jsonl"
 NUMBER = re.compile(r"-?\d+(?:[.,]\d+)*")
 
 
-def events(response: httpx.Response) -> list[dict]:
-    return [json.loads(line[6:]) for line in response.text.splitlines() if line.startswith("data: ")]
+STALL_SECONDS = 900  # no byte from the server for this long ends a case as a timeout
 
 
 def chat(client: httpx.Client, message: str, **body: Any) -> dict:
     """One /api/chat turn: the final text, the route, the tools called, the conversation id and the time it took."""
     started = time.perf_counter()
-    r = client.post("/api/chat", json={"message": message, **body}, timeout=900)
+    evs: list[dict] = []
+    stalled = None
+    try:
+        with client.stream("POST", "/api/chat", json={"message": message, **body}, timeout=STALL_SECONDS) as r:
+            if r.status_code != 200:
+                r.read()
+                return {"error": f"HTTP {r.status_code}: {r.text[:300]}", "text": "",
+                        "seconds": round(time.perf_counter() - started, 2)}
+            for line in r.iter_lines():
+                if line.startswith("data: "):
+                    evs.append(json.loads(line[6:]))
+    except httpx.TimeoutException:  # the server went quiet: keep what it sent and say where it stopped
+        last = evs[-1].get("type") if evs else "nothing"
+        stalled = f"timeout: no output for {STALL_SECONDS} s (last event: {last})"
     seconds = round(time.perf_counter() - started, 2)
-    if r.status_code != 200:
-        return {"error": f"HTTP {r.status_code}: {r.text[:300]}", "text": "", "seconds": seconds}
-    evs = events(r)
     done = next((e for e in reversed(evs) if e.get("type") == "done"), {})
+    if stalled:
+        partial = "".join(e.get("text") or "" for e in evs if e.get("type") == "delta")
+        done = {"text": partial, "error": stalled}
     route = next((e for e in evs if e.get("type") == "route"), {})
     conv = next((e.get("id") for e in evs if e.get("type") == "conversation"), None)
     errors = [e.get("message") or e.get("error") for e in evs if e.get("type") == "error"]

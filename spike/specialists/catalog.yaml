@@ -1215,6 +1215,16 @@ specialists:
     sensitive: true
     tools: [ask_user, web_fetch, read_file, list_dir, create_docx]
     keywords:
+      desistimiento: 4
+      derecho de desistimiento: 4
+      right of withdrawal: 4
+      cooling-off period: 4
+      garantía legal: 4
+      periodo de garantía: 3
+      compra online: 2
+      compras online: 2
+      comprado online: 2
+      comprado por internet: 2
       law: 3
       legal: 3
       contract: 4
@@ -1827,6 +1837,15 @@ specialists:
     sensitive: false
     tools: [ask_user, calculator, python, read_file, list_dir]
     keywords:
+      moles: 3
+      molar mass: 4
+      avogadro: 4
+      rayleigh: 4
+      dispersión de la luz: 4
+      light scattering: 4
+      cielo es azul: 4
+      sky is blue: 4
+      sky blue: 3
       physics: 4
       chemistry: 4
       molecule: 3
@@ -2423,6 +2442,15 @@ specialists:
     tools: [ask_user, data_describe, data_sql, data_chart, data_forecast, data_python, read_file, list_dir, calculator, create_xlsx,
             create_docx, create_pdf, geo_map, geo_measure]
     keywords:
+      recall: 1.5
+      f1 score: 4
+      f1-score: 4
+      matriz de confusión: 4
+      confusion matrix: 4
+      clasificador: 3
+      classifier: 3
+      falsos positivos: 2
+      false positives: 2
       sql: 4
       query: 2
       database: 3
@@ -3406,6 +3434,11 @@ specialists:
     sensitive: false
     tools: [ask_user, read_file, write_file, web_fetch, create_docx, create_pdf]
     keywords:
+      microrrelato: 4
+      microrrelatos: 4
+      flash fiction: 4
+      minicuento: 4
+      micro-relato: 4
       essay: 4
       rewrite: 4
       proofread: 4

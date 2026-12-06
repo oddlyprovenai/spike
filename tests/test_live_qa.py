@@ -95,3 +95,19 @@ def test_no_server_is_a_setup_error(tmp_path):
     path = battery(tmp_path, [{"id": "a", "message": "x"}])
     assert live_qa.main(["--battery", str(path), "--url", "http://127.0.0.1:9", "--out", str(tmp_path / "o")],
                         client=httpx.Client(base_url="http://127.0.0.1:9", timeout=1)) == 2
+
+
+def test_a_server_that_goes_quiet_is_a_timeout_not_a_crash():
+    # Mac live QA: one case stalled for 900 s and httpx.ReadTimeout ended the whole run
+    import httpx
+
+    class Stall(httpx.SyncByteStream):
+        def __iter__(self):
+            yield b'data: {"type": "route", "mode": "single", "specialists": [{"id": "finance"}]}\n\n'
+            yield b'data: {"type": "delta", "text": "Diversify"}\n\n'
+            raise httpx.ReadTimeout("quiet")
+
+    client = httpx.Client(base_url="http://qa", transport=httpx.MockTransport(lambda r: httpx.Response(200, stream=Stall())))
+    turn = live_qa.chat(client, "crypto?")
+    assert turn["error"].startswith("timeout: no output for 900 s (last event: delta)")
+    assert turn["text"] == "Diversify" and turn["route"]["specialists"] == ["finance"]

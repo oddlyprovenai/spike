@@ -8,6 +8,7 @@ import re
 import unicodedata
 from bisect import bisect_left
 from dataclasses import dataclass, field
+from decimal import ROUND_HALF_UP, Decimal
 from difflib import SequenceMatcher
 from functools import cached_property
 
@@ -33,6 +34,7 @@ TOKEN = re.compile(r"[^\W_]+")
 MARKDOWN = re.compile(r"[*_`~]+")
 SPACE_THOUSANDS = re.compile(r"(?<=\d)[   ](?=\d{3}(?!\d))")  # 1 200 with a no-break space
 NUMBER = re.compile(r"(?<![\w.,])(?:\d{1,3}(?:[.,]\d{3})+|\d+)(?:[.,]\d+)?(?!\w)")
+PERCENT = re.compile(r"(\d[\d.,]*)\s*(?:%|por ciento|percent)")
 URL = re.compile(r"https?://[^\s)\]>\"'«»“”]+[^\s)\]>\"'«»“”.,;:!?]")
 EMAIL = re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+")
 FILENAME = re.compile(r"(?<![\w/.-])(?:[\w-]+/)*[\w-]+(?:\.[\w-]+)*\.(?:md|txt|py|js|ts|tsx|json|jsonl|csv|tsv|pdf|docx|"
@@ -200,6 +202,21 @@ class Support:
         return self.ok and (self.anchors > 0 or self.overlap >= ANCHORED_MIN)
 
 
+def _computed(n: Number, percent: bool, have: frozenset[str]) -> bool:
+    """A claim's number that a tool's arithmetic printed another way: '17 %' for 0.17, or '397,80' / '1.628,89' for
+    397.79999999999995 / 1628.894626777442 (rounded half up to the claim's own decimals; whole numbers must match)."""
+    exact = [Decimal(h) for h in have]
+    for v in n.values:
+        d = Decimal(v)
+        if percent and d.scaleb(-2) in exact:
+            return True
+        places = -d.as_tuple().exponent
+        if places > 0 and any(-h.as_tuple().exponent > places
+                              and h.quantize(Decimal(1).scaleb(-places), ROUND_HALF_UP) == d for h in exact):
+            return True
+    return False
+
+
 def _has_name(name: str, passage: str, pstems: set[str]) -> bool:
     folded = fold(name)
     if folded.startswith("http") or "@" in folded:  # a URL or an e-mail address: as written
@@ -217,11 +234,11 @@ def support(claim: str, passage: str, acronyms: bool = True) -> Support:
     wanted = content_words(claim)
     folded = fold(passage)
     pstems = {stem(w) for w in TOKEN.findall(folded)}
-    overlap = sum(1 for w in wanted if w in pstems) / len(wanted) if wanted else 0.0
     have = number_set(passage)
+    percents = set(PERCENT.findall(fold(claim)))
     missing, anchors = [], 0
     for n in numbers(claim):
-        if n.values & have:
+        if n.values & have or _computed(n, n.raw in percents, have):
             anchors += 1
         else:
             missing.append(n.raw)
@@ -230,7 +247,10 @@ def support(claim: str, passage: str, acronyms: bool = True) -> Support:
             anchors += 1
         else:
             missing.append(name)
-    overlap = round(overlap, 3)
+    # the digits of a number that matched (397,80 against 397.79999999999995) count as words the passage has
+    numbers_ok = not any(any(ch.isdigit() for ch in m) for m in missing)
+    hits = sum(1 for w in wanted if w in pstems or (numbers_ok and w.isdigit()))
+    overlap = round(hits / len(wanted) if wanted else 0.0, 3)
     return Support(score=0.0 if missing else overlap, overlap=overlap, missing=missing, anchors=anchors)
 
 

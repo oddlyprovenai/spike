@@ -145,7 +145,7 @@ const es = {
     badLimit: "Escribe un número válido: enteros desde 1 para los tokens y desde 0 para el resto.",
     badId: "El identificador solo admite minúsculas, números y guiones (hasta 41 caracteres).",
     badUrl: "La dirección debe empezar por http:// o https:// y no llevar espacios.",
-    reasoningHint: "Solo lo aplican los modelos locales (llama.cpp); los proveedores externos lo ignoran.",
+    reasoningHint: "Solo lo aplican los modelos locales (llama.cpp), donde «Por defecto» es desactivado: los especialistas se entrenaron y midieron así. Los proveedores externos lo ignoran.",
     rules: {
       custom_instructions: "Las instrucciones deben ser texto de hasta 20000 caracteres.",
       specialist_instructions: "Las instrucciones de cada especialista deben ser texto de hasta 20000 caracteres.",
@@ -930,7 +930,7 @@ const en: Dict = {
     badLimit: "Enter a valid number: whole numbers from 1 for tokens and from 0 for the rest.",
     badId: "The ID only allows lower-case letters, numbers and hyphens (up to 41 characters).",
     badUrl: "The address must start with http:// or https:// and have no spaces.",
-    reasoningHint: "Only local models (llama.cpp) apply it; external providers ignore it.",
+    reasoningHint: "Only local models (llama.cpp) apply it, where \"Model default\" means off: the specialists were trained and measured that way. External providers ignore it.",
     rules: {
       custom_instructions: "Instructions must be text of up to 20000 characters.",
       specialist_instructions: "Each specialist's instructions must be text of up to 20000 characters.",

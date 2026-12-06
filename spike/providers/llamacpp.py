@@ -27,6 +27,15 @@ def explicit_lora(ids: Iterable[int], selected: int | None) -> list[dict[str, An
     return [{"id": i, "scale": 1.0 if i == selected else 0.0} for i in sorted(ids)]
 
 
+# Sampling recommended on the Qwen3.5-4B model card (huggingface.co/Qwen/Qwen3.5-4B, "general tasks" rows), used when
+# the caller sets no temperature; presence_penalty 1.5 is the card's guard against repetition (live QA: a short
+# story fell into a sentence loop at llama-server's defaults). An explicit temperature (planner, evals) is left alone.
+QWEN35_SAMPLING = {
+    "instruct": {"temperature": 0.7, "top_p": 0.8, "top_k": 20, "min_p": 0.0, "presence_penalty": 1.5},
+    "thinking": {"temperature": 1.0, "top_p": 0.95, "top_k": 20, "min_p": 0.0, "presence_penalty": 1.5},
+}
+
+
 class LlamaCppProvider(OpenAICompatProvider):
     def __init__(self, *args: Any, **kwargs: Any):
         super().__init__(*args, **kwargs)
@@ -64,8 +73,13 @@ class LlamaCppProvider(OpenAICompatProvider):
     def extra_body(self, request: ChatRequest) -> dict[str, Any]:
         same_adapter = self._last_adapter is not False and self._last_adapter == request.adapter
         body: dict[str, Any] = {"cache_prompt": same_adapter, "id_slot": 0, "timings_per_token": False}
-        if request.reasoning is not None:
-            body["chat_template_kwargs"] = {"enable_thinking": bool(request.reasoning)}
+        # Qwen3.5 thinks by default; SPIKE's adapters were trained and measured with thinking off, so "no choice"
+        # means off here too (live QA: with the template default, simple answers took minutes and a code answer
+        # spent its whole token budget thinking)
+        body["chat_template_kwargs"] = {"enable_thinking": bool(request.reasoning)}
+        if request.temperature is None:  # caller left sampling to the model: Qwen3.5 card presets
+            preset = QWEN35_SAMPLING["thinking" if request.reasoning else "instruct"]
+            body.update({k: v for k, v in preset.items() if k != "top_p" or request.top_p is None})
         lora = getattr(request, "_resolved_lora", None)
         if lora:  # no adapters loaded -> nothing to select
             body["lora"] = lora

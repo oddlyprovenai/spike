@@ -426,3 +426,17 @@ async def test_an_answer_that_must_be_json_is_not_labelled(tmp_path):
     provider = ScriptedProvider([text('{"dias": 60}')])
     events = await run_core(provider, tmp_path, trust=True, json_schema=schema)
     assert events[-1]["type"] == "done" and "trust" not in [e["type"] for e in events]
+
+
+def test_a_calculator_result_backs_a_percent_or_a_rounded_figure():
+    # live QA: "17 % of 2,340" and a compound-interest total came out unchecked although the calculator had printed them
+    from spike.trust.match import support
+
+    def backed(claim, printed):
+        return support(claim, f"calculator {printed}", acronyms=False).backs
+
+    assert backed("El 17 % de 2.340 es 397,80 €.", "0.17*2340 = 397.79999999999995")
+    assert backed("Tendrás 1.628,89 € tras 10 años.", "1000*(1+0.05)**10 = 1628.894626777442")
+    assert not backed("El 18 % de 2.340 es 397,8.", "2340*0.17 = 397.8")  # a changed figure still fails
+    assert not backed("Tendrás 1.629 € tras 10 años.", "1000*(1+0.05)**10 = 1628.894626777442")  # whole numbers exact
+    assert not backed("Son 397,9.", "2340*0.17 = 397.8")

@@ -148,6 +148,17 @@ async def test_llamacpp_selects_adapter_per_request():
     assert bodies[0]["lora"] == [{"id": 0, "scale": 0.0}, {"id": 1, "scale": 1.0}]
     assert bodies[0]["chat_template_kwargs"] == {"enable_thinking": False}
     assert bodies[1]["lora"] == [{"id": 0, "scale": 0.0}, {"id": 1, "scale": 0.0}]  # base model only
+    # no choice = thinking off: the adapters were trained and measured without it, and Qwen3.5 thinks by default
+    # (live QA: simple questions took 5-10 min and a code answer spent its whole budget thinking)
+    assert bodies[1]["chat_template_kwargs"] == {"enable_thinking": False}
+    await collect(p, ChatRequest(messages=[Message(role="user", content="q")], reasoning=True))
+    assert bodies[2]["chat_template_kwargs"] == {"enable_thinking": True}
+    # no temperature = the model card's presets; an explicit temperature keeps llama-server's other defaults
+    assert {k: bodies[1][k] for k in ("temperature", "top_p", "top_k", "min_p", "presence_penalty")} == {
+        "temperature": 0.7, "top_p": 0.8, "top_k": 20, "min_p": 0.0, "presence_penalty": 1.5}
+    assert (bodies[2]["temperature"], bodies[2]["top_p"]) == (1.0, 0.95)
+    await collect(p, ChatRequest(messages=[Message(role="user", content="q")], temperature=0.1))
+    assert bodies[3]["temperature"] == 0.1 and "presence_penalty" not in bodies[3]
 
     events = await collect(p, ChatRequest(messages=[Message(role="user", content="q")], adapter="spike-law"))
     assert events[0].kind == "error" and "not loaded" in events[0].text
