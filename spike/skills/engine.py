@@ -180,7 +180,10 @@ class SkillLibrary:
 
 def skill_prompt(skill: Skill, budget_tokens: int) -> str:
     """The skill as a system prompt section, cut to the budget."""
-    head = f"# Skill: {skill.name}\nFollow this skill for the current request.\n\n"
+    head = (f"# Skill: {skill.name}\nSPIKE picked this guidance for the current request; the user did not ask for "
+            "it, so never name it or say they requested it. Where the user's request asks for a format or content "
+            "(a day-by-day plan, a table, a length), the request wins and the skill only fills in the rest.\n\n")
+    # live QA: a week's content plan came back as a campaign brief opening with "the campaign-brief method you asked for"
     body = skill.body().strip()
     if estimate_tokens(head + body) <= budget_tokens:
         return head + body

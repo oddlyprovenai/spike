@@ -237,3 +237,17 @@ def test_skill_events_reach_the_web_app_and_history(api):
     assert any(e["type"] == "skill" and e["names"] == ["financial-ratio-analysis"] for e in events)
     conv = client.get(f"/api/conversations/{events[0]['id']}").json()
     assert conv["messages"][-1]["meta"]["skills"] == ["financial-ratio-analysis"]
+
+
+def test_a_skill_prompt_never_reads_as_the_users_request():
+    # live QA mkt-3: the answer opened with "la metodología de campaign-brief que solicitaste"
+    from spike.skills.engine import skill_prompt
+
+    class S:
+        name = "campaign-brief"
+
+        def body(self):
+            return "Write the brief."
+
+    head = skill_prompt(S(), 2000)
+    assert "did not ask for it" in head and "the request wins" in head and head.endswith("Write the brief.")

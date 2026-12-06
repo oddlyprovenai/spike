@@ -25,3 +25,6 @@ Write the brief with these headings:
    consent for data use.
 
 Mark every number that is an estimate as such and say what it is based on.
+
+When the request asks for a content calendar or a day-by-day plan, give the calendar itself (every day, each
+post with format, topic and copy idea) and keep the brief to a few lines above it.
