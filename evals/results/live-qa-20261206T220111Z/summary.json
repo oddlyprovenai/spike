@@ -1,0 +1,129 @@
+{
+  "url": "http://127.0.0.1:8743",
+  "battery": "live_qa.jsonl",
+  "started_utc": "20261206T220111Z",
+  "system": {
+    "version": "0.1.0",
+    "hardware": {
+      "os": "Darwin",
+      "arch": "arm64",
+      "cpu_model": "Apple M4 Max",
+      "physical_cores": 14,
+      "logical_cores": 14,
+      "total_ram_gb": 36.0,
+      "available_ram_gb": 14.2,
+      "apple_silicon": true,
+      "cpu_flags": [
+        "neon"
+      ]
+    },
+    "recommendation": {
+      "quant": "Q8_0",
+      "context": 65536,
+      "kv_cache_type": "q8_0",
+      "threads": 14,
+      "gpu_layers": 99,
+      "notes": []
+    },
+    "runtime": {
+      "running": true,
+      "pid": 36081,
+      "base_url": "http://127.0.0.1:8737",
+      "model": "~/Downloads/Spike-qa/home/models/Qwen3.5-4B-Q4_K_M.gguf",
+      "adapters": [
+        "~/Downloads/Spike-qa/home/adapters/spike-marketing.gguf",
+        "~/Downloads/Spike-qa/home/adapters/spike-medicine.gguf"
+      ],
+      "context": 32768,
+      "load_seconds": 0.767,
+      "rss_mb": 9103.0,
+      "log": "~/Downloads/Spike-qa/home/logs/llama-server.log"
+    },
+    "secrets_backend": "file-0600",
+    "home": "~/Downloads/Spike-qa/home"
+  },
+  "cases": 53,
+  "pass": 31,
+  "fail": 5,
+  "review": 17,
+  "routing": {
+    "checked": 43,
+    "correct": 43
+  },
+  "median_seconds": 5.8,
+  "by_category": {
+    "business": {
+      "fail": 1,
+      "pass": 1
+    },
+    "code": {
+      "pass": 4
+    },
+    "complex": {
+      "fail": 1,
+      "review": 1
+    },
+    "contracts": {
+      "pass": 1
+    },
+    "core": {
+      "review": 1,
+      "pass": 2
+    },
+    "data": {
+      "pass": 3
+    },
+    "education": {
+      "review": 2
+    },
+    "finance": {
+      "pass": 2,
+      "review": 2
+    },
+    "law": {
+      "review": 1,
+      "fail": 2
+    },
+    "marketing": {
+      "review": 2,
+      "pass": 2
+    },
+    "math": {
+      "pass": 4
+    },
+    "medicine": {
+      "review": 2,
+      "pass": 2
+    },
+    "memory": {
+      "pass": 2
+    },
+    "modes": {
+      "pass": 1,
+      "review": 1
+    },
+    "multi": {
+      "review": 1
+    },
+    "privacy": {
+      "pass": 1
+    },
+    "projects": {
+      "pass": 1,
+      "fail": 1
+    },
+    "science": {
+      "pass": 3
+    },
+    "security": {
+      "pass": 2,
+      "review": 1
+    },
+    "tools": {
+      "review": 1
+    },
+    "writing": {
+      "review": 2
+    }
+  }
+}

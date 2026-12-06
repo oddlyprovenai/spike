@@ -19,7 +19,9 @@ def extract_choice(text: str, n_options: int = 10) -> str | None:
     (X)' too); the last
     line that is only the letter ('**B**'), looked for through up to three short trailing note lines
     ('Confidence: moderate', a clinician disclaimer) that name no letter; the last 'option is X' or 'Option: X'; the
-    last 'option X is (the) correct/right/best/answer', 'we select option X' or 'correct letter: X'; and the last
+    last 'option X is (the) correct/right/best/answer', 'we select option X' or 'correct letter: X' (but when the
+    answer opens with a lone letter and a 'Justification:' heading, that letter, unless a later pick or a 'Therefore'
+    / 'Conclusion' line naming one option revises it: M16 #23); and the last
     standalone 'X.' or 'X)'. A verdict against a letter ('option X is wrong', 'Answer: Option X is not ...') never
     counts for the option rules, and letters beyond `n_options` are ignored."""
     letters = "ABCDEFGHIJ"[:n_options]
@@ -49,6 +51,26 @@ def extract_choice(text: str, n_options: int = 10) -> str | None:
             return m.group(1)
         if len(ln) > 300 or any(re.search(rule, ln + " ") for rule in (stated, affirmed, loose)):
             break
+    # an answer that opens with its letter and then a 'Justification:' heading (M16 #23): what the justification
+    # calls correct or wrong is about the options it weighs, not a new pick
+    if len(lines) > 1 and (m := re.fullmatch(rf"{deco}([{letters}])[\s*_)\].:]*", lines[0])) and \
+            re.match(r"[#\s*_]*(?i:justification|explanation|rationale|reasoning)\b[\s*_]*[:：]?", lines[1]):
+        # a later pick ('the correct choice is A', 'we select option A', 'option A is the answer') is a revision
+        # and still wins; 'option X is correct' there usually judges a statement, so it does not
+        picks = rf"{stated}|(?i:\b(?:option|choice)){deco}{letter}[*_)\]]*\s+(?i:is)\s+(?i:the\s+)?(?i:answer)\b" \
+                rf"|(?i:\b(?:we|i)\s+(?:(?:would|will|should|therefore|thus|then|now)\s+)*(?:select|choose|pick)\b)" \
+                rf"{deco}{opt}{against}"
+        found = [g for match in re.finditer(picks, body) for g in match.groups() if g]
+        # so is the last 'Therefore ...' / 'Conclusion: ...' line that names exactly one option, as '**E**',
+        # '(Option A)' or '(A)'
+        for ln in reversed(lines[2:]):
+            if re.match(r"[*\s_-]*(?i:therefore|thus|conclusion|in conclusion|final answer)\b", ln):
+                named = set(re.findall(rf"\*\*([{letters}])\*\*|\((?i:option\s+)?([{letters}])\)", ln))
+                named = {a or b for a, b in named}
+                if len(named) == 1:
+                    found.append(named.pop())
+                    break
+        return found[-1] if found else m.group(1)
     if found := re.findall(stated, body):
         return found[-1]
     if found := [m.group(m.lastindex) for m in re.finditer(affirmed, body)]:
@@ -59,6 +81,7 @@ def extract_choice(text: str, n_options: int = 10) -> str | None:
 
 _TEXT_CUE = re.compile(r"(?i:\b(?:(?:final|correct|best|right)\s+)?(?:answer|option|choice|diagnosis)"
                        r"(?:\s+selection)?(?:[*_]*\s+is\b|[*_]*\s*[:：]))[\s*_]*")
+_LIST_ITEM = re.compile(r"[ \t]*(?:[*\-•+]|\d+[.)])\s")
 _CLAUSE_END = re.compile(r"\*\*|[.;,!?](?=\s|$)|\s+(?:because|as|since|which|given|due)\b|\s+[—–-]\s|\s\(")
 
 
@@ -86,6 +109,9 @@ def extract_option_text(text: str, options: list[str]) -> str | None:
     body = strip_think(text)
     stated = None
     for m in _TEXT_CUE.finditer(body):
+        # 'we examine each option:' followed by a bulleted list introduces the options, it does not state one (M16 #8)
+        if "\n" in m.group(0) and _LIST_ITEM.match(body[m.start() + m.group(0).index("\n"):].lstrip("\n")):
+            continue
         rest = body[m.end():].split("\n", 1)[0]
         for candidate in (_plain(rest), _plain(_CLAUSE_END.split(rest, 1)[0])):
             if candidate in picks:
