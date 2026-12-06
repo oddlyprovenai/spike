@@ -117,3 +117,17 @@ def test_a_spanish_thousands_dot_reads_both_ways():
     # Mac live QA: "4.200 euros" was read only as 4.2 and a right answer failed
     assert 4200 in live_qa.numbers("El presupuesto es de 4.200 euros") and 4.2 in live_qa.numbers("4.200")
     assert live_qa.numbers("3.14") == [3.14]
+
+
+def test_a_question_from_spike_gets_an_answer_and_counts_as_needless(env, tmp_path):
+    # Mac live QA round 2: three cases asked the user and waited 900 s for an answer the script never sent
+    from tests.helpers import call
+
+    client, scripts = env
+    scripts["spike-local"]._script = [call("ask_user", {"question": "¿Qué ciudad?"}), text("Asumo Madrid. DAFO listo.")]
+    path = battery(tmp_path, [{"id": "q", "category": "business", "message": "Hazme un DAFO", "expect": {}}])
+    out = tmp_path / "out"
+    assert live_qa.main(["--battery", str(path), "--out", str(out)], client=client) == 1
+    row = json.loads((out / "results.jsonl").read_text().splitlines()[0])
+    assert row["status"] == "fail" and "asked: ¿Qué ciudad?" in json.dumps(row, ensure_ascii=False)
+    assert "Asumo Madrid" in json.dumps(row, ensure_ascii=False)

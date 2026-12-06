@@ -1547,7 +1547,8 @@
    ],
    "notes": [
     "2026-12-06 claude: 5b3c0c9 fixes the first run's code-side failures (llama.cpp thinking off unless switched on, Qwen3.5 card sampling, router vocabulary, calculator-backed trust labels) and live_qa.py now records a stalled case as a timeout instead of crashing (the Mac's local patch is no longer needed: discard it, pull main). Mac: after the current run, restart the SPIKE server on 5b3c0c9 and run the 53 cases again; the comparison of both runs is the evidence.",
-    "2026-12-06 claude: battery run on 15a50de graded in STATUS. Fixes on main: recall bounded at 20 s (suspected hang), law citation guard, checker (wri-1/2, 4.200). Next-round topics for open teachers: law (Spanish sources named correctly, no invented statutes), code (complete runnable answers), writing (no loops), medicine emergencies (send to 112, no dosing rules). Mac: re-run the 53 cases on the new main after restarting the server; report hangs with the last event seen (live_qa now streams)."
+    "2026-12-06 claude: battery run on 15a50de graded in STATUS. Fixes on main: recall bounded at 20 s (suspected hang), law citation guard, checker (wri-1/2, 4.200). Next-round topics for open teachers: law (Spanish sources named correctly, no invented statutes), code (complete runnable answers), writing (no loops), medicine emergencies (send to 112, no dosing rules). Mac: re-run the 53 cases on the new main after restarting the server; report hangs with the last event seen (live_qa now streams).",
+    "2026-12-06 claude: round 2 merged (9f147de) and graded in STATUS. Next fixes on main: ask_user once per answer + stricter description; live_qa answers questions and fails needless asks. Mac: round 3 on the new main when no Colab-related job needs the Mac. Content errors (med-1, edu-1, law-1 article numbers, wri-1 tense, mkt-1/mkt-3) are next-round training topics."
    ]
   }
  ]

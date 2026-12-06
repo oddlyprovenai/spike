@@ -85,9 +85,11 @@ class AskUser(Tool):
     handles it (it needs the user, not code); `run` is only reached outside the app's loop."""
 
     name = "ask_user"
-    description = ("Ask the user a question and wait for the answer, when you cannot continue well without "
-                   "information or a decision only they have (a missing detail, a choice between options). Do not "
-                   "use it for what you can find out or safely assume.")
+    description = ("Ask the user one question and wait for the answer. Use it only when a wrong guess would make "
+                   "the whole answer useless or cause harm (which of their files to change, which account to use). "
+                   "Do not ask before an explanation, analysis, plan, draft or calculation the request already "
+                   "describes: answer it, state the assumption you made, and offer to adjust. Do not ask what a file "
+                   "you read or the conversation already says.")
     parameters = {"type": "object", "properties": {
         "question": {"type": "string", "description": "one clear question"},
         "options": {"type": "array", "items": {"type": "string"},
@@ -97,6 +99,9 @@ class AskUser(Tool):
     async def run(self, args: dict[str, Any]) -> ToolResult:
         return ToolResult(ok=False, content=NO_ONE_TO_ASK)
 
+
+ASKED_ALREADY = ("error: you already asked the user once in this answer; continue with your best assumption and "
+                 "say what you assumed")
 
 NO_ONE_TO_ASK = ("error: nobody can answer questions here; continue with your best assumption and say what you "
                  "assumed")

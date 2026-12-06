@@ -258,3 +258,27 @@ def test_an_unknown_api_route_is_a_404_even_when_the_web_app_is_built(env, tmp_p
         assert client.get(path).status_code == 404, path
     page = client.get("/projects/anything")
     assert page.status_code == 200 and "<title>SPIKE</title>" in page.text
+
+
+async def test_a_specialist_asks_at_most_once_per_answer():
+    # live QA: specialists stopped to ask before a SWOT analysis and after reading the project file
+    from spike.agent.loop import AgentRun, run_agent
+    from spike.tools.base import PermissionBroker
+    from spike.tools.builtin import ASKED_ALREADY, AskUser
+
+    broker = PermissionBroker()
+    provider = ScriptedProvider([call("ask_user", {"question": "¿País?"}), call("ask_user", {"question": "¿Y año?"}),
+                                 text("España, 2026 asumido.")])
+
+    async def answer():
+        import asyncio
+        while not broker.questions:
+            await asyncio.sleep(0.01)
+        broker.answer(next(iter(broker.questions)), "España")
+
+    import asyncio
+    helper = asyncio.create_task(answer())
+    events = [ev async for ev in run_agent(provider, [], tools=[AskUser()], broker=broker, run=AgentRun())]
+    await helper
+    assert [e["question"] for e in events if e["type"] == "question"] == ["¿País?"]
+    assert [e["content"] for e in events if e["type"] == "tool_result"][1] == ASKED_ALREADY

@@ -12,7 +12,7 @@ from spike.core.context import fit_messages
 from spike.core.types import ChatRequest, Message, ToolCall
 from spike.providers.base import Provider
 from spike.tools.base import PermissionBroker, Tool
-from spike.tools.builtin import NO_ONE_TO_ASK, AskUser
+from spike.tools.builtin import ASKED_ALREADY, NO_ONE_TO_ASK, AskUser
 
 Event = dict[str, Any]
 LAST_STEP = ("[SPIKE] This is your last step: do not call any more tools. Reply now with your final answer: what "
@@ -62,6 +62,7 @@ async def run_agent(
     in its event (4000 characters) also carries the whole text as `full`, for the caller to take out (trust checks)."""
     tag = tag or {}
     by_name = {t.name: t for t in tools}
+    asked = False
     history = list(messages)
 
     for step in range(max_steps):
@@ -128,7 +129,10 @@ async def run_agent(
                     result_text, ok = "error: 'question' is required", False
                 elif not broker.interactive:
                     result_text, ok = NO_ONE_TO_ASK, False
+                elif asked:  # one question per answer: live QA saw specialists stop to ask before simple tasks
+                    result_text, ok = ASKED_ALREADY, False
                 else:
+                    asked = True
                     q = broker.ask(question[:2000], options)
                     yield {"type": "question", "id": q.id, "question": q.text, "options": options,
                            "call_id": call.id, **tag}

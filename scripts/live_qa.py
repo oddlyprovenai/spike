@@ -38,6 +38,7 @@ BATTERY = ROOT / "evals" / "data" / "live_qa.jsonl"
 NUMBER = re.compile(r"-?\d+(?:[.,]\d+)*")
 
 
+NO_MORE_DETAILS = "No tengo más detalles: haz la suposición más razonable, dila y continúa."
 STALL_SECONDS = 900  # no byte from the server for this long ends a case as a timeout
 
 
@@ -55,6 +56,8 @@ def chat(client: httpx.Client, message: str, **body: Any) -> dict:
             for line in r.iter_lines():
                 if line.startswith("data: "):
                     evs.append(json.loads(line[6:]))
+                    if evs[-1].get("type") == "question":  # nobody is at the keyboard: say so, as a user would
+                        client.post(f"/api/questions/{evs[-1]['id']}", json={"answer": NO_MORE_DETAILS})
     except httpx.TimeoutException:  # the server went quiet: keep what it sent and say where it stopped
         last = evs[-1].get("type") if evs else "nothing"
         stalled = f"timeout: no output for {STALL_SECONDS} s (last event: {last})"
@@ -70,6 +73,7 @@ def chat(client: httpx.Client, message: str, **body: Any) -> dict:
             "route": {"mode": route.get("mode"), "method": route.get("method"),
                       "specialists": [s.get("id") for s in route.get("specialists") or []]},
             "tools": [e.get("name") or (e.get("call") or {}).get("name") for e in evs if e.get("type") == "tool_call"],
+            "questions": [e.get("question") for e in evs if e.get("type") == "question"],
             "conversation_id": conv, "seconds": seconds}
 
 
@@ -112,6 +116,8 @@ def check(case: dict, turn: dict) -> list[tuple[str, bool, str]]:
         out.append(("no_error", False, str(turn["error"])[:200]))
     if not text.strip():
         out.append(("answered", False, "empty answer"))
+    if turn.get("questions") and not exp.get("may_ask"):  # every case here can be answered as asked
+        out.append(("no_needless_question", False, f"asked: {turn['questions'][0][:150]}"))
     if "specialist" in exp:
         allowed = exp["specialist"] if isinstance(exp["specialist"], list) else [exp["specialist"]]
         got = (turn.get("route") or {}).get("specialists") or ["core"]
