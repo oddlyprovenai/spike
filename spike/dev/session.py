@@ -116,7 +116,7 @@ class DevSession:
 
     def options(self, skills: list[str] | None = None) -> OrchestratorOptions:
         s = self.state.settings()
-        return OrchestratorOptions(
+        return OrchestratorOptions(answer_before_asking=False,
             mode=self.specialist, custom_instructions=s["custom_instructions"],
             specialist_instructions=s["specialist_instructions"], project_instructions=project_instructions(self.root),
             app_instructions=(PLAN_INSTRUCTIONS if self.plan_mode else DEV_INSTRUCTIONS).format(root=self.root),
