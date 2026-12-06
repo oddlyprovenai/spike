@@ -1530,7 +1530,7 @@
   {
    "id": "Q1",
    "owner": "claude",
-   "status": "todo",
+   "status": "doing",
    "phase": "app",
    "title": "Prueba en vivo de toda la app con el modelo real (live QA)",
    "depends": [],
@@ -1545,7 +1545,9 @@
     "every failure and review answer graded in docs/STATUS.md",
     "weak areas listed as next-round topics on the board"
    ],
-   "notes": []
+   "notes": [
+    "2026-12-06 claude: 5b3c0c9 fixes the first run's code-side failures (llama.cpp thinking off unless switched on, Qwen3.5 card sampling, router vocabulary, calculator-backed trust labels) and live_qa.py now records a stalled case as a timeout instead of crashing (the Mac's local patch is no longer needed: discard it, pull main). Mac: after the current run, restart the SPIKE server on 5b3c0c9 and run the 53 cases again; the comparison of both runs is the evidence."
+   ]
   }
  ]
 }
