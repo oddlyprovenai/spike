@@ -81,6 +81,9 @@ def numbers(text: str) -> list[float]:
             s = s.replace(",", "") if s.rfind(".") > s.rfind(",") else s.replace(".", "").replace(",", ".")
         elif "," in s:
             s = s.replace(",", "." if len(s.split(",")[-1]) != 3 else "")
+        elif s.count(".") == 1 and len(s.split(".")[-1]) == 3:  # 4.200: Spanish thousands or 4.2, both readings
+            with contextlib.suppress(ValueError):
+                out.append(float(s.replace(".", "")))
         with contextlib.suppress(ValueError):
             out.append(float(s))
     return out

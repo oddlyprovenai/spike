@@ -111,3 +111,9 @@ def test_a_server_that_goes_quiet_is_a_timeout_not_a_crash():
     turn = live_qa.chat(client, "crypto?")
     assert turn["error"].startswith("timeout: no output for 900 s (last event: delta)")
     assert turn["text"] == "Diversify" and turn["route"]["specialists"] == ["finance"]
+
+
+def test_a_spanish_thousands_dot_reads_both_ways():
+    # Mac live QA: "4.200 euros" was read only as 4.2 and a right answer failed
+    assert 4200 in live_qa.numbers("El presupuesto es de 4.200 euros") and 4.2 in live_qa.numbers("4.200")
+    assert live_qa.numbers("3.14") == [3.14]

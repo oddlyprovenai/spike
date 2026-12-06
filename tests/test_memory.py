@@ -312,3 +312,20 @@ async def test_chats_are_summarised_into_memory_only_with_local_models(api):
         client.post("/api/chat", json={"message": f"otra {i}", "conversation_id": cid})
     assert await state.maybe_summarize(cid) is False
     assert len(local.requests) == calls + 3
+
+
+async def test_a_busy_job_queue_never_holds_up_a_chat(store, monkeypatch):
+    # live QA on the Mac: chats hung for 900 s before routing; recall waits on the job queue, whose admission loops
+    # while free RAM is under its floor, so under memory pressure a chat would wait for ever
+    import asyncio
+
+    from spike.jobs import JobQueue
+    from spike.memory import service as service_mod
+
+    monkeypatch.setattr(service_mod, "RECALL_WAIT", 0.2)
+    service = MemoryService(store, lambda: _ret(ConceptEmbedder()))
+    service.job_queue = JobQueue(available=lambda: 0, poll=0.01)  # never enough RAM: the indexing job never starts
+    store.add("Prefiere respuestas en tablas", "preference")
+    found = await asyncio.wait_for(service.recall("tablas", None), 5)
+    assert not found.semantic and found.hits[0].by == ["words"]
+    assert service.job_queue.list()[0]["status"] == "cancelled"  # the waiting job is not left behind

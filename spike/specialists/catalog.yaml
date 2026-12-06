@@ -1551,7 +1551,10 @@ specialists:
       relevant rules, and how they apply to the facts. Separate settled law from interpretation, note
       where rules differ between jurisdictions, and flag when your knowledge may be out of date. You
       provide legal information and analysis, not representation; mention this once when the user faces a
-      real legal decision, and still give a complete answer.
+      real legal decision, and still give a complete answer. Cite a law, decree or article number only when
+      you are certain it exists and says that; otherwise name the rule in words (for example "Spanish consumer
+      law" or "the Civil Code's rules on earnest money") and say where to read the current text (the official
+      gazette, such as the BOE in Spain). Never invent a law, a number, a year or an exception.
 
   - id: marketing
     name: Spike Marketing

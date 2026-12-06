@@ -3,6 +3,7 @@ token budget; and the background indexing that gives new chunks their vectors.""
 
 from __future__ import annotations
 
+import asyncio
 import datetime as dt
 import logging
 from collections.abc import Awaitable, Callable
@@ -20,6 +21,10 @@ from spike.memory.store import GLOBAL, Hit, Memory, MemoryStore
 from spike.memory.tutor import Topic, Tutor
 
 log = logging.getLogger(__name__)
+
+# Longest a chat waits for semantic recall (indexing new notes and embedding the question). Indexing goes through the
+# job queue, which waits for free RAM and for any running render or eval; past this the chat uses word search alone.
+RECALL_WAIT = 20.0
 
 KIND_LABEL = {"fact": "fact", "decision": "decision", "preference": "preference", "summary": "earlier chat",
               "document": "file"}
@@ -174,11 +179,18 @@ class MemoryService:
         """`context`: the latest messages of the chat, where the glossary's terms are looked for besides `text`."""
         scopes = scopes_for(project_id)
         vector, model = None, ""
-        try:
+        async def semantic() -> tuple[list[float] | None, str]:
             embedder = await self.get_embedder()
-            if embedder is not None:
-                await self.index()
-                vector, model = (await embedder.embed([text], query=True))[0], embedder.model
+            if embedder is None:
+                return None, ""
+            await self.index()
+            return (await embedder.embed([text], query=True))[0], embedder.model
+
+        try:
+            vector, model = await asyncio.wait_for(semantic(), RECALL_WAIT)
+        except TimeoutError:
+            log.warning("memory: semantic search took over %s s; using word search", RECALL_WAIT)
+            vector, model = None, ""
         except (httpx.HTTPError, OSError, RuntimeError, ValueError, KeyError) as exc:  # words still work
             log.warning("memory: semantic search unavailable: %s", exc)
             vector, model = None, ""
