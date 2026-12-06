@@ -1562,7 +1562,9 @@ specialists:
     description: Strategy, positioning, copywriting, SEO, campaigns, analytics and brand.
     adapter: spike-marketing
     # Accepted 2026-12-02: training/runs/marketing/sweep/final/summary.json (pairwise win 0.729 vs base on 24
-    # held-out tasks, p = 0.0034; general -0.62). The file is the sweep's spike-marketing-it1400-s1.gguf.
+    # held-out tasks, p = 0.0034; general -0.62, re-scored on 2026-12-06 after an answer-extractor fix that had
+    # under-scored the base model: -1.00, verdict unchanged, see acceptance/marketing.json). The file is the sweep's
+    # spike-marketing-it1400-s1.gguf.
     adapter_status: evaluated
     sensitive: false
     tools: [ask_user, web_fetch, read_file, list_dir, calculator, create_pptx, create_docx]

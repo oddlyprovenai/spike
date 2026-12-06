@@ -9,12 +9,16 @@ First public version. **One specialist adapter, Medicine, passed its acceptance 
 profiles on the base model, marked β, until theirs pass.
 
 ### Models and runtime
-- Medicine adapter accepted (round 2): +35.07 points on MedMCQA, PubMedQA and MMLU-Pro health (2,318 questions),
-  −0.62 on general knowledge (limit −1.5), after self-generated replay, sampling the domain to keep 30 % replay and
-  LoRA scale 0.5 written into the GGUF. Round 1 had been rejected for forgetting (−7.62). Not published yet. The same
-  saved answers re-scored with the newer extractor (2026-11-23) give +34.56 and −0.62, still accepted; the base model
-  still leaves 631 of its 2,318 answers unreadable, counted as wrong (adapter: 43), so part of the gain is answer
-  format, not medical knowledge.
+- Medicine adapter accepted (round 2): +14.80 points on MedMCQA (+11.50), PubMedQA (+38.20) and MMLU-Pro health
+  (+4.52, p = 0.016), 2,318 questions, base 52.2 % to adapter 67.0 %; −1.25 on general knowledge (limit −1.5), after
+  self-generated replay, sampling the domain to keep 30 % replay and LoRA scale 0.5 written into the GGUF. Round 1 had
+  been rejected for forgetting (−7.62). Not published yet. These figures come from the 2026-12-06 re-score of the
+  saved predictions (no model re-run) after an answer-extractor fix that had under-scored the base model; the verdict
+  is unchanged. They supersede the earlier +35.07 / −0.62 (and the intermediate +34.56). A hand check of 30 sampled
+  changed rows found all 30 faithful.
+- Marketing adapter accepted (round 1): pairwise win rate 0.729 against the base model on 24 held-out tasks (sign test
+  p = 0.0034); general knowledge −1.00 (limit −1.5) after the same 2026-12-06 re-score, which supersedes the earlier
+  −0.62. The pairwise result does not depend on the extractor and is unchanged; verdict unchanged. Not published yet.
 - Marketing's checkpoint sweep can choose too: `sweep_checkpoints.py` judges each candidate pairwise against the base
   model on up to 48 teacher-written tasks of the run's own valid split (never trained on, never the acceptance
   prompts) plus general-select, picks the passing one with the highest win rate, and runs the 24 acceptance prompts

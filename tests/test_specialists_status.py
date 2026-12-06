@@ -39,8 +39,8 @@ def test_medicine_accepted_only_with_catalog_and_receipt(env, tmp_path: Path):
     assert med["adapter"] == "spike-medicine"
     assert med["adapter_status"] == "evaluated"
     assert med["adapter_accepted"] is True
-    assert any("+35.07" in r for r in med["adapter_reasons"])
-    assert any("-0.62" in r for r in med["adapter_reasons"])
+    assert any("+14.80" in r for r in med["adapter_reasons"])    # the 2026-12-06 re-score; the original stays in the record
+    assert any("-1.25" in r for r in med["adapter_reasons"])
     assert med["active_mode"] == "instruction_profile"
 
     code = specs["code"]
@@ -185,11 +185,42 @@ def test_the_shipped_medicine_record_matches_the_training_records():
     assert shipped["evidence"] == (final / "summary.json").relative_to(ROOT).as_posix()
 
 
+def test_the_shipped_records_keep_the_original_verdict_and_add_a_passing_rescore():
+    for name in ("medicine", "marketing"):
+        shipped = json.loads((ACCEPTANCE_DIR / f"{name}.json").read_text(encoding="utf-8"))
+        again = shipped["rescored"]
+        assert again["date"] == "2026-12-06" and again["still_passes"] is True and again["reasons"]
+        assert again["reasons"] != shipped["reasons"]                      # the original verdict is not overwritten
+        assert (ROOT / again["evidence"]).is_file()
+        assert again["evidence"] != shipped["evidence"]
+
+
+def test_a_record_with_a_rescore_shows_its_rescored_reasons_and_one_without_keeps_the_original(env, tmp_path: Path):
+    client, state, _ = env
+    records = tmp_path / "records"
+    records.mkdir()
+    state.acceptance_dir = records
+    state.runs_dir = tmp_path / "no-runs"
+    record = {"specialist": "medicine", "accepted": True, "reasons": ["medicine: +35.07 pts"]}
+
+    def reasons() -> list[str]:
+        return {s["id"]: s for s in client.get("/api/specialists").json()}["medicine"]["adapter_reasons"]
+
+    (records / "medicine.json").write_text(json.dumps(record), encoding="utf-8")
+    assert reasons() == ["medicine: +35.07 pts"]
+    again = {"date": "2026-12-06", "reasons": ["medicine: +14.80 pts"], "still_passes": True}
+    (records / "medicine.json").write_text(json.dumps({**record, "rescored": again}), encoding="utf-8")
+    assert reasons() == ["medicine: +14.80 pts"]
+    (records / "medicine.json").write_text(json.dumps({**record, "rescored": {**again, "still_passes": False}}),
+                                           encoding="utf-8")
+    assert reasons() == ["medicine: +35.07 pts"]
+
+
 def test_an_installed_package_without_training_runs_still_has_the_receipt(env, tmp_path: Path):
     client, state, _ = env
     state.runs_dir = tmp_path / "no-runs"   # a wheel or the desktop app ships no training/runs
     med = {s["id"]: s for s in client.get("/api/specialists").json()}["medicine"]
-    assert med["adapter_accepted"] is True and any("+35.07" in r for r in med["adapter_reasons"])
+    assert med["adapter_accepted"] is True and any("+14.80" in r for r in med["adapter_reasons"])
     assert med["adapter_file_present"] is False and med["adapter_file_check"] is None
 
 

@@ -17,15 +17,15 @@
       "value": "spike serve --open"
     },
     "gen_delta": {
-      "source": "training/runs/medicine/sweep/final/summary.json",
-      "value": "−0.62"
+      "source": "training/runs/medicine/sweep/final-rescored-m14/summary.json",
+      "value": "−1.25"
     },
     "gen_limit": {
       "source": "spike/specialists/acceptance/medicine.json",
       "value": "1.5"
     },
     "gen_n": {
-      "source": "training/runs/medicine/sweep/final/summary.json",
+      "source": "training/runs/medicine/sweep/final-rescored-m14/summary.json",
       "value": "800"
     },
     "mac_1k_gen": {
@@ -73,12 +73,12 @@
       "value": "36"
     },
     "med_acc": {
-      "source": "training/runs/medicine/sweep/final/summary.json",
+      "source": "training/runs/medicine/sweep/final-rescored-m14/summary.json",
       "value": "67.0 %"
     },
     "med_base_acc": {
-      "source": "training/runs/medicine/sweep/final/summary.json",
-      "value": "31.9 %"
+      "source": "training/runs/medicine/sweep/final-rescored-m14/summary.json",
+      "value": "52.2 %"
     },
     "med_bytes": {
       "source": "spike/specialists/acceptance/medicine.json",
@@ -89,16 +89,20 @@
       "value": "2026-11-05"
     },
     "med_delta": {
-      "source": "training/runs/medicine/sweep/final/summary.json",
-      "value": "+35.07"
+      "source": "training/runs/medicine/sweep/final-rescored-m14/summary.json",
+      "value": "+14.80"
     },
     "med_n": {
-      "source": "training/runs/medicine/sweep/final/summary.json",
+      "source": "training/runs/medicine/sweep/final-rescored-m14/summary.json",
       "value": "2,318"
     },
     "med_need": {
       "source": "spike/specialists/acceptance/medicine.json",
       "value": "3.0"
+    },
+    "med_rescore_date": {
+      "source": "spike/specialists/acceptance/medicine.json",
+      "value": "2026-12-06"
     },
     "med_sha256": {
       "source": "spike/specialists/acceptance/medicine.json",

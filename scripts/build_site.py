@@ -20,7 +20,8 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 
-MEDICINE_SUMMARY = "training/runs/medicine/sweep/final/summary.json"
+# the public figures are the 2026-12-06 re-score (M14 answer-extraction fix); the original run stays in sweep/final
+MEDICINE_SUMMARY = "training/runs/medicine/sweep/final-rescored-m14/summary.json"
 MEDICINE_RECEIPT = "spike/specialists/acceptance/medicine.json"
 BENCH_X86 = "evals/results/bench-x86-16gb-20261018/bench-cpu-ngl0.json"
 BENCH_MAC = "evals/results/bench-mac-20261017/bench-metal-ngl99.json"
@@ -66,8 +67,9 @@ def figures(root: Path = ROOT) -> dict[str, dict[str, str]]:
 
     summary, receipt = _load(root, MEDICINE_SUMMARY), _load(root, MEDICINE_RECEIPT)
     variant = receipt["evaluated_as"]
-    if not receipt["accepted"] or not summary["acceptance"][variant]["accepted"]:
-        raise SystemExit("the medicine record is not an accepted verdict; the page text would be wrong")
+    if not receipt["accepted"] or receipt.get("rescored", {}).get("still_passes") is not True \
+            or receipt["rescored"]["evidence"] != MEDICINE_SUMMARY:
+        raise SystemExit("the medicine record is not an accepted verdict on the re-scored summary; the page text would be wrong")
     med, gen = summary["suites"]["medicine"], summary["suites"]["general"]
     put("med_n", f"{med['vs_base'][variant]['paired_n']:,}", MEDICINE_SUMMARY)
     put("med_delta", f"+{med['vs_base'][variant]['delta_points']:.2f}", MEDICINE_SUMMARY)
@@ -79,6 +81,7 @@ def figures(root: Path = ROOT) -> dict[str, dict[str, str]]:
     put("med_need", re.search(r"need ≥ ([\d.]+)", reasons).group(1), MEDICINE_RECEIPT)
     put("gen_limit", re.search(r"max drop ([\d.]+)", reasons).group(1), MEDICINE_RECEIPT)
     put("med_date", receipt["date"], MEDICINE_RECEIPT)
+    put("med_rescore_date", receipt["rescored"]["date"], MEDICINE_RECEIPT)
     put("med_bytes", f"{receipt['bytes']:,}", MEDICINE_RECEIPT)
     put("med_sha256", receipt["sha256"], MEDICINE_RECEIPT)
 

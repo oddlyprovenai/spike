@@ -60,30 +60,30 @@ Distillation teachers (a model whose answers the adapter was trained on):
 
 Variant `spike-medicine-it13270-s0.5` against the same base model with the same prompts (run `final`). Accuracy is exact-answer scoring; the 95% interval is Wilson's, the paired test is McNemar's.
 
+**These figures are from the 2026-12-06 re-score.** An answer-extraction fix (`training/spike_train/metrics.py`) had been found to under-score the base model, so the saved predictions of run `final` were read again without re-running any model (`evals/run_eval.py --rescore`; 869 answers read differently, 511 changed correctness, all in the base model's answers). The verdict is unchanged. These figures supersede the earlier +35.07 pts on medicine and -0.62 pts on general knowledge (and the intermediate +34.56 of 2026-11-23). A hand check of 30 sampled changed answers found all 30 faithful.
+
 Model `Qwen3.5-4B-Q4_K_M.gguf`, llama.cpp `b11669-620d2225c`, greedy, thinking off, max_tokens 2048, host `macOS-27.0-arm64-arm-64bit`.
 
 | task | variant | n | accuracy | 95% CI | Δ vs base (pts) | McNemar p | unparsed | truncated |
 |---|---|---|---|---|---|---|---|---|
-| medmcqa-val | base | 1000 | 0.276 | 0.249–0.304 |  |  | 409 | 24 |
-| medmcqa-val | spike-medicine-it13270-s0.5 | 1000 | 0.643 | 0.613–0.672 | +36.70 | 0 | 26 | 34 |
-| mmlu-pro-general | base | 800 | 0.637 | 0.604–0.670 |  |  | 10 | 37 |
-| mmlu-pro-general | spike-medicine-it13270-s0.5 | 800 | 0.631 | 0.597–0.664 | -0.62 | 0.7433 | 1 | 26 |
-| mmlu-pro-health | base | 818 | 0.309 | 0.279–0.342 |  |  | 241 | 27 |
-| mmlu-pro-health | spike-medicine-it13270-s0.5 | 818 | 0.621 | 0.587–0.654 | +31.17 | 0 | 16 | 31 |
+| medmcqa-val | base | 1000 | 0.528 | 0.497–0.559 |  |  | 4 | 24 |
+| medmcqa-val | spike-medicine-it13270-s0.5 | 1000 | 0.643 | 0.613–0.672 | +11.50 | 0 | 26 | 34 |
+| mmlu-pro-general | base | 800 | 0.644 | 0.610–0.676 |  |  | 5 | 37 |
+| mmlu-pro-general | spike-medicine-it13270-s0.5 | 800 | 0.631 | 0.597–0.664 | -1.25 | 0.4534 | 1 | 26 |
+| mmlu-pro-health | base | 818 | 0.576 | 0.542–0.609 |  |  | 4 | 27 |
+| mmlu-pro-health | spike-medicine-it13270-s0.5 | 818 | 0.621 | 0.587–0.654 | +4.52 | 0.01621 | 16 | 31 |
 | pubmedqa-labeled | base | 500 | 0.422 | 0.380–0.466 |  |  | 0 | 1 |
 | pubmedqa-labeled | spike-medicine-it13270-s0.5 | 500 | 0.804 | 0.767–0.836 | +38.20 | 0 | 1 | 1 |
-| **general (pooled)** | base | 800 | 0.637 | 0.604–0.670 |  |  | 10 | 37 |
-| **general (pooled)** | spike-medicine-it13270-s0.5 | 800 | 0.631 | 0.597–0.664 | -0.62 | 0.7433 | 1 | 26 |
-| **medicine (pooled)** | base | 2318 | 0.319 | 0.301–0.339 |  |  | 650 | 52 |
-| **medicine (pooled)** | spike-medicine-it13270-s0.5 | 2318 | 0.670 | 0.651–0.689 | +35.07 | 0 | 43 | 66 |
+| **general (pooled)** | base | 800 | 0.644 | 0.610–0.676 |  |  | 5 | 37 |
+| **general (pooled)** | spike-medicine-it13270-s0.5 | 800 | 0.631 | 0.597–0.664 | -1.25 | 0.4534 | 1 | 26 |
+| **medicine (pooled)** | base | 2318 | 0.522 | 0.502–0.542 |  |  | 8 | 52 |
+| **medicine (pooled)** | spike-medicine-it13270-s0.5 | 2318 | 0.670 | 0.651–0.689 | +14.80 | 0 | 43 | 66 |
 
-**spike-medicine-it13270-s0.5: ACCEPTED**
-- medicine: +35.07 pts (need ≥ 3.0), p = 0 (need ≤ 0.05)
-- general: -0.62 pts (max drop 1.5)
+**spike-medicine-it13270-s0.5: ACCEPTED** (verdict recorded at acceptance on 2026-11-05; it still holds on the re-scored figures)
+- medicine: +14.80 pts (need ≥ 3.0), p = 0 (need ≤ 0.05)
+- general: -1.25 pts (max drop 1.5)
 
-Answer format: the base model gave no readable answer on 650 of 2,318 medicine questions, spike-medicine-it13270-s0.5 on 43. Unreadable answers count as wrong, so part of the gain is answering in the asked format. Accuracy among readable answers only: base 0.444, spike-medicine-it13270-s0.5 0.683.
-
-Re-scored on 2026-11-23: the same saved answers read again by the newer answer reader (`evals/run_eval.py --rescore`), 27 answers read differently, 16 changed correctness. Adapter minus base: medicine +34.56 pts (recorded +35.07), general -0.62 pts (recorded -0.62). Base answers with no readable answer on medicine: 631 of 2,318 (recorded 650). With the re-read answers the adapter would still be accepted by the same criteria; the verdict above is the one recorded at acceptance.
+Answer format: the base model gave no readable answer on 8 of 2,318 medicine questions, spike-medicine-it13270-s0.5 on 43. Unreadable answers count as wrong. Accuracy among readable answers only: base 0.524, spike-medicine-it13270-s0.5 0.683.
 
 ## Limitations
 

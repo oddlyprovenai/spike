@@ -1073,7 +1073,17 @@
      "medicine: +35.07 pts (need ≥ 3.0), p = 0 (need ≤ 0.05)",
      "general: -0.62 pts (max drop 1.5)"
     ],
-    "evidence": "training/runs/medicine/sweep/final/summary.json"
+    "evidence": "training/runs/medicine/sweep/final/summary.json",
+    "rescored": {
+     "date": "2026-12-06",
+     "why": "M14 answer-extraction fix; predictions re-scored, no model re-run",
+     "reasons": [
+      "medicine: +14.80 pts (need ≥ 3.0), p = 0 (need ≤ 0.05)",
+      "general: -1.25 pts (max drop 1.5)"
+     ],
+     "evidence": "training/runs/medicine/sweep/final-rescored-m14/summary.json",
+     "still_passes": true
+    }
    },
    "rounds": [
     {
@@ -1780,13 +1790,13 @@
       },
       "rescored": {
        "rescored": {
-        "date_utc": "2026-11-23T02:15:50Z",
-        "git_commit": "6b8a0de",
+        "date_utc": "2026-12-06T22:05:29Z",
+        "git_commit": "0e0b73f",
         "rows": 6236,
-        "parsed_changed": 27,
-        "correct_changed": 16
+        "parsed_changed": 869,
+        "correct_changed": 511
        },
-       "evidence": "training/runs/medicine/sweep/final-rescored/summary.json",
+       "evidence": "training/runs/medicine/sweep/final-rescored-m14/summary.json",
        "protocol": {
         "model": "Qwen3.5-4B-Q4_K_M.gguf",
         "llama_cpp": "b11669-620d2225c",
@@ -1801,13 +1811,13 @@
         "general": {
          "base": {
           "n": 800,
-          "correct": 510,
-          "accuracy": 0.6375,
+          "correct": 515,
+          "accuracy": 0.6438,
           "ci95": [
-           0.6036,
-           0.6701
+           0.6099,
+           0.6762
           ],
-          "unparsed": 10,
+          "unparsed": 5,
           "truncated": 37
          },
          "adapter": {
@@ -1821,19 +1831,19 @@
           "unparsed": 1,
           "truncated": 26
          },
-         "delta_points": -0.62,
-         "p_value": 0.743269
+         "delta_points": -1.25,
+         "p_value": 0.453372
         },
         "medicine": {
          "base": {
           "n": 2318,
-          "correct": 752,
-          "accuracy": 0.3244,
+          "correct": 1210,
+          "accuracy": 0.522,
           "ci95": [
-           0.3057,
-           0.3438
+           0.5016,
+           0.5423
           ],
-          "unparsed": 631,
+          "unparsed": 8,
           "truncated": 52
          },
          "adapter": {
@@ -1847,7 +1857,7 @@
           "unparsed": 43,
           "truncated": 66
          },
-         "delta_points": 34.56,
+         "delta_points": 14.8,
          "p_value": 0.0
         }
        },
@@ -1855,13 +1865,13 @@
         "medmcqa-val": {
          "base": {
           "n": 1000,
-          "correct": 274,
-          "accuracy": 0.274,
+          "correct": 528,
+          "accuracy": 0.528,
           "ci95": [
-           0.2473,
-           0.3025
+           0.497,
+           0.5588
           ],
-          "unparsed": 402,
+          "unparsed": 4,
           "truncated": 24
          },
          "adapter": {
@@ -1875,19 +1885,19 @@
           "unparsed": 26,
           "truncated": 34
          },
-         "delta_points": 36.9,
+         "delta_points": 11.5,
          "p_value": 0.0
         },
         "mmlu-pro-general": {
          "base": {
           "n": 800,
-          "correct": 510,
-          "accuracy": 0.6375,
+          "correct": 515,
+          "accuracy": 0.6438,
           "ci95": [
-           0.6036,
-           0.6701
+           0.6099,
+           0.6762
           ],
-          "unparsed": 10,
+          "unparsed": 5,
           "truncated": 37
          },
          "adapter": {
@@ -1901,19 +1911,19 @@
           "unparsed": 1,
           "truncated": 26
          },
-         "delta_points": -0.62,
-         "p_value": 0.743269
+         "delta_points": -1.25,
+         "p_value": 0.453372
         },
         "mmlu-pro-health": {
          "base": {
           "n": 818,
-          "correct": 267,
-          "accuracy": 0.3264,
+          "correct": 471,
+          "accuracy": 0.5758,
           "ci95": [
-           0.2951,
-           0.3593
+           0.5416,
+           0.6092
           ],
-          "unparsed": 229,
+          "unparsed": 4,
           "truncated": 27
          },
          "adapter": {
@@ -1927,8 +1937,8 @@
           "unparsed": 16,
           "truncated": 31
          },
-         "delta_points": 29.46,
-         "p_value": 0.0
+         "delta_points": 4.52,
+         "p_value": 0.016205
         },
         "pubmedqa-labeled": {
          "base": {
@@ -1957,7 +1967,7 @@
          "p_value": 0.0
         }
        },
-       "questions": "training/runs/medicine/sweep/final-rescored/questions.jsonl",
+       "questions": "training/runs/medicine/sweep/final-rescored-m14/questions.jsonl",
        "topics": {
         "medmcqa-val": {
          "Anaesthesia": {
@@ -1967,7 +1977,7 @@
          },
          "Anatomy": {
           "n": 56,
-          "base_correct": 23,
+          "base_correct": 24,
           "adapter_correct": 39
          },
          "Biochemistry": {
@@ -2032,7 +2042,7 @@
          },
          "Physiology": {
           "n": 58,
-          "base_correct": 20,
+          "base_correct": 21,
           "adapter_correct": 45
          },
          "Psychiatry": {
@@ -2181,22 +2191,22 @@
         "mmlu-pro-health": {
          "anatomy": {
           "n": 79,
-          "base_correct": 31,
+          "base_correct": 30,
           "adapter_correct": 44
          },
          "clinical_knowledge": {
           "n": 72,
-          "base_correct": 22,
+          "base_correct": 20,
           "adapter_correct": 42
          },
          "college_medicine": {
           "n": 48,
-          "base_correct": 20,
+          "base_correct": 19,
           "adapter_correct": 35
          },
          "human_aging": {
           "n": 86,
-          "base_correct": 17,
+          "base_correct": 16,
           "adapter_correct": 34
          },
          "medical_genetics": {
@@ -2206,17 +2216,17 @@
          },
          "nutrition": {
           "n": 179,
-          "base_correct": 44,
+          "base_correct": 40,
           "adapter_correct": 113
          },
          "professional_medicine": {
           "n": 254,
-          "base_correct": 106,
+          "base_correct": 103,
           "adapter_correct": 175
          },
          "virology": {
           "n": 46,
-          "base_correct": 9,
+          "base_correct": 7,
           "adapter_correct": 29
          }
         },
@@ -2249,7 +2259,17 @@
      "marketing-pairwise: win rate 0.729 (need ≥ 0.6), sign test p = 0.003418 (need ≤ 0.05)",
      "general: -0.62 pts (max drop 1.5)"
     ],
-    "evidence": "training/runs/marketing/sweep/final/summary.json"
+    "evidence": "training/runs/marketing/sweep/final/summary.json",
+    "rescored": {
+     "date": "2026-12-06",
+     "why": "M14 answer-extraction fix; predictions re-scored, no model re-run",
+     "reasons": [
+      "marketing-pairwise: win rate 0.729 (need ≥ 0.6), sign test p = 0.003418 (need ≤ 0.05)",
+      "general: -1.00 pts (max drop 1.5)"
+     ],
+     "evidence": "training/runs/marketing/sweep/final-general-rescored-m14/summary.json",
+     "still_passes": true
+    }
    },
    "rounds": [
     {

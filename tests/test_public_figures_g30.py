@@ -1,7 +1,9 @@
 """G30 — Public figures match measured records.
 
 Reads:
-- `training/runs/medicine/sweep/final/summary.json`
+- `training/runs/medicine/sweep/final-rescored-m14/summary.json` (the public figures: the 2026-12-06 re-score)
+- `training/runs/medicine/sweep/final/summary.json` (the original run, kept as the historical verdict)
+- `training/runs/marketing/sweep/final-general-rescored-m14/summary.json`
 - `training/runs/medicine/sweep/final/adapter.json`
 - `spike/specialists/acceptance/medicine.json`
 - `evals/results/bench-x86-16gb-20261018/bench-cpu-ngl0.json`
@@ -19,7 +21,11 @@ from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 
-MEDICINE_SUMMARY = REPO_ROOT / "training" / "runs" / "medicine" / "sweep" / "final" / "summary.json"
+MEDICINE_ORIGINAL_SUMMARY = REPO_ROOT / "training" / "runs" / "medicine" / "sweep" / "final" / "summary.json"
+MEDICINE_SUMMARY = REPO_ROOT / "training" / "runs" / "medicine" / "sweep" / "final-rescored-m14" / "summary.json"
+MARKETING_SUMMARY = (REPO_ROOT / "training" / "runs" / "marketing" / "sweep" / "final-general-rescored-m14"
+                     / "summary.json")
+MARKETING_RECEIPT = REPO_ROOT / "spike" / "specialists" / "acceptance" / "marketing.json"
 MEDICINE_ADAPTER = REPO_ROOT / "training" / "runs" / "medicine" / "sweep" / "final" / "adapter.json"
 MEDICINE_RECEIPT = REPO_ROOT / "spike" / "specialists" / "acceptance" / "medicine.json"
 BENCH_16GB_JSON = REPO_ROOT / "evals" / "results" / "bench-x86-16gb-20261018" / "bench-cpu-ngl0.json"
@@ -38,6 +44,7 @@ def _fmt_comma(n: int) -> str:
 
 def test_medicine_records_and_public_citations_match() -> None:
     summary = json.loads(MEDICINE_SUMMARY.read_text(encoding="utf-8"))
+    original = json.loads(MEDICINE_ORIGINAL_SUMMARY.read_text(encoding="utf-8"))
     adapter = json.loads(MEDICINE_ADAPTER.read_text(encoding="utf-8"))
     receipt = json.loads(MEDICINE_RECEIPT.read_text(encoding="utf-8"))
 
@@ -61,10 +68,21 @@ def test_medicine_records_and_public_citations_match() -> None:
     gen_delta = gen_vs["delta_points"]
 
     assert n_questions == 2318
-    assert med_delta == 35.07
-    assert gen_delta == -0.62
-    assert summary["acceptance"][variant]["accepted"] is True
-    assert receipt["reasons"] == summary["acceptance"][variant]["reasons"]
+    assert med_delta == 14.80
+    assert gen_delta == -1.25
+    # the receipt keeps the original verdict (against the original run) and adds the passing re-score
+    assert original["acceptance"][variant]["accepted"] is True
+    assert receipt["reasons"] == original["acceptance"][variant]["reasons"]
+    again = receipt["rescored"]
+    assert again["date"] == "2026-12-06" and again["still_passes"] is True
+    assert again["evidence"] == MEDICINE_SUMMARY.relative_to(REPO_ROOT).as_posix()
+    assert again["reasons"] == [
+        f"medicine: {med_delta:+.2f} pts (need ≥ 3.0), p = 0 (need ≤ 0.05)",
+        f"general: {gen_delta:+.2f} pts (max drop 1.5)",
+    ]
+    assert med_vs["p_value"] <= 0.05 and med_delta >= 3.0 and -gen_delta <= 1.5   # the gate, on the re-scored numbers
+    assert (original["suites"]["medicine"]["vs_base"][variant]["delta_points"], original["suites"]["general"]
+            ["vs_base"][variant]["delta_points"]) == (35.07, -0.62)   # history: what the superseded text said
 
     # Sub-task counts must sum to pooled medicine count (1000 + 500 + 818 = 2318)
     tasks = summary["tasks"]
@@ -76,41 +94,70 @@ def test_medicine_records_and_public_citations_match() -> None:
     )
 
     n_comma = _fmt_comma(n_questions)  # "2,318"
-    pos_delta = f"+{med_delta:.2f}"  # "+35.07"
-    neg_delta_minus = f"−{abs(gen_delta):.2f}"  # "−0.62"
+    pos_delta = f"+{med_delta:.2f}"  # "+14.80"
+    neg_delta_minus = f"−{abs(gen_delta):.2f}"  # "−1.25"
+    rescore_note = "2026-12-06"
 
-    # 1. CHANGELOG.md cites +35.07, −0.62, and 2,318 questions
+    # 1. CHANGELOG.md cites +14.80, −1.25, 2,318 questions and says they are the re-score
     changelog = CHANGELOG_MD.read_text(encoding="utf-8")
     assert pos_delta in changelog
     assert neg_delta_minus in changelog or f"{gen_delta:.2f}" in changelog
     assert n_comma in changelog
+    assert rescore_note in changelog and "+35.07" in changelog and "supersede" in changelog
 
-    # 2. docs/SPECIALISTS.md cites +35.07, −0.62, and 2026-11-05 acceptance date
+    # 2. docs/SPECIALISTS.md cites +14.80, −1.25, and 2026-11-05 acceptance date
     specialists = SPECIALISTS_MD.read_text(encoding="utf-8")
     assert pos_delta in specialists
     assert neg_delta_minus in specialists or f"{gen_delta:.2f}" in specialists
     assert receipt["date"] in specialists
+    assert rescore_note in specialists and "superseding" in specialists
 
     # 3. packaging/RELEASE-NOTES.md cites Medicine passing its gate on 2026-11-05
     release_notes = RELEASE_NOTES_MD.read_text(encoding="utf-8")
     assert "Medicine passed" in release_notes
     assert receipt["date"] in release_notes
+    assert pos_delta in release_notes and neg_delta_minus in release_notes and rescore_note in release_notes
 
-    # 4. docs/STATUS.md cites 2,318 questions, +35.07, −0.62, 42,485,024 bytes, and the adapter SHA-256
+    # 4. docs/STATUS.md cites 2,318 questions, +14.80, −1.25, 42,485,024 bytes, and the adapter SHA-256
     status = STATUS_MD.read_text(encoding="utf-8")
     assert f"| medicine (pooled) | {n_comma} |" in status
     assert pos_delta in status
     assert neg_delta_minus in status
     assert _fmt_comma(receipt["bytes"]) in status
     assert sha in status
+    assert "M14 re-score (2026-12-06" in status and "Superseded by the M14 re-score" in status
+    for task in ("medmcqa-val", "pubmedqa-labeled", "mmlu-pro-health"):
+        assert f"{tasks[task]['vs_base'][variant]['delta_points']:+.2f}" in status
 
     # 5. README.md must not claim "Today none has a trained adapter that passed its acceptance test"
-    # and must match the accepted Medicine record (+35.07, −0.62, 2,318 questions)
+    # and must match the accepted Medicine record (+14.80, −1.25, 2,318 questions)
     readme = README_MD.read_text(encoding="utf-8")
     assert "Today none has a trained adapter that passed its acceptance test" not in readme
     assert pos_delta in readme
     assert neg_delta_minus in readme or f"{gen_delta:.2f}" in readme
     assert n_comma in readme
+    assert "+35.07" in readme and "supersede" in readme and rescore_note in readme   # the old figure only as history
+    assert f"`{pos_delta}` pts on `{n_comma}` questions" in readme
+
+
+def test_marketing_general_figure_is_the_rescored_one() -> None:
+    summary = json.loads(MARKETING_SUMMARY.read_text(encoding="utf-8"))
+    receipt = json.loads(MARKETING_RECEIPT.read_text(encoding="utf-8"))
+    variant = receipt["evaluated_as"]
+    assert receipt["accepted"] is True and receipt["rescored"]["still_passes"] is True
+    delta = summary["suites"]["general"]["vs_base"][variant]["delta_points"]
+    assert delta == -1.0 and -delta <= 1.5
+    assert receipt["rescored"]["evidence"] == MARKETING_SUMMARY.relative_to(REPO_ROOT).as_posix()
+    assert receipt["rescored"]["reasons"][1] == f"general: {delta:+.2f} pts (max drop 1.5)"
+    assert receipt["rescored"]["reasons"][0] == receipt["reasons"][0]   # the pairwise result is not touched
+    assert receipt["reasons"][1] == "general: -0.62 pts (max drop 1.5)"  # the historical verdict stays
+    minus = f"−{abs(delta):.2f}"
+    for path in (README_MD, CHANGELOG_MD, SPECIALISTS_MD, STATUS_MD, RELEASE_NOTES_MD):
+        text = path.read_text(encoding="utf-8")
+        assert minus in text, path.name
+    readme = README_MD.read_text(encoding="utf-8")
+    marketing_row = next(line for line in readme.splitlines() if line.startswith("| **Marketing · Round 1**"))
+    assert f"`{minus}` pts" in marketing_row and "`0.729`" in marketing_row and "supersedes" in marketing_row
 
 
 def test_16gb_benchmark_records_and_public_citations_match() -> None:

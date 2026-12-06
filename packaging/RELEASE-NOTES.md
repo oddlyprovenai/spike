@@ -19,7 +19,10 @@ runner has 7.0 GiB of RAM and the app's own 8 GiB guard refused the download, so
 tested on a runner; it is to be checked on a Mac with the demo (L1). The security and license review (L2) is in
 docs/release/REVIEW-v0.1.md; still open there: the founder's reading of the LGPL runtime below, and oddlyprovenai's publication
 approval (L3). No specialist adapter is released yet: each one ships only after it passes its own acceptance gate. Medicine passed
-its gate on 2026-11-05 (docs/STATUS.md) and waits for the publication approval.
+its gate on 2026-11-05 (docs/STATUS.md) and waits for the publication approval. Its published figures are the
+2026-12-06 re-score after an answer-extractor fix that had under-scored the base model (medicine +14.80 points on 2,318
+questions, general −1.25; verdict unchanged); they supersede the earlier +35.07 / −0.62. Marketing also passed (general
+−1.00 after the same re-score, superseding −0.62).
 
 Licenses: each build carries SPIKE's Apache-2.0 LICENSE, NOTICE, THIRD_PARTY.md and the license text of every bundled
 Python and web package (`licenses/` next to the program; `licenses/third-party/INDEX.md` lists them). The Linux

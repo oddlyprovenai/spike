@@ -116,7 +116,9 @@ adapter at LoRA scale 0.5, written into the GGUF's alpha, so the file loads at s
 at 1,600, 3,400 and 6,600 steps lost 11.75, 8.00 and 7.25 points on `general-select`; the final one at 0.5 lost 0.00
 (+33.83 on `medicine-select`; `training/runs/medicine/sweep/summary.md`). Acceptance suites, base and adapter in one
 run, scored once with the choice extractor of `d41e89a` (Metal, greedy, thinking off, max_tokens 2048, llama-server
-b11669-620d2225c; cut on 2026-11-02 and resumed on 2026-11-04, reusing 3,818 saved rows):
+b11669-620d2225c; cut on 2026-11-02 and resumed on 2026-11-04, reusing 3,818 saved rows).
+**Superseded by the M14 re-score below (2026-12-06):** the table and the +35.07 / −0.62 in it are the original scoring,
+kept as history; the base model had been under-scored by the answer extractor.
 
 | suite | n | base | adapter | Δ (pts) | McNemar p |
 |---|---|---|---|---|---|
@@ -125,5 +127,23 @@ b11669-620d2225c; cut on 2026-11-02 and resumed on 2026-11-04, reusing 3,818 sav
 | · PubMedQA labeled | 500 | 0.422 | 0.804 | +38.20 | |
 | · MMLU-Pro health | 818 | 0.309 | 0.621 | +31.17 | |
 | general (MMLU-Pro history, philosophy, psychology, other) | 800 | 0.637 | 0.631 | −0.62 | 0.74 |
+
+Source: [STATUS.md](STATUS.md#measured-with-real-weights).
+
+**M14 re-score (2026-12-06; `training/runs/medicine/sweep/final-rescored-m14/summary.{md,json}`, `HANDCHECK.md`,
+`questions.jsonl`):** after the answer-extractor fix of commit 1053cd0 (`training/spike_train/metrics.py`), the saved
+predictions of the accepted run were scored again without re-running any model (6,236 rows; 869 parsed letters changed,
+511 correctness changed, all in the base model's answers). The base model had been under-scored, so these figures
+supersede the earlier +35.07 / −0.62 (and the intermediate +34.56 of the M16 re-score); the verdict is unchanged: medicine
+≥ +3 pts at p ≤ 0.05 and general drop ≤ 1.5 both still pass. Receipt: `spike/specialists/acceptance/medicine.json`
+keeps the original verdict and adds a `rescored` object.
+
+| suite | n | base | adapter | Δ (pts) | McNemar p |
+|---|---|---|---|---|---|
+| medicine (pooled) | 2,318 | 0.522 | 0.670 | +14.80 | < 1e-6 |
+| · MedMCQA validation | 1,000 | 0.528 | 0.643 | +11.50 | |
+| · PubMedQA labeled | 500 | 0.422 | 0.804 | +38.20 | |
+| · MMLU-Pro health | 818 | 0.576 | 0.621 | +4.52 | 0.016 |
+| general (MMLU-Pro history, philosophy, psychology, other) | 800 | 0.644 | 0.631 | −1.25 | 0.45 |
 
 Source: [STATUS.md](STATUS.md#measured-with-real-weights).

@@ -28,7 +28,7 @@ claimed until measured.
   writing, business, security) = the brand catalogue; one adapter each except core. Catalogue in
   `spike/specialists/catalog.yaml`, details in [SPECIALISTS.md](SPECIALISTS.md).
 - **Acceptance**: each adapter passes its config's acceptance block; until then it runs as a prompt profile marked β.
-- **Status**: ✅ catalogue, prompts and routing keywords; 🟡 adapters: Medicine accepted (round 2, +35.07 pts, general −0.62, not published yet); Finance round 1 rejected (general −3.00), round 2 in progress; remaining recipes ready.
+- **Status**: ✅ catalogue, prompts and routing keywords; 🟡 adapters: Medicine accepted (round 2, +14.80 pts, general −1.25 after the 2026-12-06 re-score, superseding +35.07 / −0.62; not published yet); Finance round 1 rejected (general −3.00), round 2 in progress; remaining recipes ready.
 
 ## 4. Shared memory / model management
 - **Decision**: one llama-server process, all adapters loaded, per-request explicit scales, `--parallel 1`. [ADR 0004](adr/0004-adapter-serving.md).
@@ -127,7 +127,7 @@ SPIKE 1.0 is done only when all 15 conditions of the directive hold with evidenc
 | # | Condition | Status |
 |---|---|---|
 | 1 | Viable, documented architecture | ✅ ADRs 0001–0004 |
-| 2 | Real specialist adapters with data, configs, evals | 🟡 pipeline ✅, Medicine adapter accepted (+35.07 pts, general −0.62), remaining adapters in progress |
+| 2 | Real specialist adapters with data, configs, evals | 🟡 pipeline ✅, Medicine adapter accepted (+14.80 pts, general −1.25; re-scored 2026-12-06), remaining adapters in progress |
 | 3 | Orchestrator coordinates verifiably | ✅ tests + router eval; 🟡 real-weight quality |
 | 4 | Runs on target hardware, limits measured | ✅ 16 GB x86 CPU-only and M4 Max measured ([STATUS.md](STATUS.md#measured-with-real-weights)) |
 | 5 | Real professional app | ✅ |

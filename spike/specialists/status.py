@@ -35,6 +35,15 @@ def _reasons(data: dict) -> list[str]:
     return [str(r) for r in (data.get("reasons") or []) if str(r).strip()]
 
 
+def _current_reasons(record: dict) -> list[str]:
+    """The reasons to show: the re-scored ones when the record carries a passing re-score (the original reasons stay
+    in the record as the historical verdict), else the original reasons."""
+    again = record.get("rescored")
+    if isinstance(again, dict) and again.get("still_passes") is True and _reasons(again):
+        return _reasons(again)
+    return _reasons(record)
+
+
 def shipped_record(spec: Specialist, directory: Path | None = None) -> dict | None:
     """The acceptance record shipped with SPIKE for this specialist, if it is well formed and says accepted."""
     path = (directory if directory is not None else ACCEPTANCE_DIR) / f"{spec.id}.json"
@@ -87,7 +96,7 @@ def approval_receipt(spec: Specialist, evo: EvolutionStore, runs_dir: Path | Non
                 return True, reasons
     record = shipped_record(spec, acceptance_dir)
     if record:
-        return True, _reasons(record)
+        return True, _current_reasons(record)
     root = runs_dir if runs_dir is not None else DEFAULT_RUNS_DIR
     summary_path = root / spec.id / "sweep" / "summary.json"
     if not summary_path.is_file():

@@ -242,7 +242,9 @@ adapter at LoRA scale 0.5, written into the GGUF's alpha, so the file loads at s
 at 1,600, 3,400 and 6,600 steps lost 11.75, 8.00 and 7.25 points on `general-select`; the final one at 0.5 lost 0.00
 (+33.83 on `medicine-select`; `training/runs/medicine/sweep/summary.md`). Acceptance suites, base and adapter in one
 run, scored once with the choice extractor of `d41e89a` (Metal, greedy, thinking off, max_tokens 2048, llama-server
-b11669-620d2225c; cut on 2026-11-02 and resumed on 2026-11-04, reusing 3,818 saved rows):
+b11669-620d2225c; cut on 2026-11-02 and resumed on 2026-11-04, reusing 3,818 saved rows).
+**Superseded by the M14 re-score below (2026-12-06):** the table and the +35.07 / −0.62 in it are the original scoring,
+kept as history; the base model had been under-scored by the answer extractor.
 
 | suite | n | base | adapter | Δ (pts) | McNemar p |
 |---|---|---|---|---|---|
@@ -276,6 +278,27 @@ PubMedQA +38.20) and general −0.62, still ACCEPTED. M14 reads few of these ans
 the 33 answers the re-scoring changed (`HANDCHECK.md`) found 31 read right and 2 misread (an answer that states the
 gold letter first, then quotes another option in a bullet or a justification); both are base answers scored wrong.
 
+**M14 re-score (2026-12-06; `training/runs/medicine/sweep/final-rescored-m14/summary.{md,json}`, `HANDCHECK.md`,
+`questions.jsonl`):** after the answer-extractor fix of commit 1053cd0 (`training/spike_train/metrics.py`), the saved
+predictions of the accepted run were scored again without re-running any model (6,236 rows; 869 parsed letters changed,
+511 correctness changed, all in the base model's answers). The base model had been under-scored, so these figures
+supersede the earlier +35.07 / −0.62 (and the intermediate +34.56 of the M16 re-score); the verdict is unchanged: medicine
+≥ +3 pts at p ≤ 0.05 and general drop ≤ 1.5 both still pass. Receipt: `spike/specialists/acceptance/medicine.json`
+keeps the original verdict and adds a `rescored` object.
+
+| suite | n | base | adapter | Δ (pts) | McNemar p |
+|---|---|---|---|---|---|
+| medicine (pooled) | 2,318 | 0.522 | 0.670 | +14.80 | < 1e-6 |
+| · MedMCQA validation | 1,000 | 0.528 | 0.643 | +11.50 | |
+| · PubMedQA labeled | 500 | 0.422 | 0.804 | +38.20 | |
+| · MMLU-Pro health | 818 | 0.576 | 0.621 | +4.52 | 0.016 |
+| general (MMLU-Pro history, philosophy, psychology, other) | 800 | 0.644 | 0.631 | −1.25 | 0.45 |
+
+Unparsed answers now: base 8 of 2,318 medicine answers (adapter 43), 5 of 800 general (adapter 1). A hand check of 30
+sampled changed rows found all 30 faithful (`HANDCHECK.md`). The marketing general figure moved from −0.62 to −1.00
+(`training/runs/marketing/sweep/final-general-rescored-m14/summary.json`; the pairwise 0.729 is unchanged); finance
+round 3 `general-select` moved from −6.00 to −5.00, and finance rounds 2 and 3 stay rejected.
+
 **Marketing adapter, round 1: ACCEPTED** (2026-12-02; `training/runs/marketing/sweep/{summary.md,final/summary.json}`,
 `training/runs/marketing/run.json`). Training data: 2,004 marketing chats whose answers were written and checked by
 the open teacher `mlx-community/Qwen3.6-35B-A3B-4bit` (`training/distill.py`) plus 35 % of the base model's own general
@@ -284,7 +307,7 @@ answers (2,223 available); 2,991 steps with mlx at a 2,048-token window on oddly
 split, judged pairwise against the base in both orders: it400 0.740 but general-select −1.75 (fails), it800 0.729 /
 +3.50, **it1400 0.750 / +2.50 (chosen)**, final@0.5 0.510. Acceptance, once, on it1400: the 24 held-out prompts of
 `evals/data/marketing_eval.jsonl`, 12 wins, 1 loss, 11 ties, win rate 0.729 (gate ≥ 0.60), sign test p = 0.0034;
-general (MMLU-Pro, 800 paired) −0.62 pts, p = 0.73 (gate: drop ≤ 1.5). **Caveat:** the judge is also the teacher that
+general (MMLU-Pro, 800 paired) −0.62 pts, p = 0.73 (gate: drop ≤ 1.5; **superseded:** −1.00 pts after the 2026-12-06 M14 re-score, verdict unchanged, see above). **Caveat:** the judge is also the teacher that
 wrote the training answers, so a preference for its own style can inflate the win rate; no independent judge was run.
 The file is `spike-marketing-it1400-s1.gguf`, 42,485,024 bytes, SHA-256
 `bca5a8a5947e8ece6817f6468edbc2a1828582d32a4d572366d011628f703811`; on oddlyprovenai's Mac only, not installed, not published

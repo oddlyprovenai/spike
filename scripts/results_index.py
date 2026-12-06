@@ -114,11 +114,13 @@ def final_result(sweep: dict, chosen: str, sweep_dir: Path) -> dict | None:
     result = scored(run_dir, summary, chosen)
     # the same saved answers re-read by a later extractor (run_eval.py --rescore on a copy, M14): the verdict stays
     # the original run's, the rescored numbers are shown beside it
-    copy = run_dir.with_name(run_dir.name + "-rescored")
-    if (copy / "summary.json").is_file() and (again := load(copy / "summary.json")).get("meta", {}).get("rescored"):
-        result["rescored"] = {"rescored": again["meta"]["rescored"], **scored(copy, again, chosen)}
-    else:
-        result["rescored"] = None
+    # the newest re-score wins: -rescored-m14 (opening letter before 'Justification', 2026-12-06), then -rescored
+    result["rescored"] = None
+    for suffix in ("-rescored-m14", "-rescored"):
+        copy = run_dir.with_name(run_dir.name + suffix)
+        if (copy / "summary.json").is_file() and (again := load(copy / "summary.json")).get("meta", {}).get("rescored"):
+            result["rescored"] = {"rescored": again["meta"]["rescored"], **scored(copy, again, chosen)}
+            break
     return result
 
 
@@ -198,7 +200,8 @@ def build() -> dict:
         record = ROOT / "spike/specialists/acceptance" / f"{sid}.json"
         accepted = load(record) if record.is_file() else None
         if accepted:
-            accepted = {k: accepted.get(k) for k in ("evaluated_as", "date", "file", "sha256", "reasons", "evidence")}
+            accepted = {k: accepted.get(k) for k in ("evaluated_as", "date", "file", "sha256", "reasons", "evidence",
+                                                 "rescored")}
         out["specialists"][sid] = {
             "status": "adapter_accepted" if accepted else "base_profile",
             "accepted": accepted,

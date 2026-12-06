@@ -11,5 +11,15 @@
   "bytes": 42485024,
   "sha256": "bca5a8a5947e8ece6817f6468edbc2a1828582d32a4d572366d011628f703811",
   "load_scale": 1.0,
-  "evidence": "training/runs/marketing/sweep/final/summary.json"
+  "evidence": "training/runs/marketing/sweep/final/summary.json",
+  "rescored": {
+    "date": "2026-12-06",
+    "why": "M14 answer-extraction fix; predictions re-scored, no model re-run",
+    "reasons": [
+      "marketing-pairwise: win rate 0.729 (need ≥ 0.6), sign test p = 0.003418 (need ≤ 0.05)",
+      "general: -1.00 pts (max drop 1.5)"
+    ],
+    "evidence": "training/runs/marketing/sweep/final-general-rescored-m14/summary.json",
+    "still_passes": true
+  }
 }

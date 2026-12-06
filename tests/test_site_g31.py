@@ -87,18 +87,22 @@ def test_generator_check_passes_and_detects_drift(tmp_path: Path) -> None:
     assert lf(out / "figures.json") == lf(SITE / "figures.json")
     assert lf(out / "es" / "index.html") == lf(PAGES["es"])
     fig = out / "figures.json"
-    fig.write_text(fig.read_text(encoding="utf-8").replace("+35.07", "+99.99"), encoding="utf-8")
+    fig.write_text(fig.read_text(encoding="utf-8").replace("+14.80", "+99.99"), encoding="utf-8")
     assert subprocess.run([sys.executable, str(SCRIPT), "--out", str(out), "--check"], cwd=ROOT).returncode == 1
 
 
 def test_figures_equal_the_records() -> None:
     figs = {k: v["value"] for k, v in json.loads((SITE / "figures.json").read_text(encoding="utf-8"))["figures"].items()}
-    summary = json.loads((ROOT / "training/runs/medicine/sweep/final/summary.json").read_text(encoding="utf-8"))
+    summary = json.loads((ROOT / "training/runs/medicine/sweep/final-rescored-m14/summary.json").read_text(encoding="utf-8"))
     receipt = json.loads((ROOT / "spike/specialists/acceptance/medicine.json").read_text(encoding="utf-8"))
     v = receipt["evaluated_as"]
     assert receipt["accepted"] is True
-    assert figs["med_delta"] == f"+{summary['suites']['medicine']['vs_base'][v]['delta_points']:.2f}" == "+35.07"
-    assert figs["gen_delta"] == "−0.62"
+    assert figs["med_delta"] == f"+{summary['suites']['medicine']['vs_base'][v]['delta_points']:.2f}" == "+14.80"
+    assert figs["gen_delta"] == "−1.25"
+    assert receipt["rescored"]["evidence"] == "training/runs/medicine/sweep/final-rescored-m14/summary.json"
+    assert figs["med_rescore_date"] == receipt["rescored"]["date"] == "2026-12-06"
+    assert json.loads((SITE / "figures.json").read_text(encoding="utf-8"))["figures"]["med_delta"]["source"] == \
+        receipt["rescored"]["evidence"]
     assert figs["med_n"] == f"{summary['suites']['medicine']['vs_base'][v]['paired_n']:,}" == "2,318"
     assert figs["gen_n"] == "800"
     assert figs["med_bytes"] == f"{receipt['bytes']:,}"

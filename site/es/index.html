@@ -73,17 +73,18 @@
       <p class="note">Estas cifras las rellena un script a partir de los registros; nadie las escribe a mano. Si un número no está en un registro, esta página no lo muestra.</p>
 
       <h3>Especialista de Medicina: aceptado</h3>
-      <p>Con <span data-fig="med_n">2,318</span> preguntas médicas emparejadas en inglés, la precisión pasó de <span data-fig="med_base_acc">31.9 %</span> con el modelo base solo a <span data-fig="med_acc">67.0 %</span> con el adaptador de Medicina. El archivo del adaptador pesa <span data-fig="med_bytes">42,485,024</span> bytes. Los criterios de aceptación se escribieron antes de entrenar.</p>
+      <p>Con <span data-fig="med_n">2,318</span> preguntas médicas emparejadas en inglés, la precisión pasó de <span data-fig="med_base_acc">52.2 %</span> con el modelo base solo a <span data-fig="med_acc">67.0 %</span> con el adaptador de Medicina. El archivo del adaptador pesa <span data-fig="med_bytes">42,485,024</span> bytes. Los criterios de aceptación se escribieron antes de entrenar.</p>
       <div class="table-wrap" role="region" aria-label="Resultado de aceptación de Medicina" tabindex="0">
         <table>
           <caption>Adaptador de Medicina frente al modelo base, aceptado el <span data-fig="med_date">2026-11-05</span></caption>
           <thead><tr><th scope="col">Prueba</th><th scope="col">Preguntas</th><th scope="col">Cambio en puntos</th><th scope="col">Criterio</th></tr></thead>
           <tbody>
-            <tr><th scope="row">Medicina</th><td class="num"><span data-fig="med_n">2,318</span></td><td class="num"><span data-fig="med_delta">+35.07</span></td><td>al menos +<span data-fig="med_need">3.0</span></td></tr>
-            <tr><th scope="row">Conocimiento general</th><td class="num"><span data-fig="gen_n">800</span></td><td class="num"><span data-fig="gen_delta">−0.62</span></td><td>sin caída mayor de <span data-fig="gen_limit">1.5</span></td></tr>
+            <tr><th scope="row">Medicina</th><td class="num"><span data-fig="med_n">2,318</span></td><td class="num"><span data-fig="med_delta">+14.80</span></td><td>al menos +<span data-fig="med_need">3.0</span></td></tr>
+            <tr><th scope="row">Conocimiento general</th><td class="num"><span data-fig="gen_n">800</span></td><td class="num"><span data-fig="gen_delta">−1.25</span></td><td>sin caída mayor de <span data-fig="gen_limit">1.5</span></td></tr>
           </tbody>
         </table>
       </div>
+      <p class="note">Estas cifras son de la nueva puntuación del <span data-fig="med_rescore_date">2026-12-06</span>, hecha tras corregir el extractor de respuestas, que había puntuado de menos al modelo base. Se releyeron las predicciones guardadas y no se volvió a ejecutar ningún modelo. El veredicto no cambia. Sustituyen a las anteriores, +35.07 y −0.62.</p>
       <p class="note">SHA-256 del adaptador: <code><span data-fig="med_sha256">21caa0a0b24bdd4d5badb5bc1f336d2eb3061a635400a85a15f4cf52f9d40a34</span></code></p>
 
       <h3>Velocidad en un ordenador de 16&nbsp;GB sin GPU</h3>
