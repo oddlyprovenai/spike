@@ -24,5 +24,6 @@ No stalls: live_qa now answers questions, so the three ask_user cases finish and
 - multi-1 still slow (114.5 s).
 - Good: fin-3, fin-4, med-3, edu-2, wri-2, sec-3, core-1, tool-1, minds-1, multi-1 content.
 
-Net (by my reading): 41 of 53 acceptable (31 pass + 10 good reviews), 12 not: 3 needless asks, project-2,
-proj-complex-1 (ambiguous), law-1, med-1, mkt-3, edu-1 routing, plus law and biz items above already counted.
+Net (by my reading): 45 of 53 acceptable (31 pass + 14 good reviews; edu-1's content is right, only its route is
+debatable), 8 not: law-2, law-3, biz-1 (needless asks), project-2, proj-complex-1 (ambiguous check), law-1, med-1, mkt-3.
+Round 2 by the same reading: 44 of 53.
