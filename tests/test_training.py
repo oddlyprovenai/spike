@@ -335,6 +335,31 @@ def test_extract_choice_answer_selection(text, n, expected):
     assert extract_choice(text, n) == expected
 
 
+# M14 / M16 hand check #23 (mmlu-pro-health 6636, base): the answer opens with its letter and a justification that
+# calls other statements correct. Hand-written inert fixtures modelled on that layout.
+@pytest.mark.parametrize("text,expected", [
+    ("**B**\n\n**Justification:**\nOption A is true (Option A is correct) and remission occurs (Option C is correct); "
+     "B is the false statement.\n\n" + NOTES, "B"),
+    ("B\n\nExplanation: option C is the best known distractor, but the dose rules it out.", "B"),
+    ("**C**\n\n**Rationale:**\n*   **Option A:** wrong dose.\n*   **Option C:** right.", "C"),
+    # an explicit final answer still wins over the opening letter
+    ("**B**\n\n**Justification:**\nOn reflection the dose fits better.\n\nAnswer: D", "D"),
+    # a later explicit pick after the justification is a revision and wins
+    ("**D**\n\n**Justification:**\nOption D has a contraindicated vaccine.\n\nTherefore, the correct choice is **A**.", "A"),
+    ("**D**\n\n**Justification:**\nOn reflection we select option B.", "B"),
+    ("J\n\n**Justification:**\nThe mechanism is unclear.\n\n*   **Conclusion:** The only fitting option is **E** "
+     "(inactivation of p53).", "E"),
+    ("D\n\n**Justification:**\nStress raises cortisol.\nTherefore, an **increased cortisol** (Option A) would be expected.",
+     "A"),
+    ("**B**\n\n**Justification:**\nTherefore, a vestibular neurectomy works best.", "B"),  # no letter named: opening
+    ("**B**\n\n**Justification:**\nTherefore, (A) or (C) could fit, but B is safest.", "B"),  # two letters: opening
+    # no heading after the opening letter: unchanged (a later pick is a revision)
+    ("**B**\n\nThis fits the findings in option D.", "D"),
+])
+def test_extract_choice_opening_letter_with_justification(text, expected):
+    assert extract_choice(text, 10) == expected
+
+
 ANTIDOTES = ["Atropine", "Adrenaline", "Atropine and pralidoxime", "Naloxone"]
 
 
@@ -356,6 +381,11 @@ ANTIDOTES = ["Atropine", "Adrenaline", "Atropine and pralidoxime", "Naloxone"]
     ("The answer is Atropine or Naloxone.", None),
     ("The answer is unclear.\n\n**Atropine** is often confused with the others.", None),
     ("The answer is Naloxone hydrochloride given intranasally", None),  # not an option's text
+    # M16 hand check #8 (medmcqa b3aa72de, base): 'each option:' introduces per-option bullets, not an answer
+    ("**D**\n\nTo decide, we examine each option:\n\n*   **Atropine (A):** blocks muscarinic receptors.\n"
+     "*   **Naloxone (D):** reverses opioids.", None),
+    ("Let us look at every option:\n- Adrenaline: no.\n- Naloxone: yes.", None),
+    ("**Final answer:**\nNaloxone", "D"),  # an answer on the next line (not a list) is still read
     ("", None),
 ])
 def test_extract_option_text(text, expected):
