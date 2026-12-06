@@ -100,6 +100,9 @@ class AskUser(Tool):
         return ToolResult(ok=False, content=NO_ONE_TO_ASK)
 
 
+ANSWER_FIRST = ("not asked: answer the request now with the most reasonable assumption, say what you assumed and "
+                "how the answer would change otherwise; ask only if no useful answer is possible without the user")
+
 ASKED_ALREADY = ("error: you already asked the user once in this answer; continue with your best assumption and "
                  "say what you assumed")
 

@@ -12,7 +12,7 @@ from spike.core.context import fit_messages
 from spike.core.types import ChatRequest, Message, ToolCall
 from spike.providers.base import Provider
 from spike.tools.base import PermissionBroker, Tool
-from spike.tools.builtin import ASKED_ALREADY, NO_ONE_TO_ASK, AskUser
+from spike.tools.builtin import ANSWER_FIRST, ASKED_ALREADY, NO_ONE_TO_ASK, AskUser
 
 Event = dict[str, Any]
 LAST_STEP = ("[SPIKE] This is your last step: do not call any more tools. Reply now with your final answer: what "
@@ -57,12 +57,15 @@ async def run_agent(
     tag: dict[str, Any] | None = None,
     checkpoints: Checkpointer | None = None,
     full_results: bool = False,
+    answer_before_asking: bool = False,
 ) -> AsyncIterator[Event]:
     """Stream UI events. `tag` is merged into every event (e.g. {"subtask": "t1"}). `full_results`: a tool result cut
-    in its event (4000 characters) also carries the whole text as `full`, for the caller to take out (trust checks)."""
+    in its event (4000 characters) also carries the whole text as `full`, for the caller to take out (trust checks).
+    `answer_before_asking`: a first `ask_user` before any answer text gets ANSWER_FIRST back once instead of a
+    question (chat: live QA saw specialists ask "which country?" before questions they could answer)."""
     tag = tag or {}
     by_name = {t.name: t for t in tools}
-    asked = False
+    asked, redirected = False, False
     history = list(messages)
 
     for step in range(max_steps):
@@ -131,6 +134,9 @@ async def run_agent(
                     result_text, ok = NO_ONE_TO_ASK, False
                 elif asked:  # one question per answer: live QA saw specialists stop to ask before simple tasks
                     result_text, ok = ASKED_ALREADY, False
+                elif answer_before_asking and not redirected and not run.text.strip():
+                    redirected = True
+                    result_text, ok = ANSWER_FIRST, False
                 else:
                     asked = True
                     q = broker.ask(question[:2000], options)

@@ -163,9 +163,9 @@ def test_a_specialist_can_ask_the_user_and_go_on_with_the_answer(tmp_path, monke
 
     monkeypatch.setenv("SPIKE_HOME", str(tmp_path))
     monkeypatch.setenv("SPIKE_NO_KEYRING", "1")
-    local = ScriptedProvider([call("ask_user", {"question": "¿Para qué país es la factura?",
-                                                "options": ["España", "Francia"]}),
-                              text("Entonces el IVA es del 21 %.")], name="spike-local")
+    ask = call("ask_user", {"question": "¿Para qué país es la factura?", "options": ["España", "Francia"]})
+    # in chat the first ask, before any answer, is sent back once (answer first); asking again reaches the user
+    local = ScriptedProvider([ask, ask, text("Entonces el IVA es del 21 %.")], name="spike-local")
 
     def factory(cfg):
         local.config = cfg
@@ -196,6 +196,9 @@ def test_a_specialist_can_ask_the_user_and_go_on_with_the_answer(tmp_path, monke
     assert question["question"] == "¿Para qué país es la factura?" and question["options"] == ["España", "Francia"]
     assert next(e for e in seen if e["type"] == "answered")["answer"] == "España"
     assert local.requests[-1].messages[-1].content == "The user answered: España"
+    from spike.tools.builtin import ANSWER_FIRST
+    assert [e["content"] for e in seen if e["type"] == "tool_result"][0] == ANSWER_FIRST
+    assert len([e for e in seen if e["type"] == "question"]) == 1
     cid = next(e["id"] for e in seen if e["type"] == "conversation")
     meta = [m for m in state.store.messages(cid) if m["role"] == "assistant"][0]["meta"]
     assert meta["questions"] == [{"id": question["id"], "question": "¿Para qué país es la factura?",
@@ -282,3 +285,16 @@ async def test_a_specialist_asks_at_most_once_per_answer():
     await helper
     assert [e["question"] for e in events if e["type"] == "question"] == ["¿País?"]
     assert [e["content"] for e in events if e["type"] == "tool_result"][1] == ASKED_ALREADY
+
+
+async def test_in_chat_a_specialist_answers_before_it_may_ask():
+    # live QA round 3: "which country's GDPR?", "which autonomous community?" before answerable questions
+    from spike.agent.loop import AgentRun, run_agent
+    from spike.tools.base import PermissionBroker
+    from spike.tools.builtin import ANSWER_FIRST, AskUser
+
+    provider = ScriptedProvider([call("ask_user", {"question": "¿Qué comunidad?"}), text("Asumo Madrid: 30 días.")])
+    events = [ev async for ev in run_agent(provider, [], tools=[AskUser()], broker=PermissionBroker(), run=AgentRun(),
+                                           answer_before_asking=True)]
+    assert not [e for e in events if e["type"] == "question"]
+    assert [e["content"] for e in events if e["type"] == "tool_result"] == [ANSWER_FIRST]

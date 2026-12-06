@@ -74,6 +74,7 @@ class OrchestratorOptions:
     custom_instructions: str = ""
     specialist_instructions: dict[str, str] = field(default_factory=dict)
     use_planner: bool = True
+    answer_before_asking: bool = True  # chat answers before it may ask; Dev sessions ask when they need to
     max_subtasks: int = 4
     parallel: bool = False  # run independent subtasks concurrently (sensible for remote APIs only)
     temperature: float | None = None
@@ -332,7 +333,7 @@ class Orchestrator:
             adapter=backend.adapter, model=backend.model, temperature=opts.temperature,
             max_tokens=opts.max_tokens, context_budget=backend.context_budget, reasoning=opts.reasoning,
             tag={"specialist": spec.id}, checkpoints=opts.checkpoints, max_steps=opts.max_steps,
-            full_results=opts.labels_claims,
+            full_results=opts.labels_claims, answer_before_asking=opts.answer_before_asking,
         ):
             yield ev
 
@@ -483,7 +484,7 @@ class Orchestrator:
             adapter=backend.adapter, model=backend.model, temperature=opts.temperature,
             max_tokens=opts.max_tokens, context_budget=backend.context_budget, reasoning=opts.reasoning,
             tag={"subtask": sid, "specialist": spec.id}, checkpoints=opts.checkpoints, max_steps=opts.max_steps,
-            full_results=opts.labels_claims,
+            full_results=opts.labels_claims, answer_before_asking=opts.answer_before_asking,
         ):
             yield ev
         results[task.id] = run.text if not run.error else f"(failed: {run.error})\n{run.text}"
