@@ -124,7 +124,9 @@ def test_a_question_from_spike_gets_an_answer_and_counts_as_needless(env, tmp_pa
     from tests.helpers import call
 
     client, scripts = env
-    scripts["spike-local"]._script = [call("ask_user", {"question": "¿Qué ciudad?"}), text("Asumo Madrid. DAFO listo.")]
+    # chat turns the first ask back (answer first), so a specialist that still asks does it twice
+    ask = call("ask_user", {"question": "¿Qué ciudad?"})
+    scripts["spike-local"]._script = [ask, ask, text("Asumo Madrid. DAFO listo.")]
     path = battery(tmp_path, [{"id": "q", "category": "business", "message": "Hazme un DAFO", "expect": {}}])
     out = tmp_path / "out"
     assert live_qa.main(["--battery", str(path), "--out", str(out)], client=client) == 1
