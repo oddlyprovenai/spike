@@ -59,3 +59,15 @@ async def test_mismatched_or_unknown_units_are_refused():
     assert "cannot convert" in (await run(UnitConvert(), value=1, from_unit="kg", to_unit="m")).content
     assert "unknown unit" in (await run(UnitConvert(), value=1, from_unit="parsec", to_unit="m")).content
     assert "temperature" in (await run(UnitConvert(), value=1, from_unit="c", to_unit="m")).content
+
+
+def test_specialists_with_the_tools_are_told_to_use_them():
+    from spike.orchestrator.orchestrator import Orchestrator, OrchestratorOptions
+    from spike.specialists.catalog import load_catalog
+
+    cat = load_catalog()
+    finance = cat.get("finance")
+    prompt = Orchestrator.system_message(None, finance, OrchestratorOptions()).content  # self is unused here
+    assert "dates and day counts with date_calc" in prompt and "unit conversions with unit_convert" in prompt
+    off = Orchestrator.system_message(None, finance, OrchestratorOptions(tools_enabled=False)).content
+    assert "date_calc" not in off

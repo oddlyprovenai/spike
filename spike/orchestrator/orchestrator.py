@@ -51,6 +51,10 @@ if TYPE_CHECKING:
     from spike.forge.blueprint import Blueprint
 
 
+EXACT_TOOLS = (("calculator", "arithmetic"), ("date_calc", "dates and day counts"),
+               ("unit_convert", "unit conversions"))
+
+
 @dataclass
 class Backend:
     """Where a specialist runs. `adapter` is None when the backend cannot load the specialist's adapter."""
@@ -145,6 +149,9 @@ class Orchestrator:
         """The system message; its `private` parts are the passages of the user's files that memory recalled."""
         parts = [spec.system_prompt]
         files: list[str] = []
+        exact = [f"{what} with {name}" for name, what in EXACT_TOOLS if name in spec.tools]
+        if opts.tools_enabled and exact:  # a 4B model miscounts days and unit factors; the tools never do
+            parts.append("Never work these out in your head; call the tool and give its result: " + "; ".join(exact) + ".")
         if opts.custom_instructions.strip():
             parts.append("# Instructions from the user (always follow them)\n" + opts.custom_instructions.strip())
         if opts.project_instructions.strip():
