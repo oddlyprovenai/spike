@@ -1,0 +1,32 @@
+{
+  "format": "spike-eval-inputs-v1",
+  "shared": {
+    "files": {
+      "datasets": "a98869184ece85643b8abb214faf7d1eeae14a81368c02ad96b99f806bb1f36e",
+      "suites": "10961571c07195d6596e1768c61c81d0a1271c6e404943f57a07387eff0a1fc8",
+      "model": "00fe7986ff5f6b463e62455821146049db6f9313603938a70800d1fb69ef11a4",
+      "evals/run_eval.py": "b15245198e4978a38ae32cf652356d4159c12651d8172b57fa7fed9b2e96a627",
+      "training/spike_train/evaluation.py": "e6542241c716ba9d632c4018f737a0252b9f9b16d94eccf182aa2ad79e5baac5",
+      "training/spike_train/metrics.py": "ffe872c8ec7e77e5c475f0be0cad3f7f0f7389b104280496afd198ca33eb23b4"
+    },
+    "settings": {
+      "suites": "finance-select,general-select",
+      "seed": 0,
+      "limit": null,
+      "max_tokens": 2048,
+      "parallel": 4,
+      "ctx_per_slot": 4096,
+      "ngl": 99,
+      "threads": null,
+      "kv_cache_type": "q8_0"
+    },
+    "items": "b32060ce224a2b3b8a6faf82aa500ff4c64c6a590a6ea4415af978ccd2ad0b30"
+  },
+  "adapters": {
+    "spike-finance-it2400-s1": "ecf9625e7edf289159a165e295798c8cc4c0cc900910236d621f3d3f8ba4c354",
+    "spike-finance-it4600-s1": "517443398ef145074e5bf8f9cfe33a386cd03f67be348068825dc67979224b89",
+    "spike-finance-it9200-s1": "cd8b197df1155d9b4584362c6caf81e603caad8852d59c9155dd2204d4a6d381",
+    "spike-finance-it18510-s0.5": "bd6942db77d743d40f1c926978b36d627e41b954a1740173032fc87a7c58e670"
+  },
+  "server_build": "b11669-620d2225c"
+}
