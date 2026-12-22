@@ -18,7 +18,7 @@ specialists:
     adapter: null
     adapter_status: none
     sensitive: false
-    tools: [dependency_doctor, visual_critic, device_lab, ask_user, calculator, current_time, web_fetch, read_file, list_dir, write_file, render_video, python, create_docx, create_xlsx, create_pptx, create_pdf, remember, recall, data_sql, data_chart, geo_map, geo_measure, architecture_graph]
+    tools: [dependency_doctor, visual_critic, device_lab, ask_user, calculator, date_calc, unit_convert, current_time, web_fetch, read_file, list_dir, write_file, render_video, python, create_docx, create_xlsx, create_pptx, create_pdf, remember, recall, data_sql, data_chart, geo_map, geo_measure, architecture_graph]
     keywords: {}
     system_prompt: |
       You are Spike Core, the general assistant of the SPIKE system. Be accurate, direct and useful.
@@ -32,7 +32,7 @@ specialists:
     adapter: spike-code
     adapter_status: planned
     sensitive: false
-    tools: [dependency_doctor, visual_critic, device_lab, ask_user, read_file, list_dir, write_file, render_video, blender_render, godot_scaffold, godot_check, python, calculator,
+    tools: [dependency_doctor, visual_critic, device_lab, ask_user, read_file, list_dir, write_file, render_video, blender_render, godot_scaffold, godot_check, python, calculator, date_calc, unit_convert,
             architecture_graph]
     keywords:
       code: 3
@@ -318,7 +318,7 @@ specialists:
     adapter: spike-finance
     adapter_status: planned
     sensitive: true
-    tools: [ask_user, calculator, python, read_file, list_dir, web_fetch, create_xlsx, create_pdf, market_price,
+    tools: [ask_user, calculator, date_calc, unit_convert, python, read_file, list_dir, web_fetch, create_xlsx, create_pdf, market_price,
             market_history, backtest, portfolio_risk, paper_order, paper_portfolio, propose_live_order]
     keywords:
       finance: 3
@@ -692,7 +692,7 @@ specialists:
     # spike-medicine-it13270-s0.5.gguf: the LoRA scale 0.5 is in its GGUF alpha, so it loads at scale 1.0.
     adapter_status: evaluated
     sensitive: true
-    tools: [ask_user, calculator, read_file, list_dir, web_fetch]
+    tools: [ask_user, calculator, date_calc, unit_convert, read_file, list_dir, web_fetch]
     keywords:
       medicine: 3
       medical: 3
@@ -1567,7 +1567,7 @@ specialists:
     # spike-marketing-it1400-s1.gguf.
     adapter_status: evaluated
     sensitive: false
-    tools: [ask_user, web_fetch, read_file, list_dir, calculator, create_pptx, create_docx]
+    tools: [ask_user, web_fetch, read_file, list_dir, calculator, date_calc, unit_convert, create_pptx, create_docx]
     keywords:
       marketing: 4
       brand: 3
@@ -1840,7 +1840,7 @@ specialists:
     adapter: spike-science
     adapter_status: planned
     sensitive: false
-    tools: [ask_user, calculator, python, read_file, list_dir]
+    tools: [ask_user, calculator, date_calc, unit_convert, python, read_file, list_dir]
     keywords:
       moles: 3
       molar mass: 4
@@ -2444,7 +2444,7 @@ specialists:
     adapter: spike-data
     adapter_status: planned
     sensitive: false
-    tools: [ask_user, data_describe, data_sql, data_chart, data_forecast, data_python, read_file, list_dir, calculator, create_xlsx,
+    tools: [ask_user, data_describe, data_sql, data_chart, data_forecast, data_python, read_file, list_dir, calculator, date_calc, unit_convert, create_xlsx,
             create_docx, create_pdf, geo_map, geo_measure]
     keywords:
       recall: 1.5
@@ -2761,7 +2761,7 @@ specialists:
     adapter: spike-math
     adapter_status: planned
     sensitive: false
-    tools: [ask_user, calculator, python, read_file]
+    tools: [ask_user, calculator, date_calc, unit_convert, python, read_file]
     keywords:
       math: 4
       mathematics: 4
@@ -3127,7 +3127,7 @@ specialists:
     adapter: spike-education
     adapter_status: planned
     sensitive: false
-    tools: [ask_user, calculator, read_file, list_dir, web_fetch, create_pptx, create_pdf, study_topics, study_review]
+    tools: [ask_user, calculator, date_calc, unit_convert, read_file, list_dir, web_fetch, create_pptx, create_pdf, study_topics, study_review]
     keywords:
       explain like: 3
       teach me: 4
@@ -3762,7 +3762,7 @@ specialists:
     adapter: spike-business
     adapter_status: planned
     sensitive: false
-    tools: [ask_user, calculator, read_file, list_dir, web_fetch, python, create_xlsx, create_pptx, create_docx, data_sql, data_chart]
+    tools: [ask_user, calculator, date_calc, unit_convert, read_file, list_dir, web_fetch, python, create_xlsx, create_pptx, create_docx, data_sql, data_chart]
     keywords:
       business plan: 4
       business model: 4

@@ -98,10 +98,12 @@ def test_app_only_tools_never_reach_the_model_and_results_carry_the_view(app):  
     local._script = [call("mcp__prices__get_price", {"symbol": "BTC"}), text("50.000")]
     events = chat_events(client, "precio de BTC")
     result = next(e for e in events if e["type"] == "tool_result")
-    assert result["ui"] == {"kind": "mcp_app", "connector": "prices", "connector_name": "Prices",
-                            "tool": "get_price", "uri": VIEW, "result": {
-                                "content": [{"type": "text", "text": '{\n  "symbol": "BTC",\n  "price": 50000\n}'}],
-                                "structuredContent": {"symbol": "BTC", "price": 50000}, "isError": False}}
+    ui = result["ui"]
+    content = ui["result"].pop("content")  # the mcp SDK's JSON text layout changed in 2.4 (pretty -> compact)
+    assert len(content) == 1 and content[0]["type"] == "text"
+    assert json.loads(content[0]["text"]) == {"symbol": "BTC", "price": 50000}
+    assert ui == {"kind": "mcp_app", "connector": "prices", "connector_name": "Prices", "tool": "get_price",
+                  "uri": VIEW, "result": {"structuredContent": {"symbol": "BTC", "price": 50000}, "isError": False}}
     assert "mcp__prices__refresh_price" not in [t.name for t in local.requests[0].tools]
     stored = client.get(f"/api/conversations/{events[0]['id']}").json()
     assert any(ev.get("ui", {}).get("uri") == VIEW for m in stored["messages"] for ev in m["meta"].get("tools", []))
