@@ -35,7 +35,7 @@ def list_commands(root: Path, home: Path) -> list[tuple[str, str]]:
             for path in sorted(folder.glob("*.md")):
                 name = path.stem.lower()
                 if NAME.match(name) and name not in seen:
-                    first = next((ln.strip() for ln in path.read_text("utf-8", "replace").splitlines() if ln.strip()), "")
+                    first = next((ln.strip() for ln in path.read_text(encoding="utf-8", errors="replace").splitlines() if ln.strip()), "")
                     seen[name] = first.lstrip("# ")[:80]
     return sorted(seen.items())
 
