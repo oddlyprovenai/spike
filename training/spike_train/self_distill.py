@@ -12,11 +12,11 @@ checks them again. training/self_distill.py is the command line; this module nee
 from __future__ import annotations
 
 import hashlib
-from collections.abc import Callable
+from collections.abc import Callable, Iterable, Iterator
 from dataclasses import dataclass
 from typing import Any
 
-from spike_train.data import fmt_finqa_train, fmt_sujet
+from spike_train.data import FORMATTERS, fmt_finqa_train, fmt_sujet
 from spike_train.distill import Teacher
 from spike_train.evaluation import Item, make_item, score
 from spike_train.self_replay import MIN_ANSWER_TOKENS, TOKEN_MARGIN, rejection
@@ -52,6 +52,24 @@ def gold_task(source: str, fmt: str, index: int, row: dict[str, Any]) -> GoldTas
     # the id names the question, not its position: a resumed run finds it again whatever the order
     item.id = hashlib.sha1(f"{source}\n{item.prompt}".encode()).hexdigest()[:16]
     return GoldTask(item.id, source, item)
+
+
+def gold_where_not_kept(source: str, fmt: str, rows: Iterable[dict[str, Any]], kept: set[str], system: str,
+                        seen: set[str]) -> Iterator[tuple[str, dict | None]]:
+    """(question id, the dataset's own training chat) for every question of `rows` whose self-distilled answer was not
+    kept (the base model never answered it correctly, or not in a form SPIKE keeps), M3 round 5's error-driven mix:
+    where the base is right its own answer stays the target, where it is wrong the gold target teaches it. `rows` must
+    be read exactly as self_distill.py read them (same offset, max and per-value cap), so the ids match; a question
+    already in `seen` (an earlier source, or a repeat) is skipped, as self_distill.py does."""
+    if fmt not in FORMATS:
+        raise ValueError(f"self-distillation has no gold scoring for format '{fmt}' (known: {', '.join(FORMATS)})")
+    for i, row in enumerate(rows):
+        task = gold_task(source, fmt, i, row)
+        if task is None or task.id in seen:
+            continue
+        seen.add(task.id)
+        if task.id not in kept:
+            yield task.id, FORMATTERS[fmt](row, system)
 
 
 async def solve(teacher: Teacher, system: str, task: GoldTask, count_tokens: Callable[[dict], int], max_len: int,

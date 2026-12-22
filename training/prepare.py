@@ -46,6 +46,7 @@ from spike_train.data import (  # noqa: E402
     text_of,
     write_jsonl,
 )
+from spike_train.self_distill import gold_where_not_kept  # noqa: E402
 from spike_train.sources import filtered, hub_load_kwargs, origin, url_rows  # noqa: E402
 
 
@@ -198,6 +199,9 @@ def main() -> int:
     ap.add_argument("config")
     ap.add_argument("--out", default=str(ROOT / "training" / "data"))
     ap.add_argument("--distilled", action="append", default=[], help="extra verified chat JSONL from distill.py")
+    ap.add_argument("--gold-where-not-kept", action="store_true",
+                    help="also train on the dataset's gold target for every self_distill question whose own answer the "
+                         "--distilled files did not keep (M3 round 5's error-driven mix)")
     ap.add_argument("--corrections", action="append", default=[],
                     help="approved corrections from `spike evolve dataset` (spike-training.jsonl); only this specialist's")
     ap.add_argument("--self-replay", help="the base model's own answers to general prompts (training/self_replay.py), "
@@ -350,6 +354,28 @@ def main() -> int:
                 domain.append(chat)
                 kept += 1
         manifest["sources"][f"distilled:{Path(path).name}"]["kept"] = kept
+    if args.gold_where_not_kept:  # M3 round 5: the dataset's gold target where the base's own answer was not kept
+        kept_ids = set()
+        for path in args.distilled:
+            for line in Path(path).read_text(encoding="utf-8").splitlines():
+                meta = json.loads(line).get("meta") or {}
+                if meta.get("source") == "self_distill" and meta.get("prompt_id"):
+                    kept_ids.add(meta["prompt_id"])
+        if not kept_ids:
+            raise SystemExit("--gold-where-not-kept needs the self_distill.py files passed with --distilled")
+        seen: set[str] = set()
+        for entry in (cfg.get("self_distill") or {}).get("sources", []):
+            name = entry["source"]
+            src = checked(name, "train")
+            cap = {"per_value": entry["max_per_value"]} if "max_per_value" in entry else {}
+            rows = load_rows(src, entry.get("offset", 0), entry.get("max"), **cap)
+            missed = added = 0
+            for _, chat in gold_where_not_kept(name, src["format"], rows, kept_ids, system, seen):
+                missed += 1
+                if keep(chat):
+                    domain.append(chat)
+                    added += 1
+            manifest["sources"][name]["gold_where_not_kept"] = {"questions_not_kept": missed, "kept": added}
     # Evolution level 3: the user's approved corrections (`spike evolve dataset`); for the personal adapter (EV6) the
     # file is the one `spike evolve personal-adapter` writes, with its own source tag
     wanted = "spike-personal" if cfg["specialist"] == "personal" else "spike-correction"

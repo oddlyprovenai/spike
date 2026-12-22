@@ -1215,3 +1215,29 @@ def test_train_sh_keeps_when_the_run_began_across_resumed_attempts(tmp_path):
     time.sleep(1.1)
     fresh = attempt(resume=False)                        # without SPIKE_RESUME lora.py starts again at iteration 0
     assert fresh["run_started_utc"] == fresh["started_utc"] > first["started_utc"]
+
+
+# M3 round 5: the gold target only where the base model's own answer was not kept (error-driven mix).
+def test_gold_where_not_kept_takes_only_questions_the_base_missed():
+    from spike_train.self_distill import gold_task, gold_where_not_kept
+
+    instruction = "Only reply with positive, neutral, or negative."
+    rows = [{"system_prompt": instruction, "user_prompt": "Stocks rose.", "answer": "positive"},
+            {"system_prompt": instruction, "user_prompt": "Stocks fell.", "answer": "negative"},
+            {"system_prompt": instruction, "user_prompt": "Stocks rose.", "answer": "positive"},  # same question again
+            {"system_prompt": instruction, "user_prompt": "No label here.", "answer": ""}]        # no gold: no task
+    kept = {gold_task("sujet-finance", "sujet", 0, rows[0]).id}
+    seen: set[str] = set()
+    got = list(gold_where_not_kept("sujet-finance", "sujet", rows, kept, "SYS", seen))
+    assert [chat["messages"][-1]["content"] for _, chat in got] == ["negative"]
+    assert got[0][1]["messages"][0] == {"role": "system", "content": "SYS"}
+    assert got[0][0] == gold_task("sujet-finance", "sujet", 1, rows[1]).id
+    # a question already seen in an earlier source is not given twice
+    assert list(gold_where_not_kept("sujet-finance", "sujet", rows, kept, "SYS", seen)) == []
+
+
+def test_gold_where_not_kept_refuses_formats_without_gold_scoring():
+    from spike_train.self_distill import gold_where_not_kept
+
+    with pytest.raises(ValueError):
+        list(gold_where_not_kept("x", "gsm8k", [{"question": "q", "answer": "1"}], set(), "SYS", set()))
