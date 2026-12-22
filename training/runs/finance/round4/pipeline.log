@@ -1,0 +1,7 @@
+2026-12-14T18:36:02Z prepare --distilled training/data/finance/self_distilled-sujet.jsonl --distilled training/data/finance/self_distilled.jsonl --self-replay --fit-domain
+2026-12-14T18:36:36Z prepare: done {'domain': 13221, 'replay_available': 6142, 'train': 18510, 'valid': 377, 'replay_ratio_target': 0.3, 'replay_ratio_actual': 0.3, 'domain_before_fit': 13221, 'iters': 18510}
+2026-12-14T18:36:36Z train: RAM guard
+2026-12-20T18:19:43Z train: RAM guard
+2026-12-21T06:31:21Z train: done
+2026-12-21T06:31:21Z sweep: default candidates (incl. final@0.5) on the selection suites, then the acceptance suites once
+2026-12-21T11:51:53Z sweep: exit 2 (0 accepted, 2 rejected); evidence training/runs/finance/sweep/summary.md

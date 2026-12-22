@@ -1,0 +1,5 @@
+2026-12-14T18:36:01Z chain: fq-tq done: 12374 of 19026
+2026-12-14T18:36:02Z chain: answer files in training/data/finance:    12374 fq-tq +     2874 sujet; copied fq-tq to Drive
+2026-12-14T18:36:02Z chain: round 3 archived in training/runs/finance/round3
+2026-12-14T18:36:02Z chain: run_round4.sh start
+2026-12-20T18:19:43Z chain: resumed by hand after the 2026-12-15 23:13 reboot (checkpoint 0011200)
