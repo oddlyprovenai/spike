@@ -56,3 +56,13 @@ action settings, backup/delete-all and the error log require the request to come
 more settings would not change this, because the same remote client can approve each permission request. The
 supported use of `--allow-network` is therefore a trusted network only, as the refusal message says ("the app has no
 login"). A login or a token for `/api` (like `SPIKE_API_TOKEN` for `/v1`) is the fix; it is not in v0.1.
+
+## Addendum (2026-12-22): access key for `--allow-network`
+
+Fixed. `spike serve --allow-network` on a non-loopback host now installs `spike/server/access_gate.py`: every request
+from another machine needs the access key, given once as `?key=` (the server answers 303 to the same address without
+it and sets an HttpOnly, SameSite=Strict cookie, Secure under https) or as `Authorization: Bearer <key>`. The key is
+`SPIKE_API_TOKEN` when set (never printed), else 24 random bytes per start, printed to stderr. Requests from this
+computer need no key; `/api/health` stays open. The this-computer-only routes above keep their own check, so a remote
+user with the key still cannot change real-order or desktop-action settings, back up, delete everything or read the
+error log. Tests: `tests/test_access_gate.py` (7 cases).

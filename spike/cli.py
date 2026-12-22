@@ -36,17 +36,22 @@ def cmd_serve(args: argparse.Namespace) -> int:
     from spike.server.state import AppState
 
     if not _is_this_computer(args.host) and not getattr(args, "allow_network", False):
-        print(f"refused: --host {args.host or '(every interface)'} makes SPIKE reachable from your network, and the app "
-              "has no login. Add --allow-network to do it on purpose (set SPIKE_API_TOKEN to protect /v1).",
+        print(f"refused: --host {args.host or '(every interface)'} makes SPIKE reachable from your network. Add "
+              "--allow-network to do it on purpose: other machines then need the access key printed at start.",
               file=sys.stderr)
         return 2
     state = AppState()
-    if args.host in ("0.0.0.0", "::", ""):
-        allowed = None  # reachable by any name; /v1 still needs SPIKE_API_TOKEN from other machines
-        print("warning: SPIKE is reachable from your network and the app has no login", file=sys.stderr)
-    else:
-        allowed = {"127.0.0.1", "localhost", "::1", args.host}
-    app = create_app(state, allowed_hosts=allowed)
+    key = None
+    if not _is_this_computer(args.host):
+        from spike.server.access_gate import new_key
+
+        key = os.environ.get("SPIKE_API_TOKEN") or new_key()
+        shown = "SPIKE_API_TOKEN" if os.environ.get("SPIKE_API_TOKEN") else key
+        print(f"SPIKE is on your network. Other machines open http://<this computer>:{args.port}/?key={shown} once "
+              "(programs send 'Authorization: Bearer <key>'); this computer needs no key.", file=sys.stderr)
+    # every interface: reachable by any name, so the access key alone keeps other machines out
+    allowed = None if args.host in ("0.0.0.0", "::", "") else {"127.0.0.1", "localhost", "::1", args.host}
+    app = create_app(state, allowed_hosts=allowed, access_key=key)
     if args.start_local:
         try:
             asyncio.run(state.start_runtime())
@@ -735,7 +740,7 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--open", action="store_true", help="open the browser")
     s.add_argument("--no-local", dest="start_local", action="store_false", help="do not start llama-server")
     s.add_argument("--allow-network", action="store_true",
-                   help="allow a --host other than this computer (the app has no login)")
+                   help="allow a --host other than this computer; other machines need the access key printed at start")
     s.set_defaults(func=cmd_serve)
 
     d = sub.add_parser("doctor", help="check hardware, runtime and model memory needs")

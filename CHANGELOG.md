@@ -203,8 +203,11 @@ profiles on the base model, marked β, until theirs pass.
 ### Security and packaging (release review, L2)
 - Development tools: vite 8.3.5, vitest 5.0.5 and @vitejs/plugin-react 6.1.2 close the dev-server and test-runner
   advisories; `npm audit` reports 0 vulnerabilities (G27).
-- `spike serve` refuses a `--host` that makes it reachable from the network unless `--allow-network` is given,
-  because the app has no login; unknown API routes answer 404 instead of the web page.
+- `spike serve` refuses a `--host` that makes it reachable from the network unless `--allow-network` is given;
+  unknown API routes answer 404 instead of the web page.
+- With `--allow-network`, other machines need an access key: a random one printed at each start (or
+  `SPIKE_API_TOKEN`), opened once as `?key=` (kept in an HttpOnly cookie) or sent as a Bearer token. This computer
+  needs none.
 - A test blocks every non-loopback connection while it walks the main API flows (chat, projects, memory,
   settings, skills, connectors, first-run status) and fails if any tries to leave the machine (G29).
 - An answer can no longer make the browser load an image, style or media file from another site by itself (text
@@ -323,6 +326,9 @@ profiles on the base model, marked β, until theirs pass.
 - First trained adapter, medicine (LoRA r16, 25,469 steps, 9 h 44 min on an M4 Max): +31.9 pts on the medicine
   suite but −7.6 pts on the general suite against a 1.5-pt limit, so it is rejected and Medicine stays a prompt
   profile. `run_eval.py --resume` finishes an interrupted evaluation without regenerating complete groups.
+- Finance, rounds 1 to 4, all rejected by the gate (+3.0 with p ≤ 0.05, general no worse than −1.5). Round 4 trained on
+  the base model's own correct answers: general −0.50 but finance only +1.67 (p = 0.20) at scale 0.5; the best
+  finance gain, +2.50 (p = 0.049), cost −3.00 general. Finance stays a prompt profile.
 
 ### Not measured yet
 - Quality of the accepted adapter outside its English multiple-choice benchmarks (open answers, Spanish, live use), how well a 4B model follows skills or writes scenes, the installer on a

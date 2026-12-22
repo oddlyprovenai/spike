@@ -65,7 +65,7 @@ run the SPIKE app
 | `--port` | `8740` | port (default 8740) |
 | `--open` |  | open the browser |
 | `--no-local` | `True` | do not start llama-server |
-| `--allow-network` |  | allow a --host other than this computer (the app has no login) |
+| `--allow-network` |  | allow a --host other than this computer; other machines need the access key printed at start |
 
 ## `spike doctor`
 

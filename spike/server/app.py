@@ -361,9 +361,11 @@ def view_context_text(items: list[dict[str, str]]) -> str:
     return "\n\n".join(parts)
 
 
-def create_app(state: AppState | None = None, allowed_hosts: set[str] | None = None) -> FastAPI:
+def create_app(state: AppState | None = None, allowed_hosts: set[str] | None = None,
+               access_key: str | None = None) -> FastAPI:
     """`allowed_hosts`: the names the server may be reached by. Any other Host or Origin header is refused, so a web
-    page that points its own domain at 127.0.0.1 (DNS rebinding) or calls from another site cannot use SPIKE."""
+    page that points its own domain at 127.0.0.1 (DNS rebinding) or calls from another site cannot use SPIKE.
+    `access_key`: set when SPIKE listens on the network; other machines must then log in with it (access_gate)."""
     @asynccontextmanager
     async def lifespan(app: FastAPI):
         if app.state.spike.memory_settings()["enabled"]:  # folders the user chose: only what changed is read again
@@ -388,6 +390,11 @@ def create_app(state: AppState | None = None, allowed_hosts: set[str] | None = N
                     return JSONResponse({"error": {"message": "request refused: unknown Host or Origin",
                                                    "type": "permission_error"}}, status_code=403)
             return await call_next(request)
+
+    if access_key:
+        from spike.server import access_gate
+
+        access_gate.install(app, access_key)  # added last, so it runs before the Host check sees the request
 
     app.include_router(create_router(st))
     app.include_router(create_lab_router(st))
@@ -821,7 +828,7 @@ def create_app(state: AppState | None = None, allowed_hosts: set[str] | None = N
     # ---------------------------------------------------------------- finance
     def this_computer(request: Request, what: str) -> None:
         """Real orders are set up and confirmed only from this computer's browser: not from another machine on
-        the network (`spike serve --host 0.0.0.0` has no login) and not from another web site."""
+        the network (even with the access key of `spike serve --allow-network`) and not from another web site."""
         client = request.client.host if request.client else ""
         if not _loopback(client):
             raise HTTPException(403, f"{what} can only be changed on the computer SPIKE runs on")
