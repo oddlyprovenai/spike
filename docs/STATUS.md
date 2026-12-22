@@ -341,7 +341,7 @@ Trained on the Mac under the RAM guard (stopped by a reboot at iteration 11,200 
 Sweep (`training/runs/finance/round4/sweep/summary.md`): it2400 +1.50 (p = 0.31) / −1.50; it4600 +2.50 (p = 0.049) /
 −3.00; it9200 +0.33 / −2.25; final at 0.5 +1.67 (p = 0.20) / −0.50. No candidate reaches the +3.0 gain with p ≤ 0.05
 inside the −1.5 general limit. What it shows: self-distilled targets largely stop the general-knowledge loss (final at
-0.5: −0.50, against −5 to −12 in rounds 1-3), but the finance gain shrinks with it: the base model's own correct answers
+0.5: −0.50, against −3 to −12 for rounds 1-3 candidates), but the finance gain shrinks with it: the base model's own correct answers
 teach it little it does not already do.
 
 **Marketing teacher speed**, measured 2026-11-12 on the Mac: Qwen3.6-35B-A3B-4bit under `mlx_lm.server` took about
