@@ -52,7 +52,7 @@ if TYPE_CHECKING:
 
 
 EXACT_TOOLS = (("calculator", "arithmetic"), ("date_calc", "dates and day counts"),
-               ("unit_convert", "unit conversions"))
+               ("unit_convert", "unit conversions"), ("text_stats", "word counts for a length the user asked for"))
 
 
 @dataclass
@@ -152,10 +152,14 @@ class Orchestrator:
         exact = [f"{what} with {name}" for name, what in EXACT_TOOLS if name in spec.tools]
         if opts.tools_enabled and exact:  # a 4B model miscounts days and unit factors; the tools never do
             parts.append("Never work these out in your head; call the tool and give its result: " + "; ".join(exact) + ".")
+        # the user's and the project's rules go last, nearest the request: a 4B model follows the end of a long
+        # system message best (live QA project-2 lost "one sentence, end with CACTUS" behind memory and skills)
+        rules = []
         if opts.custom_instructions.strip():
-            parts.append("# Instructions from the user (always follow them)\n" + opts.custom_instructions.strip())
+            rules.append("# Instructions from the user (always follow them)\n" + opts.custom_instructions.strip())
         if opts.project_instructions.strip():
-            parts.append("# Project instructions\n" + opts.project_instructions.strip())
+            rules.append("# Project instructions (always follow them: format, length and language included)\n"
+                         + opts.project_instructions.strip())
         if opts.design is not None:
             parts.append(design_prompt(opts.design, max(300, min(2500, context_budget // 5))))
         if opts.memory is not None:
@@ -186,6 +190,7 @@ class Orchestrator:
                          "in it.\n\n" + opts.view_context.strip())
         if extra:
             parts.append(extra)
+        parts.extend(rules)
         return Message(role="system", content="\n\n".join(parts), private=files)
 
     def _tools_for(self, spec: Specialist, opts: OrchestratorOptions):

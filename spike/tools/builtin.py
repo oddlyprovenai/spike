@@ -28,6 +28,7 @@ from spike.runtime.paths import is_git_name
 from spike.tools.base import Review, Tool, ToolRegistry, ToolResult
 from spike.tools.documents import document_tools
 from spike.tools.sandbox import Sandbox, SandboxRefused, default_sandbox, with_note
+from spike.tools.text_stats import TextStats
 from spike.tools.units import DateCalc, UnitConvert
 
 # --------------------------------------------------------------------------- calculator
@@ -431,6 +432,6 @@ class WebFetch(Tool):
 def default_registry(workspace_root: Path, sandbox: Sandbox | None = None) -> ToolRegistry:
     ws = Workspace(workspace_root)
     return ToolRegistry([
-        Calculator(), DateCalc(), UnitConvert(), CurrentTime(), AskUser(), ReadFile(ws), ListDir(ws), WriteFile(ws),
+        Calculator(), DateCalc(), UnitConvert(), TextStats(), CurrentTime(), AskUser(), ReadFile(ws), ListDir(ws), WriteFile(ws),
         PythonRunner(sandbox=sandbox, readable=[ws.root]), WebFetch(), *document_tools(ws),
     ])

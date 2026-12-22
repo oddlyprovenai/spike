@@ -58,7 +58,7 @@ def test_project_chats_use_its_instructions_and_default_specialist(env):
     r = client.post("/api/chat", json={"message": "hola", "project_id": p["id"]})
     conv = events_of(r)[0]
     system = local.requests[-1].messages[0].content
-    assert "Spike Medicine" in system and "# Project instructions\nCita siempre las fuentes." in system
+    assert "Spike Medicine" in system and "# Project instructions (always follow them: format, length and language included)\nCita siempre las fuentes." in system
     assert [c["id"] for c in client.get(f"/api/conversations?project_id={p['id']}").json()] == [conv["id"]]
     assert client.get("/api/conversations").json() == []  # project chats live in their project
     assert client.get(f"/api/conversations/{conv['id']}").json()["project_id"] == p["id"]

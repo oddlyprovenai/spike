@@ -71,3 +71,25 @@ def test_specialists_with_the_tools_are_told_to_use_them():
     assert "dates and day counts with date_calc" in prompt and "unit conversions with unit_convert" in prompt
     off = Orchestrator.system_message(None, finance, OrchestratorOptions(tools_enabled=False)).content
     assert "date_calc" not in off
+
+
+async def test_text_stats_counts_words_and_checks_a_requested_length():
+    from spike.tools.text_stats import TextStats
+
+    text = "Érase una vez un cactus. Vivía solo, ¿sabes?\n\nUn día llegó la lluvia… y sonrió. It's done!"
+    r = await TextStats().run({"text": text, "min_words": 10, "max_words": 15})
+    assert r.data["words"] == 17 and r.data["sentences"] == 5 and r.data["paragraphs"] == 2
+    assert "TOO LONG by 2 words" in r.content and r.data["within_limits"] == 0
+    ok = await TextStats().run({"text": "uno dos tres", "max_words": 3})
+    assert "length OK" in ok.content and ok.data["within_limits"] == 1
+    assert (await TextStats().run({"text": ""})).data["words"] == 0
+
+
+def test_user_and_project_rules_close_the_system_message():
+    from spike.orchestrator.orchestrator import Orchestrator, OrchestratorOptions
+    from spike.specialists.catalog import load_catalog
+
+    opts = OrchestratorOptions(custom_instructions="Tutéame.", project_instructions="End with CACTUS.")
+    prompt = Orchestrator.system_message(None, load_catalog().get("core"), opts, extra="# Skill\nbe brief").content
+    assert prompt.index("# Skill") < prompt.index("Tutéame.") < prompt.index("End with CACTUS.")
+    assert prompt.rstrip().endswith("End with CACTUS.")
