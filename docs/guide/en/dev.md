@@ -16,6 +16,19 @@ Provides a terminal software-engineering loop (`spike dev`) with file editing, t
 4. For **Device Lab** in the web UI, click **Device Lab** in the sidebar, enter the target URL, select device profiles, check the approval box, and click **Test profiles**.
 5. Inspect the per-device screenshots, layout/touch-target findings, and the downloadable report.
 
+
+## Task list and hooks
+
+- The agent keeps a step list with the `todo` tool (pending, in progress, done) on multi-step tasks, so a long task loses fewer steps and you see where it is.
+- **Hooks** run your own commands before and after a tool, for example a formatter after every edit or a check that blocks writes. Write them in `~/.spike/hooks.json` (your `SPIKE_HOME`); a project folder can never add hooks.
+
+```json
+{"pre_tool":  [{"tools": "edit_file|write_file", "command": "python check_paths.py"}],
+ "post_tool": [{"tools": "edit_file", "command": "ruff format --quiet ."}]}
+```
+
+Each command runs in the project folder with the call as JSON on stdin and 60 s to finish. Exit 2 from a `pre_tool` hook blocks the call and its stderr tells the model why; a `post_tool` hook's output is added to the tool result.
+
 ## Real limits
 
 - `Device Lab` requires a local Chromium installation (`CHROMIUM_PATH` or `npx playwright-core install chromium`) and explicit per-run approval (`approved: true`).

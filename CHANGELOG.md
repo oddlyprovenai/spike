@@ -200,6 +200,13 @@ profiles on the base model, marked β, until theirs pass.
 - Fixes: portable benchmark paths and Windows project cleanup; the browser tests wait for the end of each
   answer; Forge tests observe imports under Linux's private /tmp; a chat no longer stores the user's message twice.
 
+### Agent harness
+- Long chats keep an extract of what was cut: when old turns no longer fit the context window, a short list of the
+  earlier requests, answers and tools used (an eighth of the budget, at most 600 tokens; no model call) takes their place.
+- Dev sessions get a `todo` tool for multi-step tasks and **hooks**: the user's own commands before and after a tool,
+  from `$SPIKE_HOME/hooks.json` only (exit 2 blocks a call). New tools for every specialist: `date_calc`,
+  `unit_convert`, `text_stats`; user and project instructions now close the system message.
+
 ### Security and packaging (release review, L2)
 - Development tools: vite 8.3.5, vitest 5.0.5 and @vitejs/plugin-react 6.1.2 close the dev-server and test-runner
   advisories; `npm audit` reports 0 vulnerabilities (G27).

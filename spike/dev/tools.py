@@ -226,9 +226,50 @@ def stop_commands() -> None:
         _kill(proc)
 
 
+class TodoList(Tool):
+    """The task's step list, rewritten whole on each call: a small model that writes its plan down and ticks it off
+    loses fewer steps in a long task than one that keeps it in its head, and the user sees where it is."""
+    name = "todo"
+    description = ("Keep the step list of a multi-step task. Send the WHOLE list every time, each item with a status: "
+                   "pending, in_progress (only one at a time) or done. Call it when you start (the plan), after each "
+                   "step, and before you finish (every item done, or say why not).")
+    parameters = {"type": "object", "properties": {"items": {"type": "array", "items": {
+        "type": "object", "properties": {"step": {"type": "string"},
+                                         "status": {"type": "string", "enum": ["pending", "in_progress", "done"]}},
+        "required": ["step", "status"]}}}, "required": ["items"]}
+    risk = "safe"
+    default_policy = "allow"
+    MARKS = {"pending": "[ ]", "in_progress": "[~]", "done": "[x]"}
+
+    def __init__(self) -> None:
+        self.items: list[dict[str, str]] = []
+
+    async def run(self, args: dict[str, Any]) -> ToolResult:
+        raw = args.get("items")
+        if not isinstance(raw, list) or not raw:
+            return ToolResult(ok=False, content="error: send items, a non-empty list of {step, status}")
+        items = []
+        for entry in raw[:30]:
+            step = str((entry or {}).get("step", "")).strip()[:200] if isinstance(entry, dict) else ""
+            status = str(entry.get("status", "pending")) if isinstance(entry, dict) else ""
+            if not step or status not in self.MARKS:
+                return ToolResult(ok=False, content="error: each item needs a step and a status of pending, "
+                                                    "in_progress or done")
+            items.append({"step": step, "status": status})
+        if sum(1 for it in items if it["status"] == "in_progress") > 1:
+            return ToolResult(ok=False, content="error: only one step may be in_progress")
+        self.items = items
+        done = sum(1 for it in items if it["status"] == "done")
+        lines = [f"{self.MARKS[it['status']]} {it['step']}" for it in items]
+        left = len(items) - done
+        tail = "all steps done" if not left else f"{left} step(s) left: continue with the next one"
+        return ToolResult(ok=True, content="\n".join([*lines, f"({done}/{len(items)} done; {tail})"]),
+                          data={"items": items, "done": done, "total": len(items)})
+
+
 def dev_tools(workspace: Workspace, sandbox: Sandbox | None = None, connectors=None) -> list[Tool]:
     from spike.dev.device_lab import DeviceLab
     from spike.dev.diagnostics import DependencyDoctor, VisualCritic
 
     return [EditFile(workspace), SearchFiles(workspace), FindFiles(workspace), RunCommand(workspace, sandbox),
-            DependencyDoctor(workspace, sandbox), VisualCritic(workspace, connectors), DeviceLab()]
+            DependencyDoctor(workspace, sandbox), VisualCritic(workspace, connectors), DeviceLab(), TodoList()]

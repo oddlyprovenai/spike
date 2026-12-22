@@ -13,8 +13,8 @@ def counter(text: str) -> int:
     return len(text)
 
 
-def call(cid: str) -> ToolCall:
-    return ToolCall(id=cid, name="read_file", arguments={})
+def call(cid: str, name: str = "read_file") -> ToolCall:
+    return ToolCall(id=cid, name=name, arguments={})
 
 
 def valid_protocol(messages: list[Message]) -> bool:
@@ -105,3 +105,21 @@ def test_secrets_are_utf8_whatever_the_locale(tmp_path, monkeypatch):
     monkeypatch.setattr(type(path), "read_text", spy)
     SecretStore(path, use_keyring=False).get("conector-ñ")
     assert calls and all(c == "utf-8" for c in calls)
+
+
+def test_dropped_turns_leave_an_extract_of_what_they_covered():
+    from spike.core.context import estimate_tokens
+
+    old = [Message(role="user", content="Plan a coffee shop launch in Valencia"),
+           Message(role="assistant", content="", tool_calls=[call("c1", "web_fetch")]),
+           Message(role="tool", content="x" * 9000, tool_call_id="c1"),
+           Message(role="assistant", content="Here is the plan: week 1 find a site…")]
+    filler = [Message(role="user" if i % 2 == 0 else "assistant", content=f"turn {i} " + "w" * 3000) for i in range(8)]
+    msgs = [SYSTEM, *old, *filler, Message(role="user", content="and the budget?")]
+    kept, dropped = fit_messages(msgs, 4000, estimate_tokens)
+    assert valid_protocol(kept) and dropped > 4
+    note = kept[1].content
+    assert note.startswith(f"[{dropped} earlier messages were omitted")
+    assert "- user: Plan a coffee shop launch in Valencia" in note and "web_fetch" in note
+    assert estimate_tokens(note) <= 4000 // 8 + 10
+    assert sum(estimate_tokens(m.content) + 6 for m in kept) <= 4000 + 20

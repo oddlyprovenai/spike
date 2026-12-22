@@ -12,12 +12,13 @@ from typing import Any
 from spike.core.run_record import record_event
 from spike.core.types import Message
 from spike.dev.history import find_session, session_titles
+from spike.dev.hooks import load_hooks, with_hooks
 from spike.dev.tools import dev_tools
 from spike.orchestrator.orchestrator import Orchestrator, OrchestratorOptions
 from spike.server.state import AppState
 from spike.store.checkpoints import CheckpointError, Checkpoints, RunCheckpoints
 from spike.store.db import Store
-from spike.tools.base import PermissionBroker
+from spike.tools.base import PermissionBroker, ToolRegistry
 from spike.tools.builtin import Workspace, default_registry
 
 Event = dict[str, Any]
@@ -91,6 +92,10 @@ class DevSession:
         self.broker = PermissionBroker(policies, timeout_s=24 * 3600)  # someone is at the terminal: no timeout
         tools = default_registry(self.root, state.sandbox)
         extra = dev_tools(Workspace(self.root), state.sandbox, state.connectors)
+        self.hooks = load_hooks(state.home)  # the user's own file only, never the project's (spike/dev/hooks.py)
+        if self.hooks:
+            tools = ToolRegistry(with_hooks(tools.all(), self.hooks, self.root))
+            extra = with_hooks(extra, self.hooks, self.root)
         tools.shared = lambda: extra  # every specialist gets them, not only those that list them
         base = state.orchestrator(provider_id)
         self.orchestrator = Orchestrator(state.catalog, base.resolve, tools, self.broker, skills=state.skills)

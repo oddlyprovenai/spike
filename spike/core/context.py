@@ -65,23 +65,11 @@ def _shrink(turn: list[Message], budget: int, counter: Callable[[str], int]) -> 
     return [replace(m, content=_cut(m.content, share, counter)) if m.role == "tool" else m for m in turn]
 
 
-def fit_messages(
-    messages: list[Message],
-    budget_tokens: int,
-    counter: Callable[[str], int] = estimate_tokens,
-) -> tuple[list[Message], int]:
-    """Return (messages that fit the budget, number of dropped messages).
-
-    System messages and the final turn are always kept. An assistant turn with tool calls and its tool results are kept
-    or dropped together, so a provider never sees a tool result without its request or a call without its result; when
-    that final turn alone is too long, its tool results are cut (with a marker), in copies.
-    """
-    if not messages:
-        return [], 0
-    system = [m for m in messages if m.role == "system"]
-    rest = [m for m in messages if m.role != "system"]
+def _fit(system: list[Message], rest: list[Message], budget_tokens: int,
+         counter: Callable[[str], int]) -> tuple[list[Message], list[Message]]:
+    """(kept messages, the whole turns left out before them)."""
     used = sum(message_tokens(m, counter) for m in system)
-    turns, orphans = _turns(rest)
+    turns, _ = _turns(rest)
     cost = [sum(message_tokens(m, counter) for m in t) for t in turns]
     kept: list[list[Message]] = []
     for i in range(len(turns) - 1, -1, -1):
@@ -95,9 +83,71 @@ def fit_messages(
             break
         kept.append(turns[i])
         used += cost[i]
-    flat = [m for t in reversed(kept) for m in t]
-    dropped = len(rest) - len(flat)
-    if dropped:
-        note = Message(role="system", content=f"[{dropped} earlier messages were omitted to fit the context window.]")
-        return system + [note] + flat, dropped
-    return system + flat, 0
+    left_out = turns[:len(turns) - len(kept)]
+    return [m for t in reversed(kept) for m in t], [m for t in left_out for m in t]
+
+
+def _line(text: str, limit: int = 160) -> str:
+    one = " ".join(text.split())
+    return one if len(one) <= limit else one[:limit - 1].rstrip() + "…"
+
+
+def digest(dropped: list[Message], budget: int, counter: Callable[[str], int] = estimate_tokens) -> str:
+    """What the dropped part of the conversation was about, newest kept first when room runs out: each user request and
+    the start of each answer, one line each, and the tools that ran. No model call: on a 4B model on CPU a written
+    summary would cost minutes on every long chat, and an extract cannot invent anything."""
+    head = f"[{len(dropped)} earlier messages were omitted to fit the context window. What they covered:]"
+    lines: list[str] = []
+    tools: list[str] = []
+    for m in dropped:
+        if m.role == "user" and m.content.strip():
+            lines.append(f"- user: {_line(m.content)}")
+        elif m.role == "assistant":
+            tools.extend(c.name for c in m.tool_calls)
+            if m.content.strip():
+                lines.append(f"- assistant: {_line(m.content, 120)}")
+    if tools:
+        lines.append("- tools used: " + ", ".join(dict.fromkeys(tools)))
+    chosen: list[str] = []
+    used = counter(head) + MESSAGE_OVERHEAD
+    first_user = next((ln for ln in lines if ln.startswith("- user:")), None)
+    if first_user and used + counter(first_user) <= budget:  # the opening request usually says what the chat is for
+        chosen.append(first_user)
+        used += counter(first_user)
+    tail: list[str] = []
+    for ln in reversed(lines):
+        if ln is first_user:
+            continue
+        if used + counter(ln) > budget:
+            break
+        tail.append(ln)
+        used += counter(ln)
+    if len(chosen) + len(tail) < len(lines):
+        chosen.append("- …")
+    return "\n".join([head, *chosen, *reversed(tail)])
+
+
+def fit_messages(
+    messages: list[Message],
+    budget_tokens: int,
+    counter: Callable[[str], int] = estimate_tokens,
+) -> tuple[list[Message], int]:
+    """Return (messages that fit the budget, number of dropped messages).
+
+    System messages and the final turn are always kept. An assistant turn with tool calls and its tool results are kept
+    or dropped together, so a provider never sees a tool result without its request or a call without its result; when
+    that final turn alone is too long, its tool results are cut (with a marker), in copies. Dropped turns are replaced
+    by a short extract (`digest`) that gets an eighth of the budget, at most 600 tokens.
+    """
+    if not messages:
+        return [], 0
+    system = [m for m in messages if m.role == "system"]
+    rest = [m for m in messages if m.role != "system"]
+    flat, gone = _fit(system, rest, budget_tokens, counter)
+    if len(flat) == len(rest):
+        return system + flat, 0
+    reserve = min(budget_tokens // 8, 600) if budget_tokens >= 2000 else 0  # tiny windows keep the one-line marker
+    if reserve:
+        flat, gone = _fit(system, rest, budget_tokens - reserve, counter)
+    note = Message(role="system", content=digest(gone, reserve, counter))
+    return system + [note] + flat, len(rest) - len(flat)

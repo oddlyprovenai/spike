@@ -16,6 +16,19 @@ Ofrece un bucle de ingeniería de software en terminal (`spike dev`) con lectura
 4. Para **Device Lab** en la web, pulsa **Device Lab** en la barra lateral, escribe la URL a inspeccionar, elige los perfiles de dispositivo y marca la casilla de confirmación antes de pulsar **Probar perfiles**.
 5. Revisa las capturas reales por perfil, la lista de hallazgos de diseño/accesibilidad y el informe exportable.
 
+
+## Lista de tareas y hooks
+
+- En las tareas de varios pasos, el agente lleva la lista de pasos con la herramienta `todo` (pendiente, en curso, hecho): pierde menos pasos y ves por dónde va.
+- Los **hooks** ejecutan tus propios comandos antes y después de una herramienta, por ejemplo un formateador después de cada edición o una comprobación que bloquea escrituras. Se escriben en `~/.spike/hooks.json` (tu `SPIKE_HOME`); una carpeta de proyecto nunca puede añadir hooks.
+
+```json
+{"pre_tool":  [{"tools": "edit_file|write_file", "command": "python check_paths.py"}],
+ "post_tool": [{"tools": "edit_file", "command": "ruff format --quiet ."}]}
+```
+
+Cada comando se ejecuta en la carpeta del proyecto, recibe la llamada como JSON por stdin y tiene 60 s. Si un hook `pre_tool` termina con código 2, bloquea la llamada y su stderr le dice al modelo por qué; la salida de un hook `post_tool` se añade al resultado de la herramienta.
+
 ## Límites reales
 
 - `Device Lab` requiere tener instalado Chromium para Playwright (`CHROMIUM_PATH` o `npx playwright-core install chromium`) y confirmación explícita en cada ejecución (`approved: true`).
