@@ -206,6 +206,9 @@ profiles on the base model, marked β, until theirs pass.
 - Dev sessions get a `todo` tool for multi-step tasks and **hooks**: the user's own commands before and after a tool,
   from `$SPIKE_HOME/hooks.json` only (exit 2 blocks a call). New tools for every specialist: `date_calc`,
   `unit_convert`, `text_stats`; user and project instructions now close the system message.
+- Dev: when the model stops with steps of its own todo list undone, it is reminded once to finish them; custom
+  `/commands` from `.spike/commands/*.md` (or `~/.spike/commands/`), with `$ARGUMENTS`; `read_file` reads a line range
+  (`start_line`, `line_count`) and says where to continue.
 
 ### Security and packaging (release review, L2)
 - Development tools: vite 8.3.5, vitest 5.0.5 and @vitejs/plugin-react 6.1.2 close the dev-server and test-runner

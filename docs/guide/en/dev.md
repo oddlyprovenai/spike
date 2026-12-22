@@ -29,6 +29,9 @@ Provides a terminal software-engineering loop (`spike dev`) with file editing, t
 
 Each command runs in the project folder with the call as JSON on stdin and 60 s to finish. Exit 2 from a `pre_tool` hook blocks the call and its stderr tells the model why; a `post_tool` hook's output is added to the tool result.
 
+- **Custom commands**: a Markdown file in the project's `.spike/commands/` (or `~/.spike/commands/`) is a prompt you reuse: `/review src/app.py` sends `review.md` with `$ARGUMENTS` replaced. `/commands` lists them. A command only writes the request; every tool call still asks.
+- `read_file` reads part of a long file with `start_line` and `line_count` and says where to continue, so a small context window still reaches the whole file.
+
 ## Real limits
 
 - `Device Lab` requires a local Chromium installation (`CHROMIUM_PATH` or `npx playwright-core install chromium`) and explicit per-run approval (`approved: true`).

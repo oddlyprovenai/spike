@@ -29,6 +29,9 @@ Ofrece un bucle de ingeniería de software en terminal (`spike dev`) con lectura
 
 Cada comando se ejecuta en la carpeta del proyecto, recibe la llamada como JSON por stdin y tiene 60 s. Si un hook `pre_tool` termina con código 2, bloquea la llamada y su stderr le dice al modelo por qué; la salida de un hook `post_tool` se añade al resultado de la herramienta.
 
+- **Comandos propios**: un archivo Markdown en `.spike/commands/` del proyecto (o en `~/.spike/commands/`) es una petición que reutilizas: `/review src/app.py` envía `review.md` cambiando `$ARGUMENTS`. `/commands` los lista. Un comando solo escribe la petición; cada herramienta sigue pidiendo permiso.
+- `read_file` lee una parte de un archivo largo con `start_line` y `line_count` y dice por dónde seguir, para que una ventana de contexto pequeña llegue a todo el archivo.
+
 ## Límites reales
 
 - `Device Lab` requiere tener instalado Chromium para Playwright (`CHROMIUM_PATH` o `npx playwright-core install chromium`) y confirmación explícita en cada ejecución (`approved: true`).

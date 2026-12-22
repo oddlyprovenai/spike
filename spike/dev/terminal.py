@@ -16,6 +16,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any, TextIO
 
+from spike.dev.commands import expand, find_command, list_commands
 from spike.dev.history import list_sessions
 from spike.dev.session import DevSession, Event
 from spike.store.checkpoints import CheckpointError
@@ -28,6 +29,7 @@ HELP = """/undo   put back the files of the latest change (repeat to go further 
 /skills list installed skills / ver skills instaladas
 /skill <name> <task>  use one skill for this turn / usar una skill en este turno
 /clear  start a new conversation (the changes stay undoable)
+/commands  list your custom commands (.spike/commands/*.md, ~/.spike/commands/*.md); run one with /<name> [args]
 /help   this list
 /exit   leave (also Ctrl-D); Ctrl-C stops the current request"""
 PREVIEW_LINES = 40
@@ -315,6 +317,15 @@ def repl(loop: asyncio.AbstractEventLoop, session: DevSession, out: Out, read: C
             elif command == "/clear":
                 session.clear()
                 out("New conversation. /undo still reaches the earlier changes.", style="dim")
+            elif command == "/commands":
+                found = list_commands(session.root, session.state.home)
+                for name, first in found:
+                    out(f"/{name}  {first}")
+                if not found:
+                    out("No custom commands: write .spike/commands/<name>.md in the project or ~/.spike/commands/.",
+                        style="dim")
+            elif path := find_command(command[1:], session.root, session.state.home):
+                run_turn(loop, session, expand(path, line[len(command):]), render, out)
             else:
                 out(f"unknown command {command}; /help lists them", style="yellow")
             continue

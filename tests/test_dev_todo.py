@@ -27,3 +27,22 @@ async def test_bad_lists_are_refused_and_keep_the_last_good_one():
 
 def test_dev_sessions_get_the_todo_tool(tmp_path):
     assert any(t.name == "todo" for t in dev_tools(Workspace(tmp_path)))
+
+
+async def test_the_loop_nudges_once_when_the_model_stops_with_steps_left():
+    from spike.agent.loop import AgentRun, run_agent
+    from spike.core.types import Message
+    from spike.tools.base import PermissionBroker
+    from tests.helpers import ScriptedProvider, call, text
+
+    todo = TodoList()
+    provider = ScriptedProvider([call("todo", {"items": [{"step": "edit", "status": "done"},
+                                                     {"step": "run tests", "status": "pending"}]}),
+                             text("Done editing."), text("Ran the tests: green."), text("never asked")])
+    run = AgentRun()
+    events = [e async for e in run_agent(provider, [Message(role="user", content="fix it")], tools=[todo],
+                                         broker=PermissionBroker(), run=run)]
+    nudges = [e for e in events if e["type"] == "todo_unfinished"]
+    assert len(nudges) == 1 and nudges[0]["left"] == ["run tests"]
+    assert "Ran the tests" in run.text and "never asked" not in run.text
+    assert "1 unfinished step(s): run tests" in provider.requests[2].messages[-1].content

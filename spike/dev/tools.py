@@ -244,6 +244,9 @@ class TodoList(Tool):
     def __init__(self) -> None:
         self.items: list[dict[str, str]] = []
 
+    def unfinished(self) -> list[str]:
+        return [it["step"] for it in self.items if it["status"] != "done"]
+
     async def run(self, args: dict[str, Any]) -> ToolResult:
         raw = args.get("items")
         if not isinstance(raw, list) or not raw:

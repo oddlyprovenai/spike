@@ -40,6 +40,9 @@ class AgentRun:
     private: bool = False  # the model saw the user's file contents, so what it wrote may quote them
 
 
+UNFINISHED = ("[SPIKE] Your todo list still has {n} unfinished step(s): {steps}. Continue with the next one, or "
+              "if they are not needed, update the list and say why. Do not repeat what you already wrote.")
+
 async def run_agent(
     provider: Provider,
     messages: list[Message],
@@ -65,7 +68,7 @@ async def run_agent(
     question (chat: live QA saw specialists ask "which country?" before questions they could answer)."""
     tag = tag or {}
     by_name = {t.name: t for t in tools}
-    asked, redirected = False, False
+    asked, redirected, nudged = False, False, False
     history = list(messages)
 
     for step in range(max_steps):
@@ -115,6 +118,13 @@ async def run_agent(
         if not calls:
             if refused and not text.strip():
                 break
+            todo = by_name.get("todo")
+            left = todo.unfinished() if todo is not None and hasattr(todo, "unfinished") else []
+            if left and not nudged and not last:  # once: a small model often stops with steps of its own plan undone
+                nudged = True
+                history.append(Message(role="user", content=UNFINISHED.format(n=len(left), steps="; ".join(left))))
+                yield {"type": "todo_unfinished", "left": left, **tag}
+                continue
             return
 
         for call in calls:

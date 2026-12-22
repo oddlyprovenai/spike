@@ -93,3 +93,19 @@ def test_user_and_project_rules_close_the_system_message():
     prompt = Orchestrator.system_message(None, load_catalog().get("core"), opts, extra="# Skill\nbe brief").content
     assert prompt.index("# Skill") < prompt.index("Tutéame.") < prompt.index("End with CACTUS.")
     assert prompt.rstrip().endswith("End with CACTUS.")
+
+
+async def test_read_file_reads_a_line_range_and_says_where_to_continue(tmp_path):
+    from spike.tools.builtin import ReadFile, Workspace
+
+    (tmp_path / "big.py").write_text("\n".join(f"line {i}" for i in range(1, 251)))
+    tool = ReadFile(Workspace(tmp_path))
+    r = await tool.run({"path": "big.py", "start_line": 99, "line_count": 3})
+    assert r.content.splitlines() == [" 99| line 99", "100| line 100", "101| line 101",
+                                      "[lines 99-101 of 250; continue with start_line=102]"]
+    end = await tool.run({"path": "big.py", "start_line": 249})
+    assert end.content.endswith("[lines 249-250 of 250; end of file]")
+    assert not (await tool.run({"path": "big.py", "start_line": 300})).ok
+    cut = await tool.run({"path": "big.py", "max_chars": 50})
+    assert "read the rest with start_line=" in cut.content and "250 lines" in cut.content
+    assert (await tool.run({"path": "big.py"})).content.endswith("line 250")

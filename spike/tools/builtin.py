@@ -155,9 +155,11 @@ class Workspace:
 
 class ReadFile(Tool):
     name = "read_file"
-    description = "Read a UTF-8 text file from the workspace. Large files are truncated."
-    parameters = {"type": "object", "properties": {"path": {"type": "string"}, "max_chars": {"type": "integer"}},
-                  "required": ["path"]}
+    description = ("Read a UTF-8 text file from the workspace. Large files are truncated: to read part of a long "
+                   "file, give start_line (1-based) and line_count; those lines come back numbered.")
+    parameters = {"type": "object", "properties": {
+        "path": {"type": "string"}, "max_chars": {"type": "integer"},
+        "start_line": {"type": "integer"}, "line_count": {"type": "integer"}}, "required": ["path"]}
     risk = "read"
     default_policy = "allow"
 
@@ -167,12 +169,43 @@ class ReadFile(Tool):
     async def run(self, args: dict[str, Any]) -> ToolResult:
         try:
             path = self.workspace.resolve(str(args["path"]))
-            limit = min(int(args.get("max_chars", 20_000)), 200_000)
+            limit = min(int(args.get("max_chars") or 20_000), 200_000)
             text = path.read_text(encoding="utf-8", errors="replace")
-        except (PermissionError, FileNotFoundError, IsADirectoryError, KeyError, ValueError) as exc:
+            start = args.get("start_line")
+            count = args.get("line_count")
+            start = int(start) if start is not None else None
+            count = int(count) if count is not None else None
+        except (PermissionError, FileNotFoundError, IsADirectoryError, KeyError, ValueError, TypeError) as exc:
             return ToolResult(ok=False, content=f"error: {exc}")
-        suffix = f"\n[truncated {len(text) - limit} chars]" if len(text) > limit else ""
-        return ToolResult(ok=True, content=text[:limit] + suffix, private=[text[:limit]])
+        if start is not None or count is not None:
+            return self._lines(text, max(start or 1, 1), max(count or 200, 1), limit)
+        if len(text) <= limit:
+            return ToolResult(ok=True, content=text, private=[text])
+        shown = text[:limit]
+        next_line = shown.count("\n") + 1
+        total = text.count("\n") + 1
+        suffix = (f"\n[truncated {len(text) - limit} chars; the file has {total} lines: read the rest with "
+                  f"start_line={next_line}]")
+        return ToolResult(ok=True, content=shown + suffix, private=[shown])
+
+    @staticmethod
+    def _lines(text: str, start: int, count: int, limit: int) -> ToolResult:
+        lines = text.splitlines()
+        if start > len(lines):
+            return ToolResult(ok=False, content=f"error: the file has {len(lines)} lines; start_line {start} is past the end")
+        width = len(str(min(start + count - 1, len(lines))))
+        out, used, end = [], 0, start - 1
+        for i in range(start - 1, min(start - 1 + count, len(lines))):
+            row = f"{i + 1:>{width}}| {lines[i]}"
+            if out and used + len(row) + 1 > limit:
+                break
+            out.append(row)
+            used += len(row) + 1
+            end = i + 1
+        body = "\n".join(out)
+        tail = f"\n[lines {start}-{end} of {len(lines)}" + (f"; continue with start_line={end + 1}]" if end < len(lines)
+                                                           else "; end of file]")
+        return ToolResult(ok=True, content=body + tail, private=[body])
 
 
 class ListDir(Tool):
