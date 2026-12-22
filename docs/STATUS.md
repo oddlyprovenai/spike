@@ -338,7 +338,7 @@ domain rows are sampled down to keep the share; the same window, schedule, sweep
 1536, the round-2 self-replay, `--fit-domain`) with every domain target replaced by the base model's own answer, kept
 only when correct (`training/self_distill.py`: FinQA/TAT-QA 12,374 kept of 19,026, Sujet 2,874; 18,510 training rows).
 Trained on the Mac under the RAM guard (stopped by a reboot at iteration 11,200 and resumed from that checkpoint).
-Sweep (`training/runs/finance/round4/sweep/summary.md`): it2400 +1.50 (p = 0.31) / −1.50; it4600 +2.50 (p = 0.049) /
+Sweep (figures from the Mac's sweep log; the first pushed copy of `training/runs/finance/round4/sweep/` held round 3's files by mistake and was removed on 2026-12-22, the correct receipt follows from the Mac): it2400 +1.50 (p = 0.31) / −1.50; it4600 +2.50 (p = 0.049) /
 −3.00; it9200 +0.33 / −2.25; final at 0.5 +1.67 (p = 0.20) / −0.50. No candidate reaches the +3.0 gain with p ≤ 0.05
 inside the −1.5 general limit. What it shows: self-distilled targets largely stop the general-knowledge loss (final at
 0.5: −0.50, against −3 to −12 for rounds 1-3 candidates), but the finance gain shrinks with it: the base model's own correct answers
