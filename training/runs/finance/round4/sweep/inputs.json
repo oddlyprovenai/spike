@@ -1,0 +1,45 @@
+{
+  "format": "spike-sweep-inputs-v1",
+  "shared": {
+    "files": {
+      "model": "00fe7986ff5f6b463e62455821146049db6f9313603938a70800d1fb69ef11a4",
+      "recipe": "7d4acd606007105bd2fecd96ee29e26447d78a41066f4ba5d694a2b5faa13ffd",
+      "run": "2f8ab0c14cc9d8431b10e92c452115de344d71f235642d23882ae16eb19863f3",
+      "adapter_config": "6760c5198e56dbb58ab205b015509d67d0c93e33e8a1eee695564b398550df00",
+      "suites": "10961571c07195d6596e1768c61c81d0a1271c6e404943f57a07387eff0a1fc8",
+      "converter": "ddb143ac34022b0646e51d9c35e9cfa3ec3d0a36091975ebc88f553dd18ca350",
+      "training/data/finance/mlx_lora.yaml": "1aa70b0ab9c7d190fa68f291eddc28775344a0ae2df2355e2707b1f3eb893581",
+      "training/datasets.yaml": "a98869184ece85643b8abb214faf7d1eeae14a81368c02ad96b99f806bb1f36e",
+      "spike/specialists/catalog.yaml": "7bc8691fb152810db1fd4771d3949be9b7f412b7f44be8202ef2e95d68f56bcf",
+      "evals/run_eval.py": "b15245198e4978a38ae32cf652356d4159c12651d8172b57fa7fed9b2e96a627",
+      "training/export_adapter.py": "96fa10e9ff740f613647f68bd73a0e88092fdbe92a9e0b2e41f3ea9b656459ef",
+      "training/spike_train/evaluation.py": "e6542241c716ba9d632c4018f737a0252b9f9b16d94eccf182aa2ad79e5baac5",
+      "training/spike_train/metrics.py": "ffe872c8ec7e77e5c475f0be0cad3f7f0f7389b104280496afd198ca33eb23b4"
+    },
+    "export_base": "Qwen/Qwen3.5-4B"
+  },
+  "candidates": {
+    "spike-finance-it2400-s1": {
+      "checkpoint_sha256": "31acd339b8b6581a76aa035203ff2194102e15f5165d41575944d86389b98296",
+      "scale": "1"
+    },
+    "spike-finance-it4600-s1": {
+      "checkpoint_sha256": "3d7aa887696ba739399a72d056873301cd046a0b25eed341cc64bd777d33adc2",
+      "scale": "1"
+    },
+    "spike-finance-it9200-s1": {
+      "checkpoint_sha256": "d68d5f1a167fa2d04d81ca4f2ffadd4a449786cd264b6c29a1c40e463a454438",
+      "scale": "1"
+    },
+    "spike-finance-it18510-s0.5": {
+      "checkpoint_sha256": "4c12ac520f04b901c3711a885e330b6153b186c751ab36b9dc037a8459de1852",
+      "scale": "1/2"
+    }
+  },
+  "exports": {
+    "spike-finance-it2400-s1": "ecf9625e7edf289159a165e295798c8cc4c0cc900910236d621f3d3f8ba4c354",
+    "spike-finance-it4600-s1": "517443398ef145074e5bf8f9cfe33a386cd03f67be348068825dc67979224b89",
+    "spike-finance-it9200-s1": "cd8b197df1155d9b4584362c6caf81e603caad8852d59c9155dd2204d4a6d381",
+    "spike-finance-it18510-s0.5": "bd6942db77d743d40f1c926978b36d627e41b954a1740173032fc87a7c58e670"
+  }
+}

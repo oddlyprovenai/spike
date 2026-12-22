@@ -1,0 +1,153 @@
+{
+  "specialist": "finance",
+  "recipe": "training/configs/finance.yaml",
+  "run": {
+    "git_commit": "a5f845a934b153b645e6fda0afa28ae246c05fdc",
+    "iters": 18510,
+    "started_utc": "2026-12-14T19:06:32Z"
+  },
+  "model": "~/.spike/models/Qwen3.5-4B-Q4_K_M.gguf",
+  "select": {
+    "suites": [
+      "finance-select",
+      "general-select"
+    ],
+    "rule": {
+      "primary": {
+        "suite": "finance-select",
+        "min_gain_points": 3.0,
+        "max_p_value": 0.05
+      },
+      "regression": {
+        "suite": "general-select",
+        "max_drop_points": 1.5
+      }
+    },
+    "results": "training/runs/finance/sweep/select"
+  },
+  "candidates": [
+    {
+      "asked": [
+        "0.125"
+      ],
+      "fraction": 0.125,
+      "iteration": 2400,
+      "scale": 1.0,
+      "stem": "spike-finance-it2400-s1",
+      "checkpoint": "training/runs/finance/adapter/0002400_adapters.safetensors",
+      "gguf": "training/runs/finance/sweep/gguf/spike-finance-it2400-s1.gguf",
+      "select": {
+        "primary": {
+          "suite": "finance-select",
+          "paired_n": 600,
+          "delta_points": 1.5,
+          "p_value": 0.313503
+        },
+        "regression": {
+          "suite": "general-select",
+          "paired_n": 400,
+          "delta_points": -1.5,
+          "p_value": 0.479888
+        }
+      },
+      "passes": false,
+      "reasons": [
+        "finance-select: +1.50 pts (need ≥ 3.0), p = 0.3135 (need ≤ 0.05)",
+        "general-select: -1.50 pts (max drop 1.5)"
+      ]
+    },
+    {
+      "asked": [
+        "0.25"
+      ],
+      "fraction": 0.25,
+      "iteration": 4600,
+      "scale": 1.0,
+      "stem": "spike-finance-it4600-s1",
+      "checkpoint": "training/runs/finance/adapter/0004600_adapters.safetensors",
+      "gguf": "training/runs/finance/sweep/gguf/spike-finance-it4600-s1.gguf",
+      "select": {
+        "primary": {
+          "suite": "finance-select",
+          "paired_n": 600,
+          "delta_points": 2.5,
+          "p_value": 0.048874
+        },
+        "regression": {
+          "suite": "general-select",
+          "paired_n": 400,
+          "delta_points": -3.0,
+          "p_value": 0.126347
+        }
+      },
+      "passes": false,
+      "reasons": [
+        "finance-select: +2.50 pts (need ≥ 3.0), p = 0.04887 (need ≤ 0.05)",
+        "general-select: -3.00 pts (max drop 1.5)"
+      ]
+    },
+    {
+      "asked": [
+        "0.5"
+      ],
+      "fraction": 0.5,
+      "iteration": 9200,
+      "scale": 1.0,
+      "stem": "spike-finance-it9200-s1",
+      "checkpoint": "training/runs/finance/adapter/0009200_adapters.safetensors",
+      "gguf": "training/runs/finance/sweep/gguf/spike-finance-it9200-s1.gguf",
+      "select": {
+        "primary": {
+          "suite": "finance-select",
+          "paired_n": 600,
+          "delta_points": 0.33,
+          "p_value": 0.887725
+        },
+        "regression": {
+          "suite": "general-select",
+          "paired_n": 400,
+          "delta_points": -2.25,
+          "p_value": 0.28061
+        }
+      },
+      "passes": false,
+      "reasons": [
+        "finance-select: +0.33 pts (need ≥ 3.0), p = 0.8877 (need ≤ 0.05)",
+        "general-select: -2.25 pts (max drop 1.5)"
+      ]
+    },
+    {
+      "asked": [
+        "1@0.5"
+      ],
+      "fraction": 1.0,
+      "iteration": 18510,
+      "scale": 0.5,
+      "stem": "spike-finance-it18510-s0.5",
+      "checkpoint": "training/runs/finance/adapter/adapters.safetensors",
+      "gguf": "training/runs/finance/sweep/gguf/spike-finance-it18510-s0.5.gguf",
+      "select": {
+        "primary": {
+          "suite": "finance-select",
+          "paired_n": 600,
+          "delta_points": 1.67,
+          "p_value": 0.202639
+        },
+        "regression": {
+          "suite": "general-select",
+          "paired_n": 400,
+          "delta_points": -0.5,
+          "p_value": 0.882996
+        }
+      },
+      "passes": false,
+      "reasons": [
+        "finance-select: +1.67 pts (need ≥ 3.0), p = 0.2026 (need ≤ 0.05)",
+        "general-select: -0.50 pts (max drop 1.5)"
+      ]
+    }
+  ],
+  "chosen": null,
+  "final": null,
+  "exit_code": 2
+}

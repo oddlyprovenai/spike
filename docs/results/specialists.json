@@ -1059,6 +1059,136 @@
       "no candidate passed the selection"
      ],
      "final": null
+    },
+    {
+     "round": 4,
+     "sweep": "round4/sweep",
+     "evidence": "training/runs/finance/round4/sweep/summary.json",
+     "trained_utc": {
+      "started": "2026-12-14T19:06:32Z",
+      "finished": "2026-12-21T06:31:17Z"
+     },
+     "git_commit": "a5f845a934b153b645e6fda0afa28ae246c05fdc",
+     "data": {
+      "train": 18510,
+      "valid": 377,
+      "replay_ratio_actual": 0.3
+     },
+     "rule": {
+      "primary": {
+       "suite": "finance-select",
+       "min_gain_points": 3.0,
+       "max_p_value": 0.05
+      },
+      "regression": {
+       "suite": "general-select",
+       "max_drop_points": 1.5
+      }
+     },
+     "candidates": [
+      {
+       "name": "spike-finance-it2400-s1",
+       "iteration": 2400,
+       "scale": 1.0,
+       "select": {
+        "primary": {
+         "suite": "finance-select",
+         "paired_n": 600,
+         "delta_points": 1.5,
+         "p_value": 0.313503
+        },
+        "regression": {
+         "suite": "general-select",
+         "paired_n": 400,
+         "delta_points": -1.5,
+         "p_value": 0.479888
+        }
+       },
+       "passes": false,
+       "reasons": [
+        "finance-select: +1.50 pts (need ≥ 3.0), p = 0.3135 (need ≤ 0.05)",
+        "general-select: -1.50 pts (max drop 1.5)"
+       ]
+      },
+      {
+       "name": "spike-finance-it4600-s1",
+       "iteration": 4600,
+       "scale": 1.0,
+       "select": {
+        "primary": {
+         "suite": "finance-select",
+         "paired_n": 600,
+         "delta_points": 2.5,
+         "p_value": 0.048874
+        },
+        "regression": {
+         "suite": "general-select",
+         "paired_n": 400,
+         "delta_points": -3.0,
+         "p_value": 0.126347
+        }
+       },
+       "passes": false,
+       "reasons": [
+        "finance-select: +2.50 pts (need ≥ 3.0), p = 0.04887 (need ≤ 0.05)",
+        "general-select: -3.00 pts (max drop 1.5)"
+       ]
+      },
+      {
+       "name": "spike-finance-it9200-s1",
+       "iteration": 9200,
+       "scale": 1.0,
+       "select": {
+        "primary": {
+         "suite": "finance-select",
+         "paired_n": 600,
+         "delta_points": 0.33,
+         "p_value": 0.887725
+        },
+        "regression": {
+         "suite": "general-select",
+         "paired_n": 400,
+         "delta_points": -2.25,
+         "p_value": 0.28061
+        }
+       },
+       "passes": false,
+       "reasons": [
+        "finance-select: +0.33 pts (need ≥ 3.0), p = 0.8877 (need ≤ 0.05)",
+        "general-select: -2.25 pts (max drop 1.5)"
+       ]
+      },
+      {
+       "name": "spike-finance-it18510-s0.5",
+       "iteration": 18510,
+       "scale": 0.5,
+       "select": {
+        "primary": {
+         "suite": "finance-select",
+         "paired_n": 600,
+         "delta_points": 1.67,
+         "p_value": 0.202639
+        },
+        "regression": {
+         "suite": "general-select",
+         "paired_n": 400,
+         "delta_points": -0.5,
+         "p_value": 0.882996
+        }
+       },
+       "passes": false,
+       "reasons": [
+        "finance-select: +1.67 pts (need ≥ 3.0), p = 0.2026 (need ≤ 0.05)",
+        "general-select: -0.50 pts (max drop 1.5)"
+       ]
+      }
+     ],
+     "chosen": null,
+     "verdict": "rejected",
+     "reasons": [
+      "no candidate passed the selection"
+     ],
+     "final": null
     }
    ]
   },

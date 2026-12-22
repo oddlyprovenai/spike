@@ -1,25 +1,25 @@
 {
   "specialist": "finance",
-  "started_utc": "2026-11-23T09:12:53Z",
-  "run_started_utc": "2026-11-23T02:30:27Z",
-  "finished_utc": "2026-11-23T12:31:36Z",
+  "started_utc": "2026-12-21T03:11:12Z",
+  "run_started_utc": "2026-12-14T19:06:32Z",
+  "finished_utc": "2026-12-21T06:31:17Z",
   "exit_code": 0,
   "spike_resume": "1",
   "data_files_sha256": {
-    "train.jsonl": "02e17fc95d27d16b10d1d56a214cea9dd513c7776943904c057701b55db51105",
-    "valid.jsonl": "a8b3503968708791c73b7953135ee39a7762fbf3c293e05fb63569ef14c46e28"
+    "train.jsonl": "9cc0031f8084437d4d49a7ff65e9d68c9dba6d06f1a4399e0eff5732b2a90fb8",
+    "valid.jsonl": "85f53298a9e3f91f67a609b242f1a354bedac37343f1bdf2909a4eb7b24970cb"
   },
   "counts": {
-    "domain": 7506,
+    "domain": 13221,
     "replay_available": 6142,
-    "train": 13375,
-    "valid": 272,
-    "replay_ratio_target": 0.45,
-    "replay_ratio_actual": 0.45,
-    "domain_before_fit": 22581,
-    "iters": 13375
+    "train": 18510,
+    "valid": 377,
+    "replay_ratio_target": 0.3,
+    "replay_ratio_actual": 0.3,
+    "domain_before_fit": 13221,
+    "iters": 18510
   },
-  "git_commit": "7a1559c652b59dd867127a0486945eddac09f44c",
+  "git_commit": "a5f845a934b153b645e6fda0afa28ae246c05fdc",
   "chip": "Apple M4 Max",
   "memory_bytes": "38654705664",
   "os": "macOS-27.0-arm64-arm-64bit",
